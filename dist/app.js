@@ -37,11 +37,11 @@ function supporters(){return page(`<section class="destination"><div class="dest
 const views={discover:gateway,home:soulHub,numerology,relationships,cycles,alchemy,onboarding,blueprint,resonance,insights,journey,expert,connections,guides,rewards,supporters};
 function closeMenu(){const menu=$('#universe-menu');menu.hidden=true;$('#menu-toggle').setAttribute('aria-expanded','false')}
 function render(focus=false){$('#main').innerHTML=views[state.route]();document.title=`${destinations.find(d=>d[0]===state.route)?.[1]} — Inner Orbit`;$$('.primary a').forEach(a=>{if(a.hash===`#${state.route}`)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});bind();if(worldState.arriving){$('#main').inert=true;}if(focus&&!worldState.arriving)$('h1', $('#main'))?.focus({preventScroll:true})}
-function navigate(){const route=location.hash.slice(1)||'discover';if(route==='main'){document.querySelector('#main h1')?.focus({preventScroll:false});return}if(!views[route]){location.hash='discover';return}state.route=route;closeMenu();const update=()=>{render(true);window.scrollTo({top:0,behavior:'instant'})};if(!worldState.arriving&&!worldState.still&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.startViewTransition(update)}else update()}
+function navigate(){const route=location.hash.slice(1)||'discover';if(route==='main'){document.querySelector('#main h1')?.focus({preventScroll:false});return}if(!views[route]){location.hash='discover';return}state.route=route;closeMenu();const update=()=>{render(true);window.scrollTo({top:0,behavior:'instant'})};if(!worldState.arriving&&!worldState.still&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){$('#main').inert=true;const transition=document.startViewTransition(update);transition.finished.finally(()=>{if(!worldState.arriving)$('#main').inert=false})}else update()}
 function rerender(focusSelector){render(false);if(focusSelector)$(focusSelector)?.focus({preventScroll:true})}
 function updateExpert(){const focus=document.activeElement?.id;rerender(focus?`#${focus}`:undefined)}
 function bind(){
-worldBind();bindNewRealms();bindJourney();
+worldBind();bindNewRealms();bindJourney();bindUniverse();
 $$('a[href="#insights"]').forEach(a=>{if(/practice|reflection/i.test(a.textContent))a.addEventListener('click',()=>state.insightTab='how')});
 $('#birth-form')?.addEventListener('submit',e=>{e.preventDefault();if(state.step===0){const value=$('#birth-date').value;if(!value||value>new Date().toISOString().slice(0,10)){ $('#birth-error').textContent='Choose a valid date in the past.';return}state.birth.date=value}if(state.step===1){state.birth.unknown=$('#unknown-time').checked;if(!state.birth.unknown&&!$('#birth-time').value){$('#birth-error').textContent='Enter a time or choose “I don’t know my birth time”.';return}state.birth.time=$('#birth-time').value}if(state.step===2){state.birth.place=$('#birth-place').value.trim();if(state.birth.place.length<2){$('#birth-error').textContent='Enter a city to continue.';return}location.hash='discover';toast('Your birth story is ready for the demo. Enter your universe when you’re ready.')}else{state.step++;render(true)}});
 $('#unknown-time')?.addEventListener('change',e=>{state.birth.unknown=e.target.checked;$('#birth-time').disabled=e.target.checked});
@@ -66,6 +66,7 @@ $('#discovery-switch')?.addEventListener('click',()=>{state.discovery=!state.dis
 $$('.preview-invite').forEach(b=>b.addEventListener('click',()=>{b.textContent='Preview complete ✓';toast(`In a future experience, ${b.dataset.person} would choose whether to connect. No invitation was sent.`)}));
 $$('[data-guide]').forEach(b=>b.addEventListener('click',()=>{state.guide=Number(b.dataset.guide);rerender(`[data-guide="${state.guide}"]`)}));
 }
+initUniverse();
 $('.skip').addEventListener('click',e=>{e.preventDefault();$('#main h1')?.focus({preventScroll:false})});
 $('.menu-grid').innerHTML=destinations.map(([r,t,k])=>`<a href="#${r}"><small>${k}</small>${t}</a>`).join('');
 $('#menu-toggle').addEventListener('click',()=>{const open=$('#universe-menu').hidden;$('#universe-menu').hidden=!open;$('#menu-toggle').setAttribute('aria-expanded',String(open))});
