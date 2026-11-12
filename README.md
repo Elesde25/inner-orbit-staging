@@ -8,7 +8,7 @@ Serve the `dist` directory with a static web server. `index.html` uses hash-base
 
 ## Destinations
 
-Discover, three-step birth onboarding, Personal Blueprint, Resonance Engine, Show Me Why / How, Your Journey, Expert View, Connected Universes, Spirit Guides, Stardust Rewards and Our Supporters.
+Cinematic arrival, Home Galaxy / Celestial Soul Hub, three-step birth onboarding, Personal Blueprint, Resonance Engine, Show Me Why / How, Your Journey, Expert View, Connected Universes, Spirit Guides, Stardust Rewards and Our Supporters.
 
 ## Scope
 
@@ -16,7 +16,17 @@ All charts, interpretations, people and rewards are clearly illustrative. There 
 
 ## Design and accessibility
 
-Purple, lavender and champagne gold; editorial Cormorant Garamond and DM Sans typography; custom cinematic artwork. Self-hosted fonts and assets, no external frontend network dependencies or analytics. Responsive layouts for narrow phones, tablet, desktop and ultrawide. Semantic controls, keyboard-accessible tabs, focus management on routing, visible focus, labeled forms, native dialog, progress element, status messaging, progressive-enhancement View Transitions, and reduced-motion support. No perpetual animation.
+Purple, lavender and champagne gold; editorial Cormorant Garamond and DM Sans typography; custom cinematic artwork. Self-hosted fonts and assets, no external frontend network dependencies or analytics. Responsive layouts for narrow phones, tablet, desktop and ultrawide. Semantic controls, keyboard-accessible tabs, focus management on routing, visible focus, labeled forms, native dialog, progress element, status messaging, progressive-enhancement View Transitions, and reduced-motion support. Ambient starlight, a slow central orbit and gentle camera depth can be paused. Operating-system reduced-motion preferences disable spatial arrival and ambient animation.
+
+## Home Galaxy foundation
+
+The entry asks only for a visit-local display name; it is not authentication. A bounded, skippable 3.3-second inward transition connects the figure’s heart light to the visitor’s galaxy. Replay is available in the hub. The same first-party celestial avatar anchors entry, hub, and visitor preview. Six spatial objects open destination previews before entering the deeper prototype. Galaxy/list views, zoom/recenter, a private reflection prompt, and progress-linked Stardust are functional. Visitor preview hides the reflection prompt and local progress; it is a frontend demonstration, not a sharing mechanism.
+
+`dist/world.js` owns the world presentation and interactions. `dist/world.css` owns the environment, motion, and responsive composition. The existing deeper features remain in `app.js` and `styles.css`.
+
+## Validation
+
+Syntax checks for both scripts. Browser checks at 320, 390, 768, 1365, and 2160 CSS pixel viewports, including destination previews, list mode, visitor mode, motion pause, named immediate entry, focus routing, and links back to Home Galaxy. Phone and ultrawide checks show no horizontal document overflow. All assets are local; the two environment WebP images total approximately 440 KB.
 
 ## Extension points
 
@@ -25,3 +35,7 @@ Purple, lavender and champagne gold; editorial Cormorant Garamond and DM Sans ty
 ## Generated asset
 
 `dist/assets/celestial.webp` was made using the built-in image generation tool with the two supplied design references, then optimized as WebP. Prompt: a premium cinematic self-discovery website background, no text or UI, luminous human figure woven from lavender stardust and gold constellations on the right, a gold heart light and fine orbital rings, deep purple cosmos and mountain horizon, dark negative space on the left, sophisticated game key art and volumetric lighting. Fonts are Cormorant Garamond and DM Sans, originally distributed through Google Fonts.
+
+### Home Galaxy environment
+
+`dist/assets/home-galaxy.webp` was created with the built-in image generation tool and optimized as WebP. Final prompt: a spacious violet and champagne-gold spiral galaxy seen at a gentle oblique angle, intimate central gold star, flowing stardust rivers forming a personal celestial sanctuary, ink-plum space, amethyst nebula clouds, pinprick stars and subtle dimensional depth; premium cinematic game art; darker upper-left and lower corners for real interface controls; no people, architecture, lettering, UI, or foreground planets.
