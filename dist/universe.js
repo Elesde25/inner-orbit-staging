@@ -82,13 +82,13 @@ function initUniverse(){
  for(const d of destinations){if(d[0]==='alchemy')d[2]='THE ALCHEMICAL LABORATORY';if(d[0]==='rewards')d[1]='Stardust & Access';}
  $('#clear-data').addEventListener('click',()=>{universe=universeDefaults();forgeDraft={...universe.cosmetics};universeSession.birth='';universeSession.name='';universeSession.numbers=null;try{localStorage.removeItem('inner-orbit-universe-v2')}catch{}render(false)});
 }
-function bindUniverse(){
+function bindUniverse(){bindNatal();
  const all=(s,fn,event='click')=>$$(s).forEach(el=>el.addEventListener(event,e=>fn(el,e)));
  const one=(s,fn,event='click')=>$(s)?.addEventListener(event,fn);
  const refresh=s=>rerender(s);
  all('[data-u-select-theme]',el=>{universe.selected=el.dataset.uSelectTheme;saveUniverse();refresh(`[data-u-select-theme="${universe.selected}"]`)});
  all('[data-u-panel-only]',el=>{universeSession.insightPanel=el.dataset.uPanelOnly;refresh(`[data-u-panel-only="${universeSession.insightPanel}"]`)});
- all('[data-u-trace]',el=>{universeSession.planet=Number(el.dataset.uTrace);location.hash='observatory';});
+ all('[data-u-trace]',el=>{universeSession.planet=Number(el.dataset.uTrace);natalPlanet=Number(el.dataset.uTrace);location.hash='observatory';});
  all('[data-u-forget]',el=>{delete universe.ratings[el.dataset.uForget];saveUniverse();refresh();});
  one('#u-reflect-next',()=>{universeSession.reflection=(universeSession.reflection+1)%7;refresh('#u-reflect-next')});
  one('#u-reflect-prev',()=>{universeSession.reflection=(universeSession.reflection+6)%7;refresh('#u-reflect-prev')});
