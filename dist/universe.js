@@ -82,7 +82,7 @@ function initUniverse(){
  for(const d of destinations){if(d[0]==='alchemy')d[2]='THE ALCHEMICAL LABORATORY';if(d[0]==='rewards')d[1]='Stardust & Access';}
  $('#clear-data').addEventListener('click',()=>{universe=universeDefaults();forgeDraft={...universe.cosmetics};universeSession.birth='';universeSession.name='';universeSession.numbers=null;try{localStorage.removeItem('inner-orbit-universe-v2')}catch{}render(false)});
 }
-function bindUniverse(){bindNatal();
+function bindUniverse(){bindNatal();bindStarforge();
  const all=(s,fn,event='click')=>$$(s).forEach(el=>el.addEventListener(event,e=>fn(el,e)));
  const one=(s,fn,event='click')=>$(s)?.addEventListener(event,fn);
  const refresh=s=>rerender(s);
