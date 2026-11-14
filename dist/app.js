@@ -66,7 +66,7 @@ $('#discovery-switch')?.addEventListener('click',()=>{state.discovery=!state.dis
 $$('.preview-invite').forEach(b=>b.addEventListener('click',()=>{b.textContent='Preview complete ✓';toast(`In a future experience, ${b.dataset.person} would choose whether to connect. No invitation was sent.`)}));
 $$('[data-guide]').forEach(b=>b.addEventListener('click',()=>{state.guide=Number(b.dataset.guide);rerender(`[data-guide="${state.guide}"]`)}));
 }
-initUniverse();initNatal();installExperience();
+initUniverse();initNatal();installExperience();installRealmJourneys();
 $('.skip').addEventListener('click',e=>{e.preventDefault();$('#main h1')?.focus({preventScroll:false})});
 $('.menu-grid').innerHTML=destinations.map(([r,t,k])=>`<a href="#${r}"><small>${k}</small>${t}</a>`).join('');
 $('#menu-toggle').addEventListener('click',()=>{const open=$('#universe-menu').hidden;$('#universe-menu').hidden=!open;$('#menu-toggle').setAttribute('aria-expanded',String(open))});
