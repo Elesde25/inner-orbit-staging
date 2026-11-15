@@ -47,3 +47,6 @@ function bindSoulSpace(){
  const sync=()=>{hub.dataset.motion=String(!reduce.matches&&!worldState.still);paint()};sync();document.getElementById('motion-toggle')?.addEventListener('click',sync);
  reduce.addEventListener('change',sync);soulSpaceCleanup=()=>reduce.removeEventListener('change',sync);
 }
+
+const refinedCosmetics=applyHubCosmetics;
+applyHubCosmetics=function(){refinedCosmetics();if(state.route!=='home')return;document.querySelectorAll('.soul-vista [data-realm]').forEach(b=>{const id=b.dataset.realm,art=b.querySelector('.realm-art');if(!art||id==='journey')return;art.classList.add('refined-realm-object');art.style.backgroundImage=`url('assets/destinations-v22/${id}.webp')`;art.style.backgroundPosition='center';art.style.backgroundSize='contain';art.style.backgroundRepeat='no-repeat';});};
