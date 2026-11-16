@@ -53,3 +53,6 @@ body.threshold-opening .threshold-stage>.threshold-portal{transform:none;opacity
  .threshold-form-options button{height:220px}.threshold-form-options img{height:175px}
  .threshold-resonance{top:480px;bottom:auto;left:5%;right:auto;max-width:270px}
 }
+
+/* IO-003: compact listening controls; native sliders preserve keyboard/touch support. */
+.experience-audio-panel{box-sizing:border-box;width:min(350px,calc(100vw - 32px));max-height:calc(100dvh - 90px);overflow-y:auto}.listening-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}.listening-modes button[aria-pressed=true]{background:#8b654b;color:#fff4da;border-color:#ffe0a2;box-shadow:inset 0 0 12px #f4cb6e22}.experience-audio-panel label{font-size:13px}.experience-audio-panel input{min-height:44px;margin:0;padding:0}.experience-audio-panel button:disabled{opacity:.5;cursor:default}.experience-audio-panel :focus-visible{outline:2px solid #ffe3a7;outline-offset:3px}.experience-audio-panel>button{margin-block:5px}
