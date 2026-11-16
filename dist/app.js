@@ -68,7 +68,7 @@ $$('[data-guide]').forEach(b=>b.addEventListener('click',()=>{state.guide=Number
 }
 initUniverse();initNatal();installExperience();installRealmJourneys();
 $('.skip').addEventListener('click',e=>{e.preventDefault();$('#main h1')?.focus({preventScroll:false})});
-$('.menu-grid').innerHTML=destinations.map(([r,t,k])=>`<a href="#${r}"><small>${k}</small>${t}</a>`).join('');
+$('.menu-grid').innerHTML=destinations.map(([r,t,k])=>`<a href="#${r}">${destinationIcon(r)}<span class="explore-label"><small>${k}</small><span>${t}</span></span></a>`).join('');
 $('#menu-toggle').addEventListener('click',()=>{const open=$('#universe-menu').hidden;$('#universe-menu').hidden=!open;$('#menu-toggle').setAttribute('aria-expanded',String(open))});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#universe-menu').hidden){closeMenu();$('#menu-toggle').focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('.header')&&!e.target.closest('.universe-menu'))closeMenu()});

@@ -25,3 +25,31 @@ body.threshold-opening .threshold-environment{transform:scale(1.6);filter:bright
 @media(min-width:1800px){.threshold-portal{left:65%;top:23%;width:30%}.threshold-resonance{right:13%}}
 @media(min-width:601px) and (max-width:1000px){.threshold-portal{left:61%;top:30%;width:36%}.threshold-resonance{right:3%;bottom:12%;max-width:230px;font-size:10px}}
 @media(max-width:600px){.threshold-world{min-height:1390px}.threshold-narrative{width:100%}.threshold-wordmark{margin-bottom:310px}.threshold-portal{left:18%;top:80px;width:64%;background:radial-gradient(circle,#12091deb 0 53%,#170a2b88 65%,transparent 72%)}.threshold-resonance{top:300px;bottom:auto;left:8%;right:8%;font-size:9px}.threshold-resonance button{margin-top:7px;font-size:11px;min-height:42px}.threshold-resonance small{display:none}.threshold-form-options{overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;max-width:calc(100vw - 36px);padding:6px 5px 15px;margin-left:-5px}.threshold-form-options button{flex:0 0 61%;height:290px;scroll-snap-align:center;border-radius:80px 80px 20px 20px}.threshold-form-options img{height:245px}.threshold-form-options small{font-size:11px}.threshold-forms>p{font-size:12px;line-height:1.7}.threshold-sound button{min-height:82px}.threshold-support{font-size:13px}.threshold-forms:after{content:'Swipe to explore all three forms';display:block;color:#ceb9db;font:10px var(--sans);margin-top:1px}.threshold-entry-actions{margin-top:10px}}
+
+/* The instrument follows the actual artwork's outer arch, never its opening. */
+.threshold-world>.threshold-environment{background:none;opacity:1;mask-image:none}
+.threshold-stage{position:absolute;max-width:none}
+.threshold-gateway-art{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none}
+.threshold-stage>.threshold-portal{inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;background:none;box-shadow:none;transform:none}
+.threshold-portal .portal-arch-instrument{opacity:1;filter:none;width:100%;height:100%;overflow:visible}
+.portal-frequency-bars{stroke:#ffe2a0;stroke-width:4;filter:drop-shadow(0 0 4px #efb963)}
+.portal-vortex{transform-origin:1146px 425px;transform-box:view-box}
+.portal-spirals{fill:none;stroke:#d992ff;stroke-width:13;stroke-linecap:round;opacity:.32;filter:blur(3px)}
+.threshold-resonance{right:7%;bottom:6%;padding:10px 18px;border-radius:18px;background:#160b29b8;backdrop-filter:blur(8px)}
+@media(prefers-reduced-motion:no-preference){body[data-threshold-motion=true] .portal-vortex{animation:portal-swirl 28s linear infinite}}
+@keyframes portal-swirl{to{transform:rotate(360deg)}}
+@media(min-width:601px) and (max-width:1000px){.threshold-resonance{right:3%;bottom:5%;max-width:230px}}
+@media(max-width:600px){.threshold-world>.threshold-environment{height:450px;bottom:auto;overflow:hidden;mask-image:linear-gradient(#000 0 80%,transparent)}.threshold-world:before{background:linear-gradient(transparent,#160b29b3 350px,#120922 470px);mask-image:none}.threshold-wordmark{margin-bottom:390px}.threshold-resonance{top:345px;bottom:auto;left:8%;right:8%;padding:8px 12px;font-size:9px}.threshold-resonance button{margin-top:4px}.portal-frequency-bars{stroke-width:5}}
+body.threshold-opening .threshold-stage>.threshold-portal{transform:none;opacity:1}
+/* Tablet portrait keeps the gateway clear above the preference controls. */
+@media(min-width:601px) and (max-width:1000px){
+ .threshold-world>.threshold-environment{height:600px;bottom:auto;overflow:hidden;mask-image:linear-gradient(#000 0 78%,transparent)}
+ .threshold-world:before{background:linear-gradient(transparent,#160b2988 500px,#120922 650px);mask-image:none}
+ .threshold-narrative{width:100%;max-width:none}
+ .threshold-wordmark{margin-bottom:540px}
+ .threshold-narrative h1{max-width:620px;font-size:60px}
+ .threshold-support{max-width:550px}
+ .threshold-form-options,.threshold-sound>div{max-width:550px}
+ .threshold-form-options button{height:220px}.threshold-form-options img{height:175px}
+ .threshold-resonance{top:480px;bottom:auto;left:5%;right:auto;max-width:270px}
+}

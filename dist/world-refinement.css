@@ -27,3 +27,47 @@ body[data-still=true] .sky-world:before,body[data-still=true] .sky-path .path-ge
 @media(min-width:701px) and (max-width:1050px){.soul-vista:not(.list-mode) .galaxy-map,.soul-vista:not(.list-mode):has(.realm-detail.open) .galaxy-map{top:400px}}
 @media(max-width:700px){.soul-vista:not(.list-mode)>.soul-core,.soul-vista:not(.list-mode):has(.realm-detail.open)>.soul-core{bottom:350px;width:240px;height:240px}.soul-vista:not(.list-mode) .hub-achievement{width:90%!important;left:5%!important;padding:13px 17px!important;bottom:170px!important}.soul-vista .hub-progress-stars{display:flex;flex-wrap:nowrap}.soul-vista .hub-achievement p{grid-column:1;grid-row:2}.sky-path:nth-of-type(7){top:72%}.sky-presence,.detail-open .sky-presence{bottom:-150px}}
 @media(min-width:701px) and (max-width:1050px){.soul-vista:not(.list-mode)>.soul-core,.soul-vista:not(.list-mode):has(.realm-detail.open)>.soul-core{bottom:350px;width:300px;height:300px}.soul-vista:not(.list-mode) .hub-achievement{width:90%!important;max-width:none;left:5%!important;padding:17px 22px!important;bottom:150px!important;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:0 15px}.soul-vista .hub-achievement .world-kicker{grid-column:1/-1}.soul-vista .hub-achievement p{grid-column:1;grid-row:2;margin:8px 0;font-size:29px}.soul-vista .hub-progress-stars{grid-column:2;grid-row:2;display:flex;flex-wrap:nowrap;gap:6px}.soul-vista .hub-achievement>a{grid-column:1/-1}.soul-vista .world-tools{bottom:330px}}
+
+/* Landing feature choices: reserve readable label space before tablet columns crowd. */
+.celestial-band>a{min-inline-size:0}
+.celestial-band>a>span:last-child{min-inline-size:0}
+.celestial-band strong,.celestial-band small{white-space:normal;overflow-wrap:anywhere}
+@media(min-width:761px) and (max-width:1300px){
+ .celestial-band{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 0;padding:10px}
+ .celestial-band>a{gap:12px;padding:12px 16px;min-height:90px}
+ .celestial-band .celestial-object{width:54px;height:54px}
+ .celestial-band strong{font-size:24px;line-height:1.15}
+ .celestial-band small{font-size:11px;line-height:1.5}
+ .celestial-band>a:nth-child(3n+1):before{display:none}
+}
+@media(min-width:601px) and (max-width:760px){
+ .celestial-band{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 0}
+ .celestial-band>a{gap:12px;padding:12px 16px;min-height:90px}
+ .celestial-band>a:nth-child(4):before{display:block}
+ .celestial-band>a:nth-child(2n+1):before{display:none}
+}
+
+/* Native date/time fields must shrink inside their grid tracks, including Safari. */
+.natal-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.natal-form>div,.natal-inputs>label{min-inline-size:0}
+.natal-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.natal-inputs input[type=date],.natal-inputs input[type=time]{display:block;inline-size:100%;min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+.natal-inputs input::-webkit-date-and-time-value{min-inline-size:0;text-align:start}
+@media(max-width:1100px){.natal-form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.natal-inputs{grid-template-columns:minmax(0,1fr)}}
+
+/* Explore uses the same sculptural destination artwork as the Soul Hub. */
+.destination-icon{display:block;width:68px;height:68px;flex:none;filter:drop-shadow(0 0 10px #b784e544);pointer-events:none}
+.destination-icon img{display:block;inline-size:100%;block-size:100%;object-fit:contain}
+.menu-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
+.menu-grid>a{display:flex;gap:13px;align-items:center;min-inline-size:0;font-size:24px;line-height:1.2}
+.menu-grid .destination-icon{width:52px;height:62px}
+.explore-label{min-inline-size:0;overflow-wrap:anywhere}
+.menu-grid .explore-label small{font-size:8px;line-height:1.7;letter-spacing:.12em;margin-bottom:7px}
+.u-destination-directory .destination-icon{width:140px;height:140px}
+.u-destination-directory>a{grid-template-columns:140px minmax(0,1fr) 32px}
+@media(max-width:1200px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}}
+@media(max-width:760px){.u-destination-directory>a{grid-template-columns:85px minmax(0,1fr) 20px;gap:18px}.u-destination-directory .destination-icon{width:85px;height:85px}.menu-grid>a{font-size:23px}.menu-grid .destination-icon{width:45px;height:54px}}
+@media(max-width:600px){.menu-grid{grid-template-columns:minmax(0,1fr)}.menu-grid>a{min-height:88px;gap:18px}.menu-grid .destination-icon{width:58px;height:64px}.u-destination-directory>a{grid-template-columns:65px minmax(0,1fr) 16px;gap:12px}.u-destination-directory .destination-icon{width:65px;height:75px}}
+
+.u-directory-more>a{gap:12px;text-align:left;justify-content:flex-start}.u-directory-more .destination-icon{width:44px;height:48px}
