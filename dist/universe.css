@@ -23,3 +23,5 @@
 .u-clock-scene input,.u-clock-readings select{font-size:16px;min-height:48px;max-inline-size:100%;box-sizing:border-box}.u-clock-readings>section,.u-clock-scene>div{min-inline-size:0}.u-clock-readings details{margin-block:20px}.u-clock-readings summary{cursor:pointer;color:var(--gold);min-height:44px;line-height:1.6}.u-clock-readings details p{overflow-wrap:anywhere}.u-clock-position strong{color:var(--gold)}#u-clock-error:not(:empty){margin-block:12px;color:#ffe0ae;font-size:14px;line-height:1.6}
 
 .u-clock-orbits{overflow:hidden}
+
+.u-number-combined,.u-number-save{margin-top:28px;max-width:960px}.u-number-combined p,.u-number-save p{max-width:76ch}.u-number-combined summary{cursor:pointer;color:var(--gold);min-height:44px;line-height:1.7}.u-number-combined details{margin-block:24px}.u-number-layout>*,.u-number-combined,.u-number-save{min-width:0}.u-number-save .button{max-width:100%;white-space:normal}

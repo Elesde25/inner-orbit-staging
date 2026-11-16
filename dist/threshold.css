@@ -58,3 +58,11 @@ body.threshold-opening .threshold-stage>.threshold-portal{transform:none;opacity
 .experience-audio-panel{box-sizing:border-box;width:min(350px,calc(100vw - 32px));max-height:calc(100dvh - 90px);overflow-y:auto}.listening-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}.listening-modes button[aria-pressed=true]{background:#8b654b;color:#fff4da;border-color:#ffe0a2;box-shadow:inset 0 0 12px #f4cb6e22}.experience-audio-panel label{font-size:13px}.experience-audio-panel input{min-height:44px;margin:0;padding:0}.experience-audio-panel button:disabled{opacity:.5;cursor:default}.experience-audio-panel :focus-visible{outline:2px solid #ffe3a7;outline-offset:3px}.experience-audio-panel>button{margin-block:5px}
 
 .experience-audio-panel select{width:100%;min-height:44px;font:16px var(--sans);background:#26183c;color:#f7dfb5;border:1px solid #c7a778;border-radius:8px;padding:8px}.experience-audio-panel #effect-state:empty{display:none}
+
+/* Keep the artwork's complete right-hand arch within the scene, including its crown and base. */
+.threshold-world>.threshold-environment{mask-image:none}
+@media(max-width:1000px){.threshold-world:before{background:linear-gradient(transparent 430px,#120922 650px)}.threshold-world>.threshold-environment{mask-image:none}.threshold-resonance{top:var(--portal-audio-top,auto);bottom:auto}}
+@media(max-width:600px){.threshold-world:before{background:linear-gradient(transparent 440px,#120922 540px)}.threshold-wordmark{margin-bottom:460px}.threshold-resonance{top:455px;left:8%;right:8%}}
+@media(min-width:601px) and (max-width:1000px){.threshold-wordmark{margin-bottom:620px}.threshold-resonance{top:605px;left:5%;right:auto}}
+
+.threshold-gateway-art{mask-image:linear-gradient(#000 0 94%,transparent)}
