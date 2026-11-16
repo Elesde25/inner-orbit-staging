@@ -22,3 +22,8 @@ a.feature-destination:hover,a.feature-destination:focus-visible{border-color:#ff
  .soul-vista:not(.list-mode) .galaxy-map{top:680px!important}
  .soul-vista.list-mode .galaxy-map{padding-top:45px!important}
 }
+/* Keep the invitation copy flexible; the shared full-width CTA must not squeeze it. */
+.discovery-invitation{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:32px}
+.discovery-invitation .enter-universe{inline-size:210px;min-inline-size:0;max-inline-size:100%;justify-self:end}
+@media(max-width:850px){.discovery-invitation{grid-template-columns:minmax(0,1fr);gap:20px}.discovery-invitation .enter-universe{justify-self:start}}
+@media(max-width:600px){.discovery-invitation .enter-universe{inline-size:100%}}
