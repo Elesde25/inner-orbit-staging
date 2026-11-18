@@ -350,6 +350,7 @@ function CastingOverlay({ chart, progress }: { chart: ChartData; progress: numbe
 /* ---------------------------------- app ---------------------------------- */
 
 export default function App() {
+  const chartHeaderRef = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState<Stage>("form");
   const [chart, setChart] = useState<ChartData | null>(null);
   const [isDemo, setIsDemo] = useState(false);
@@ -656,6 +657,14 @@ export default function App() {
     try { const saved = localStorage.getItem("inner-orbit:imported-birth:v1"); const prior = JSON.parse(localStorage.getItem("inner-orbit-natal-input") || "null"); if (saved || (prior && prior.occurrence !== "later")) { const input = saved ? JSON.parse(saved) : {name:prior.name || "You",date:prior.date,time:prior.time || "12:00",timeKnown:!prior.unknown,placeId:"custom",lat:Number(prior.lat),lon:Number(prior.lon),tz:prior.zone,tzOffset:0}; if (input.resolvedCity && !CITIES.some(c=>c.id===input.resolvedCity.id)) CITIES.push(input.resolvedCity); if (!validateChartInput(input)) runCast(computeChart(input), false, undefined); } } catch { /* Keep form available if saved input is invalid. */ }
   }, []);
 
+  useEffect(() => {
+    const header=chartHeaderRef.current;
+    if(!header) return;
+    const measure=()=>header.parentElement?.style.setProperty("--chart-reading-top", `${header.offsetTop+header.offsetHeight+12}px`);
+    measure(); const observer=new ResizeObserver(measure);observer.observe(header);
+    return()=>observer.disconnect();
+  }, [stage]);
+
   const castDemo = useCallback((id: string) => {
     const found = loadSamples().find((s) => s.meta.id === id);
     if (found) runCast(found.chart, true, found.meta.note);
@@ -756,7 +765,7 @@ export default function App() {
       {stage === "chart" && chart && (
         <>
           {/* top bar */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start justify-between gap-3 p-4 md:p-5">
+          <div ref={chartHeaderRef} className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start justify-between gap-3 p-4 md:p-5">
             <div className="chart-brand anim-rise pointer-events-auto plate rounded-lg px-4 py-3" style={{ animationDelay: "0.15s" }}>
               <Brand />
             </div>

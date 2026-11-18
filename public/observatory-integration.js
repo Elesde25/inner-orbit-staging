@@ -7,6 +7,9 @@ function installImportedObservatory(){
   natalChart={input:{date:birth.date||c.dateLabel,time:birth.time||c.timeLabel,cityLabel:c.placeLabel,lat:c.latitude,lon:c.longitude,zone:birth.tz||birth.zone||'UTC',unknown:!c.timeKnown},utc:new Date(c.utcMs).toISOString(),planets:c.planets.map(p=>({name:p.name,longitude:p.lon,retrograde:p.retro})),asc:c.timeKnown?c.ascLon:null,mc:c.timeKnown?c.mcLon:null,cusps:c.timeKnown?c.cusps:[],unknown:!c.timeKnown,precision:c.ephemeris.name};
   if(natalChart.planets.every(p=>Number.isFinite(p.longitude)))natalUpdateThemes();
  });
+ views['alchemy-classic']=views.alchemy;
+ views.alchemy=()=>`<section class="imported-alchemy"><iframe title="Inner Alchemy — Your Great Work" src="/alchemy" loading="eager"></iframe></section>`;
+ const alStyle=document.createElement('style');alStyle.textContent='.imported-alchemy{height:calc(100dvh - 100px);min-height:500px}.imported-alchemy iframe{display:block;width:100%;height:100%;border:0}body:has(.imported-alchemy){overflow:hidden}body:has(.imported-alchemy) #main{padding:0;max-width:none}body:has(.imported-alchemy) footer{display:none}@media(max-width:767px){.imported-alchemy{height:calc(100dvh - 80px);min-height:0}}';document.head.append(alStyle);
  const legacy=views.observatory;
  views['observatory-classic']=legacy;
  const frame=(journal=false)=>`<section class="imported-observatory"><iframe title="${journal?'Soul Journal — account reflections':'Interactive Observatory — your natal sky'}" src="/observatory/${journal?'?journal=1':state.route==='expert'?'?mode=deep':''}" allow="fullscreen" loading="eager"></iframe></section>`;

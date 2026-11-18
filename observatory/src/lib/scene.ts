@@ -190,14 +190,9 @@ function makeLabelTextures(view: PlanetView): { glyph: THREE.CanvasTexture; deta
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     const rowY = detailed ? 142 : 132;
-    /* soft dark halo so the mark stays legible over the wheel and beams */
-    const halo = ctx.createRadialGradient(192, rowY, 4, 192, rowY, detailed ? 150 : 96);
-    halo.addColorStop(0, "rgba(5,7,13,0.62)");
-    halo.addColorStop(1, "rgba(5,7,13,0)");
-    ctx.fillStyle = halo;
-    ctx.fillRect(0, detailed ? 0 : 30, 384, detailed ? 192 : 162);
-    ctx.shadowColor = "rgba(0,0,0,0.9)";
-    ctx.shadowBlur = 10;
+    // Transparent glyphs: no dark halo or black shadow.
+    ctx.shadowColor = "transparent";
+    ctx.shadowBlur = 0;
     ctx.fillStyle = view.color;
     ctx.font = '88px Marcellus, "Segoe UI Symbol", "Noto Sans Symbols", Georgia, serif';
     ctx.fillText(view.glyph + TEXT_VS, 178, rowY);
@@ -210,7 +205,7 @@ function makeLabelTextures(view: PlanetView): { glyph: THREE.CanvasTexture; deta
       ctx.fillText("℞", 292, rowY - 22);
     }
     if (detailed) {
-      ctx.shadowBlur = 8;
+      ctx.shadowBlur = 0;
       ctx.font = '30px Jost, "Segoe UI", sans-serif';
       ctx.fillStyle = "#ece5d3";
       ctx.fillText(`${view.name} · ${SIGNS[view.sign].name} ${view.degText.split("°")[0]}°`, 192, 46);
@@ -437,7 +432,7 @@ export class NatalScene {
     labelTex: { glyph: THREE.CanvasTexture; detailed: THREE.CanvasTexture };
     leader: THREE.Line;
     /** smoothed screen-space offset of the label from its ideal spot, and the slot it chose */
-    lbl: { ox: number; oy: number; t: number; l: number; init: boolean };
+    lbl: { ox: number; oy: number; t: number; l: number; init: boolean; pendingT: number; pendingL: number; stableFor: number };
     ring: THREE.Sprite;
     hit: THREE.Mesh;
     baseY: number;
@@ -815,7 +810,7 @@ export class NatalScene {
 
       root.scale.setScalar(0.0001);
       this.planetGroup.add(root);
-      this.planets.push({ root, core, glow, label, labelTex, leader, lbl: { ox: 0, oy: 0, t: 0, l: 0, init: false }, ring, hit, baseY: pos.y, view });
+      this.planets.push({ root, core, glow, label, labelTex, leader, lbl: { ox: 0, oy: 0, t: 0, l: 0, init: false, pendingT: 0, pendingL: 0, stableFor: 0 }, ring, hit, baseY: pos.y, view });
     });
   }
 
@@ -1716,13 +1711,10 @@ export class NatalScene {
       return clip(-dx, s.x1 - x0) && clip(dx, x1 - s.x1) && clip(-dy, s.y1 - y0) && clip(dy, y1 - s.y1);
     };
 
-    const order = [...its].sort((a, b) => {
-      const pa = a.i === this.selectIdx ? -2 : a.i === this.hoverIdx ? -1 : 0;
-      const pb = b.i === this.selectIdx ? -2 : b.i === this.hoverIdx ? -1 : 0;
-      return pa !== pb ? pa - pb : a.depth - b.depth;
-    });
+    // Stable planet order prevents hover/selection from reshuffling every label.
+    const order = [...its].sort((a, b) => a.i - b.i);
     const placed: { x0: number; y0: number; x1: number; y1: number }[] = [];
-    const k = Math.min(1, dt * 12);
+    const k = this.motionOn ? 1 - Math.exp(-Math.min(dt, 0.05) * 1.6) : 1;
     const dimP = (i: number) => (this.spotPlanets && !this.spotPlanets.has(i) ? 0.22 : 1);
 
     for (const it of order) {
@@ -1744,16 +1736,24 @@ export class NatalScene {
           }
           for (const sg of segs) if (segHits(sg, x0 - 2, y0 - 2, x1 + 2, y1 + 2)) cost += sg.wgt;
           if (x0 < 4 || x1 > W - 4 || y0 < 4 || y1 > H - 4) cost += 40;
-          if (t === p.lbl.t && l === p.lbl.l) cost -= 0.6;
+          if (t === p.lbl.t && l === p.lbl.l) cost -= 6;
           if (cost < best.cost) best = { cost, dx, dy, t, l };
         }
       }
-      placed.push({ x0: baseX + best.dx - it.w / 2, x1: baseX + best.dx + it.w / 2, y0: baseY + best.dy - it.h / 2, y1: baseY + best.dy + it.h / 2 });
       const lb = p.lbl;
-      lb.t = best.t; lb.l = best.l;
-      if (!lb.init) { lb.ox = best.dx; lb.oy = best.dy; lb.init = true; }
-      else { lb.ox += (best.dx - lb.ox) * k; lb.oy += (best.dy - lb.oy) * k; }
+      if (!lb.init) { lb.t=best.t; lb.l=best.l; lb.ox=best.dx; lb.oy=best.dy; lb.init=true; }
+      else {
+        if (best.t!==lb.pendingT || best.l!==lb.pendingL) { lb.pendingT=best.t; lb.pendingL=best.l; lb.stableFor=0; }
+        else lb.stableFor+=Math.min(dt,0.05);
+        // A new slot must remain preferable for a full second, not a single frame.
+        if (lb.stableFor>=1) { lb.t=best.t; lb.l=best.l; }
+        const dx=lb.l*it.w*0.62-lb.ox, dy=-lb.t*it.h*0.92-lb.oy;
+        const distance=Math.hypot(dx,dy);
+        const amount=this.motionOn ? Math.min(k, 36*Math.min(dt,0.05)/Math.max(1,distance)) : 1;
+        lb.ox+=dx*amount; lb.oy+=dy*amount;
+      }
       const cx = baseX + lb.ox, cy = baseY + lb.oy;
+      placed.push({x0:cx-it.w/2,x1:cx+it.w/2,y0:cy-it.h/2,y1:cy+it.h/2});
 
       /* px → a point at the planet's depth, then into the chart group's space */
       const toLocal = (px: number, py: number) => {
@@ -1770,7 +1770,7 @@ export class NatalScene {
       const ex = Math.max(x0, Math.min(it.x, x1)), ey = Math.max(y0, Math.min(it.y, y1));
       const vx = ex - it.x, vy = ey - it.y, vl = Math.hypot(vx, vy) || 1;
       const sx = it.x + (vx / vl) * (it.r + 1), sy = it.y + (vy / vl) * (it.r + 1);
-      const showLeader = Math.hypot(ex - sx, ey - sy) > 10 && (best.t > 0 || best.l !== 0);
+      const showLeader = Math.hypot(ex - sx, ey - sy) > 10 && (lb.t > 0 || lb.l !== 0);
       const pos = p.leader.geometry.attributes.position as THREE.BufferAttribute;
       const a0 = toLocal(sx, sy), a1 = toLocal(ex, ey);
       pos.setXYZ(0, a0.x, a0.y, a0.z);

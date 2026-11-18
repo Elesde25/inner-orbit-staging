@@ -3,3 +3,4 @@ export const accounts = sqliteTable('accounts', {id:text('id').primaryKey(),emai
 export const sessions = sqliteTable('sessions', {token:text('token').primaryKey(),userId:text('user_id').notNull().references(()=>accounts.id),expires:integer('expires').notNull()});
 export const journal = sqliteTable('journal', {id:text('id').primaryKey(),userId:text('user_id').notNull().references(()=>accounts.id),question:text('question').notNull(),answer:text('answer').notNull(),context:text('context').notNull(),created:integer('created').notNull()});
 export const attempts = sqliteTable('attempts',{key:text('key').primaryKey(),count:integer('count').notNull(),expires:integer('expires').notNull()});
+export const alchemyJourneys = sqliteTable('alchemy_journeys', {id:text('id').primaryKey(),owner:text('owner').notNull(),data:text('data').notNull(),updated:integer('updated').notNull()});

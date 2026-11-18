@@ -51,3 +51,9 @@ D1 schema/migrations: `db/schema.ts`, `drizzle/`. Account endpoints: `app/api/or
 `npm run test:journal` tests the actual API handler against SQLite through a D1-compatible adapter. It covers registration, login, saving, sign-out revocation, returning sessions, account separation, deletion authorization, validation and cross-origin rejection. Test accounts are ephemeral and never added to production. The uploaded calculation engine is unchanged.
 
 Limitations: email verification and password recovery are not implemented; the UI discloses this. Journal accounts do not synchronize all existing browser-local universe progress or chart inputs. WebGL is optional: automatic interactive 2D fallback preserves chart and reading access. Hardware-backed 3D and physical iPad Safari require device QA.
+
+## Inner Alchemy integration
+
+The supplied seven-stage section lives in `components/alchemy/` and `app/alchemy/`. The existing `#alchemy` destination mounts it without changing other realms. `/api/journey` uses the existing D1 binding with the appended `0001_young_siren.sql` migration. Anonymous journeys are scoped to a private HttpOnly browser cookie; knowing a journey UUID does not grant access. These saves are browser-linked and distinct from Soul Journal accounts. The original local key is retained, and prior site progress is untouched.
+
+Verification: intake and personalization, Calcination hold/release, save and refresh persistence, mobile layout, return navigation, chart panel clearance. `node tests/alchemy-api.mjs` covers server restore/erase, owner isolation, stale writes and validation. Chart changes are restricted to label-motion stabilization, transparent label textures, and measured panel clearance; calculation and interpretation code is unchanged. WebGL fallback is inspectable here; GPU animation and physical Safari still need device verification.

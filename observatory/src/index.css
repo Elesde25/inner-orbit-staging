@@ -325,3 +325,7 @@ summary:focus-visible {
 @media(max-width:1023px){.field{min-width:0;box-sizing:border-box;font-size:16px;min-height:48px}}
 
 @media(max-width:1023px){.chart-planet-rail{display:none}}
+
+/* Keep the reading below the measured chart controls, including wrapped rows. */
+@media(min-width:1024px){.chart-reading{top:var(--chart-reading-top,152px);bottom:96px;max-height:none}}
+@media(max-width:1023px){.chart-reading[data-expanded="true"]{max-height:calc(100% - var(--chart-reading-top,160px) - 66px)}}
