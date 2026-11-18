@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const M=require('../dist/universe-model.js');
+const M=require('../public/universe-model.js');
 assert.equal(M.validDate('2024-02-29'),true);assert.equal(M.validDate('2023-02-29'),false);assert.equal(M.validDate('2024-13-01'),false);
 assert.deepEqual(M.reduce(39),{value:3,trail:[39,12,3]});assert.equal(M.reduce(29).value,11);assert.equal(M.reduce(22).value,22);assert.equal(M.reduce(33).value,33);assert.equal(M.reduce(22,false).value,4);
 const n=M.numerology('1997-08-14','Alex Morgan','2026-11-12');assert.equal(n.life.value,3);assert.equal(n.names.expression.value,11);assert.equal(n.names.soul.value,4);assert.equal(n.names.personality.value,7);assert.equal(n.cycles.year.value,5);assert.equal(n.cycles.month.value,7);assert.equal(n.cycles.day.value,1);

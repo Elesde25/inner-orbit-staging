@@ -39,3 +39,15 @@ Syntax checks for both scripts. Browser checks at 320, 390, 768, 1365, and 2160 
 ### Home Galaxy environment
 
 `dist/assets/home-galaxy.webp` was created with the built-in image generation tool and optimized as WebP. Final prompt: a spacious violet and champagne-gold spiral galaxy seen at a gentle oblique angle, intimate central gold star, flowing stardust rivers forming a personal celestial sanctuary, ink-plum space, amethyst nebula clouds, pinprick stars and subtle dimensional depth; premium cinematic game art; darker upper-left and lower corners for real interface controls; no people, architecture, lettering, UI, or foreground planets.
+
+## Uploaded Observatory and account Soul Journal
+
+The original static experience is preserved under `public/`. `#observatory` and `#expert` embed the uploaded React/Three.js chart; `#soul-journal` opens the shared journal. Prior chart tools remain under `#observatory-classic`. Actual chart inputs are browser-local, while explicitly saved journal questions, answers and context use account-owned D1 records.
+
+Chart source: `observatory/`. Install its locked dependencies with `npm ci --prefix observatory`, then `npm run chart:build`. This updates the committed standalone chart under `public/observatory/`. Run the standard Sites build for the Worker and all static assets. Both sources must be committed together.
+
+D1 schema/migrations: `db/schema.ts`, `drizzle/`. Account endpoints: `app/api/orbit/[...path]/route.ts`. Passwords use unique salts and PBKDF2-SHA256; sessions use random, server-hashed tokens in HttpOnly/SameSite cookies. Authentication attempts are throttled. Journal reads/deletes are scoped to the authenticated account. No passwords or session tokens are stored in localStorage.
+
+`npm run test:journal` tests the actual API handler against SQLite through a D1-compatible adapter. It covers registration, login, saving, sign-out revocation, returning sessions, account separation, deletion authorization, validation and cross-origin rejection. Test accounts are ephemeral and never added to production. The uploaded calculation engine is unchanged.
+
+Limitations: email verification and password recovery are not implemented; the UI discloses this. Journal accounts do not synchronize all existing browser-local universe progress or chart inputs. WebGL is optional: automatic interactive 2D fallback preserves chart and reading access. Hardware-backed 3D and physical iPad Safari require device QA.

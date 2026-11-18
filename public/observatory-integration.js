@@ -1,0 +1,19 @@
+/* The uploaded Observatory runs in an isolated viewport; existing universe state is untouched. */
+function installImportedObservatory(){
+ window.addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==document.querySelector('.imported-observatory iframe')?.contentWindow||e.data?.type!=='inner-orbit-chart')return;
+  const c=e.data.chart;if(!c||!Array.isArray(c.planets)||c.planets.length!==10||!Number.isFinite(c.utcMs))return;
+  let birth={};try{birth=JSON.parse(localStorage.getItem('inner-orbit:imported-birth:v1')||localStorage.getItem('inner-orbit-natal-input')||'{}')}catch{}
+  natalChart={input:{date:birth.date||c.dateLabel,time:birth.time||c.timeLabel,cityLabel:c.placeLabel,lat:c.latitude,lon:c.longitude,zone:birth.tz||birth.zone||'UTC',unknown:!c.timeKnown},utc:new Date(c.utcMs).toISOString(),planets:c.planets.map(p=>({name:p.name,longitude:p.lon,retrograde:p.retro})),asc:c.timeKnown?c.ascLon:null,mc:c.timeKnown?c.mcLon:null,cusps:c.timeKnown?c.cusps:[],unknown:!c.timeKnown,precision:c.ephemeris.name};
+  if(natalChart.planets.every(p=>Number.isFinite(p.longitude)))natalUpdateThemes();
+ });
+ const legacy=views.observatory;
+ views['observatory-classic']=legacy;
+ const frame=(journal=false)=>`<section class="imported-observatory"><iframe title="${journal?'Soul Journal — account reflections':'Interactive Observatory — your natal sky'}" src="/observatory/${journal?'?journal=1':state.route==='expert'?'?mode=deep':''}" allow="fullscreen" loading="eager"></iframe></section>`;
+ views.observatory=()=>frame(); views.expert=()=>frame(); views['soul-journal']=()=>frame(true);
+ queueMicrotask(()=>{const a=document.createElement('a');a.href='#soul-journal';a.textContent='✧ Soul Journal · Your saved reflections';document.querySelector('.menu-grid')?.append(a)});
+ const menu=document.querySelector('.menu-grid');
+ // Menu is populated later by app.js. Retain a visible account journal link in the header.
+ const nav=document.querySelector('.primary');if(nav){const a=document.createElement('a');a.href='#soul-journal';a.textContent='Soul Journal';nav.append(a)}
+ const style=document.createElement('style');style.textContent='.imported-observatory{height:calc(100dvh - 100px);min-height:540px;width:100%;position:relative}.imported-observatory iframe{height:100%;width:100%;border:0;display:block}body:has(.imported-observatory) #main{padding:0;max-width:none}body:has(.imported-observatory) footer{display:none}@media(max-width:767px){.imported-observatory{height:calc(100dvh - 78px);min-height:0}}';document.head.append(style);
+}

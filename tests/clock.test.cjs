@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const Core=require('../dist/natal-core.js'),Tools=require('../dist/natal-tools.js');
-const source=fs.readFileSync(require('node:path').join(__dirname,'../dist/universe.js'),'utf8');
+const Core=require('../public/natal-core.js'),Tools=require('../public/natal-tools.js');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../public/universe.js'),'utf8');
 const scope={NatalTools:Tools,natalChart:null};vm.createContext(scope);
 vm.runInContext(source.slice(source.indexOf('let clockSkyCache='),source.indexOf('function clockAspectMeaning')),scope);
 const guest=scope.clockSnapshot('1997-08-14');

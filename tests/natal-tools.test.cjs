@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const Tools=require('../dist/natal-tools.js'),Core=require('../dist/natal-core.js');
+const Tools=require('../public/natal-tools.js'),Core=require('../public/natal-core.js');
 const birth=Core.calculate({date:'1997-08-14',time:'06:24',zone:'America/Denver',lat:39.7392,lon:-104.9903,houses:'whole',unknown:false});
 const original=JSON.stringify(birth);
 const same=Tools.transit('1997-08-14','12:24',birth.planets,3);

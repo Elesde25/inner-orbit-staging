@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const OrbitMath=require('../dist/universe-model.js'),source=fs.readFileSync(path.join(__dirname,'../dist/universe.js'),'utf8');
+const OrbitMath=require('../public/universe-model.js'),source=fs.readFileSync(path.join(__dirname,'../public/universe.js'),'utf8');
 const values=new Map([['unrelated-progress','keep']]);const scope={OrbitMath,universeSession:{},localStorage:{getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)}};
 vm.createContext(scope);vm.runInContext(source.slice(source.indexOf('const numerologyStorageKey='),source.indexOf('const chartPlanets=')),scope);
 Object.assign(scope.universeSession,{name:'Alex Morgan',birth:'',date:'2026-11-15'});assert.equal(scope.saveNumerologyReading(),true);scope.universeSession={};assert.equal(scope.restoreNumerologyReading(),true);const n=scope.universeSession.numbers;assert.equal(n.names.expression.value,11);assert.equal(n.names.soul.value,4);assert.equal(n.names.personality.value,7);assert.equal(n.life,null);assert.equal(scope.universeSession.numberSaved,true);

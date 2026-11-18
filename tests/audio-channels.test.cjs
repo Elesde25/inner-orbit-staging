@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const source=fs.readFileSync(require('node:path').join(__dirname,'../dist/threshold.js'),'utf8');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../public/threshold.js'),'utf8');
 const saved=[];const param=()=>({value:0,setValueAtTime(v){this.value=v},setTargetAtTime(v){this.value=v},cancelScheduledValues(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}});
 const node=()=>({gain:param(),connect(n){this.output=n},disconnect(){}});
 class Context{constructor(){this.currentTime=0;this.state='running';this.destination={};this.oscillators=[]}createGain(){return node()}createAnalyser(){return node()}createMediaElementSource(){return node()}addEventListener(){}resume(){return Promise.resolve()}createOscillator(){const n={...node(),frequency:{value:0},start(){},stop(){this.stopped=true}};this.oscillators.push(n);return n}}
