@@ -37,5 +37,9 @@ a.feature-destination:hover,a.feature-destination:focus-visible{border-color:#ff
 .feature-alchemy article>:not(.destination-icon):not(.feature-number){grid-column:2}
 .feature-alchemy p{max-width:900px;margin-bottom:12px}
 @media(max-width:700px){.feature-alchemy article{display:flex}.feature-alchemy article>.destination-icon{align-self:flex-start;margin-bottom:17px}.feature-category{font-size:.8125rem}}
-.library-celestial-object{display:block;width:120px;height:120px;margin:auto;filter:drop-shadow(0 0 16px #bf83ff80)}.library-celestial-object img{width:100%;height:100%;object-fit:contain}.soul-vista:not(.list-mode) .realm-library{--x:12%!important;--y:105%!important}.global-ledger-link{position:fixed;bottom:15px;left:15px;z-index:45;padding:10px 15px;background:#140b24eb;border:1px solid #d9b36a88;border-radius:20px;color:#f4dfb4;font:14px/1.4 var(--sans);backdrop-filter:blur(12px)}.feature-preview[href]{display:grid}
-@media(max-width:1050px){.soul-vista:not(.list-mode) .realm-library{--x:25%!important;--y:103%!important}}
+.library-celestial-object{display:block;width:120px;height:120px;margin:auto;filter:drop-shadow(0 0 16px #bf83ff80)}.library-celestial-object img{width:100%;height:100%;object-fit:contain}.soul-vista:not(.list-mode) .realm-library{--x:88%!important;--y:108%!important}.global-ledger-link{position:fixed;bottom:15px;left:15px;z-index:45;padding:10px 15px;background:#140b24eb;border:1px solid #d9b36a88;border-radius:20px;color:#f4dfb4;font:14px/1.4 var(--sans);backdrop-filter:blur(12px)}.feature-preview[href]{display:grid}
+@media(max-width:1050px){.soul-vista:not(.list-mode) .realm-library{--x:75%!important;--y:103%!important}}
+
+@media(max-width:700px){.feature-preview[href]{display:flex}}
+@media(max-width:1050px){.soul-vista:not(.list-mode) .realm-library{--x:25%!important;--y:111%!important}.soul-vista:not(.list-mode) .realm-library .realm-whisper{display:none}.soul-vista:not(.list-mode) .realm-library .library-celestial-object{width:100px!important;height:100px!important}}
+@media(max-width:1050px){.soul-vista:not(.list-mode) .realm-library .realm-label .realm-whisper{display:none!important}}

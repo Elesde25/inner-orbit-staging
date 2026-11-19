@@ -15,7 +15,7 @@ function bindSoulSpace(){
  const controls=document.createElement('div');controls.className='soul-camera-controls';controls.innerHTML='<span id="soul-camera-help">Drag the sky to look around</span><div role="group" aria-label="Look around your universe"><button data-look="left" aria-label="Look left">←</button><button data-look="center" aria-label="Center the universe">◎</button><button data-look="right" aria-label="Look right">→</button></div><small id="soul-camera-position" aria-live="polite">At your soul seat</small>';hub.append(controls);
  const handle=document.createElement('button');handle.className='soul-look-handle';handle.setAttribute('aria-label','Look around the sky. Drag, or use arrow keys.');handle.setAttribute('aria-describedby','soul-camera-help');handle.innerHTML='✧ <span>Look around</span> <span aria-hidden="true">↔</span>';hub.append(handle);
  const depths=[.85,1.1,.8,1.05,1,.95,1.16,.9];
- const realms=[...hub.querySelectorAll('[data-realm]')];realms.forEach((el,i)=>{el.style.setProperty('--realm-depth',depths[i]);el.insertAdjacentHTML('afterbegin','<span class="realm-ground" aria-hidden="true"></span><span class="realm-lantern" aria-hidden="true"></span>')});
+ const realms=[...hub.querySelectorAll('[data-realm]')];realms.forEach((el,i)=>{el.style.setProperty('--realm-depth',depths[i]??1);el.insertAdjacentHTML('afterbegin','<span class="realm-ground" aria-hidden="true"></span><span class="realm-lantern" aria-hidden="true"></span>')});
  const clamp=(n,m)=>Math.max(-m,Math.min(m,n));
  function paint(){
   const list=worldState.list,mobile=hub.clientWidth<601,limit=mobile?24:80;

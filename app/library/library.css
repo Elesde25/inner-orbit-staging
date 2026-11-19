@@ -66,14 +66,6 @@
 .ornate-corner::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
 /* ---------- ambient animations ---------- */
-@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
-@keyframes drift { 0%,100% { transform: translate(0,0) } 50% { transform: translate(14px,-18px) } }
-@keyframes shimmer { 0% { background-position: -200% center } 100% { background-position: 200% center } }
-@keyframes glowPulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
-@keyframes spinSlow { to { transform: rotate(360deg) } }
-@keyframes portalGlow { 0%,100% { box-shadow: 0 0 24px rgba(232,196,118,.25), inset 0 0 30px rgba(124,58,237,.35) } 50% { box-shadow: 0 0 60px rgba(232,196,118,.5), inset 0 0 50px rgba(124,58,237,.55) } }
-@keyframes riseIn { from { opacity:0; transform: translateY(26px) } to { opacity:1; transform: translateY(0) } }
-@keyframes candleFlicker { 0%,100% { opacity:1 } 20% { opacity:.82 } 40% { opacity:.95 } 60% { opacity:.78 } 80% { opacity:.92 } }
 
 .animate-floaty { animation: floaty 7s ease-in-out infinite; }
 .animate-drift { animation: drift 12s ease-in-out infinite; }
@@ -140,15 +132,6 @@
 .curl-right { left: 0; background: linear-gradient(90deg, rgba(43,25,8,.35), transparent); border-radius: 6px 0 0 6px; }
 
 /* page turn */
-@keyframes pageTurnRight {
-  0% { transform: rotateY(0deg); opacity:1; }
-  100% { transform: rotateY(-18deg) translateX(-14px); opacity:0; }
-}
-@keyframes pageTurnLeft {
-  0% { transform: rotateY(0deg); opacity:1; }
-  100% { transform: rotateY(18deg) translateX(14px); opacity:0; }
-}
-@keyframes pageEnter { from { opacity:0 } to { opacity:1 } }
 
 /* ---------- reader text ---------- */
 .reader-body p { margin-bottom: .9em; }
@@ -210,8 +193,6 @@ button:hover .artifact-volume, button:focus-visible .artifact-volume { transform
 .turn-back { transform:rotateY(180deg); background:linear-gradient(90deg,#ecdbb7,#fff5df 30%,#f2e2bf 100%); border:1px solid #d1bd92; }
 .turn-night .turn-back {background:linear-gradient(90deg,#181225,#2b2140,#171122);border-color:#4f3e4d;}
 .turn-back-ornament { position:absolute; bottom:9%; left:0; right:0; text-align:center; color:#ad9361; font:italic 2rem Georgia; opacity:.5; }
-@keyframes leaf-forward { 0% {transform:rotateY(0deg)} 50% {transform:rotateY(-90deg)} 100% {transform:rotateY(-180deg)} }
-@keyframes leaf-backward { 0% {transform:rotateY(0deg)} 50% {transform:rotateY(90deg)} 100% {transform:rotateY(180deg)} }
 @media (max-width:1023px) { .tome-shell {max-width:42rem;} }
 @media (max-width:640px) { .tome-shell {padding:8px 8px 11px} .turn-layer {top:8px;bottom:11px}.turn-layer.single {left:8px;right:8px} }
 
@@ -278,7 +259,6 @@ button:hover .artifact-volume, button:focus-visible .artifact-volume { transform
 .model-controls div {display:flex;gap:8px}.model-controls button {border:1px solid #c5a36377;border-radius:100px;padding:4px 12px;color:#f7dd9a;background:#100a1b;min-height:34px;}
 .is-opening .model-book {transform:rotateX(-4deg) rotateY(0deg)!important;transition:transform .35s ease;}
 .is-opening .model-board {animation:open-board 1.25s cubic-bezier(.45,0,.25,1) both;}
-@keyframes open-board {0%,15%{transform:translateZ(20px) rotateY(0deg)}100%{transform:translateZ(20px) rotateY(-165deg)}}
 .page-grab {position:absolute;top:16%;bottom:16%;z-index:9;width:25px;touch-action:none;cursor:grab;color:#876b3c;background:transparent;border:0;opacity:.48;}
 .page-grab:focus-visible,.page-grab:hover {opacity:1;background:#ae8b4c22;outline:1px solid #9c7638;}
 .page-grab:active {cursor:grabbing}.page-grab:disabled {opacity:0;pointer-events:none}.page-grab-prev {left:13px}.page-grab-next {right:13px}.page-grab span {display:block;font:32px Georgia,serif;text-shadow:0 1px #fff;}
@@ -321,3 +301,27 @@ button:hover .shelf-artifact-image,button:focus-visible .shelf-artifact-image{tr
 }
 .library-status{position:fixed;bottom:10px;left:10px;z-index:130;max-width:calc(100vw - 20px);padding:10px 14px;background:#100920f5;color:#f4dfb4;border:1px solid #e8c47666;border-radius:12px;font:13px/1.5 Inter,system-ui}.library-status button,.library-status a{margin-left:10px;text-decoration:underline}.library-status:empty{display:none}.library-account{padding:32px;max-width:640px;margin:15vh auto;color:#f4dfb4;background:#140d29;border:1px solid #e8c47666;border-radius:20px}.library-account input{display:block;width:100%;padding:12px;margin:12px 0;border:1px solid #e8c47666;border-radius:8px}.library-account button{padding:12px;margin:8px;border:1px solid #e8c47666;border-radius:8px}.celestial-library :focus-visible{outline:2px solid #f4d58c;outline-offset:4px}
 .library-sync-controls{display:flex;flex-wrap:wrap;gap:12px;max-width:550px;padding:12px 0 6px}.library-status summary{cursor:pointer}.library-status:not([open]){max-width:min(420px,calc(100vw - 20px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.library-status[open]{max-height:45dvh;overflow:auto}.library-status[open] button,.library-status[open] a{min-height:32px}.library-status summary:focus-visible{outline:2px solid #f4d58c}
+.celestial-library{min-height:100dvh;display:flow-root;background:#060312}body:has(.celestial-library){background:#060312}
+
+.library-account-label{display:none}.celestial-library:has(.tome-shell) .library-status:not([open]) .library-account-label{display:inline}.celestial-library:has(.tome-shell) .library-status:not([open]) .library-status-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:699px){.celestial-library .reader-tools{flex-wrap:wrap;justify-content:flex-end;min-width:0;width:calc(100% - 48px)}.celestial-library .reader-tools button{min-height:40px;flex-shrink:0}.celestial-library .reader-tools>button[aria-label="My Notes"]{padding:8px;font-size:12px}.celestial-library .library-status:not([open]){font-size:12px;padding:7px 10px}}
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+@keyframes drift { 0%,100% { transform: translate(0,0) } 50% { transform: translate(14px,-18px) } }
+@keyframes shimmer { 0% { background-position: -200% center } 100% { background-position: 200% center } }
+@keyframes glowPulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
+@keyframes spinSlow { to { transform: rotate(360deg) } }
+@keyframes portalGlow { 0%,100% { box-shadow: 0 0 24px rgba(232,196,118,.25), inset 0 0 30px rgba(124,58,237,.35) } 50% { box-shadow: 0 0 60px rgba(232,196,118,.5), inset 0 0 50px rgba(124,58,237,.55) } }
+@keyframes riseIn { from { opacity:0; transform: translateY(26px) } to { opacity:1; transform: translateY(0) } }
+@keyframes candleFlicker { 0%,100% { opacity:1 } 20% { opacity:.82 } 40% { opacity:.95 } 60% { opacity:.78 } 80% { opacity:.92 } }
+@keyframes pageTurnRight {
+  0% { transform: rotateY(0deg); opacity:1; }
+  100% { transform: rotateY(-18deg) translateX(-14px); opacity:0; }
+}
+@keyframes pageTurnLeft {
+  0% { transform: rotateY(0deg); opacity:1; }
+  100% { transform: rotateY(18deg) translateX(14px); opacity:0; }
+}
+@keyframes pageEnter { from { opacity:0 } to { opacity:1 } }
+@keyframes leaf-forward { 0% {transform:rotateY(0deg)} 50% {transform:rotateY(-90deg)} 100% {transform:rotateY(-180deg)} }
+@keyframes leaf-backward { 0% {transform:rotateY(0deg)} 50% {transform:rotateY(90deg)} 100% {transform:rotateY(180deg)} }
+@keyframes open-board {0%,15%{transform:translateZ(20px) rotateY(0deg)}100%{transform:translateZ(20px) rotateY(-165deg)}}

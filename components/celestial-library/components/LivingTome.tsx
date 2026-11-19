@@ -348,7 +348,7 @@ export default function LivingTome({ bookId, chapterId, initialPage, initialAnch
             <ListOrdered size={13} /> <span className="truncate">{chapter.title}</span>
           </button>
         </div>
-        <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
+        <div className="reader-tools ml-auto flex items-center gap-1 sm:gap-1.5">
           <button onClick={onNotes} className="rounded-full border border-[#e8c476]/40 px-3 py-2 text-xs text-[#f7dd9a]" aria-label="My Notes">▤ My Notes</button>
           <button onClick={() => setFindOpen(!findOpen)} className="rounded-full border border-white/10 p-2 text-[#c9bda0] transition hover:border-[#e8c476]/40 hover:text-[#f7dd9a]" title="Search within this book" aria-label="Search within this book"><Search size={15} /></button>
           <button onClick={() => setReaderPrefs({ fontSize: Math.max(15, prefs.fontSize - 1) })} className="rounded-full border border-white/10 p-2 text-[#c9bda0]" title="Smaller text" aria-label="Smaller text"><Type size={13} /></button>
