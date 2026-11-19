@@ -67,7 +67,7 @@ $$('.preview-invite').forEach(b=>b.addEventListener('click',()=>{b.textContent='
 $$('[data-guide]').forEach(b=>b.addEventListener('click',()=>{state.guide=Number(b.dataset.guide);rerender(`[data-guide="${state.guide}"]`)}));
 }
 initUniverse();initNatal();installExperience();installRealmJourneys();
-installImportedObservatory();
+installImportedObservatory();installNativeLibrary();
 $('.skip').addEventListener('click',e=>{e.preventDefault();$('#main h1')?.focus({preventScroll:false})});
 $('.menu-grid').innerHTML=destinations.map(([r,t,k])=>`<a href="#${r}">${destinationIcon(r)}<span class="explore-label"><small>${k}</small><span>${t}</span></span></a>`).join('');
 $('#menu-toggle').addEventListener('click',()=>{const open=$('#universe-menu').hidden;$('#universe-menu').hidden=!open;$('#menu-toggle').setAttribute('aria-expanded',String(open))});

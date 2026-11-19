@@ -17,7 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">{children}<a href="/library?ledger=1" className="native-ledger-link">Inner Ledger</a></body>
     </html>
   );
 }

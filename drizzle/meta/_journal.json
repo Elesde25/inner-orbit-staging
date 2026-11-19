@@ -15,6 +15,13 @@
       "when": 1795045422611,
       "tag": "0001_young_siren",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795075200000,
+      "tag": "0002_library_accounts",
+      "breakpoints": true
     }
   ]
 }
