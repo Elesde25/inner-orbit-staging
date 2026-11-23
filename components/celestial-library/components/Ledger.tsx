@@ -4,11 +4,11 @@ import type { LibraryStore } from '../hooks/useLibraryStore';
 import { uid, COLORS, type LedgerNote } from '../data/persistence';
 import { getBook } from '../data/library';
 
-export default function Ledger({store, onClose, onJump, current}:{store:LibraryStore; onClose:()=>void; onJump:(book:string,chapter:string,passage?:string)=>void; current?:{bookId:string;chapterId:string}}) {
+export default function Ledger({store, onClose, onJump, current, initialNoteId}:{store:LibraryStore; onClose:()=>void; onJump:(book:string,chapter:string,passage?:string)=>void; current?:{bookId:string;chapterId:string}; initialNoteId?:string}) {
  const panel=useRef<HTMLElement>(null);
  useEffect(()=>{const prior=document.activeElement as HTMLElement|null;const el=panel.current;const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();onClose()}if(e.key==='Tab'&&el){const focusable=Array.from(el.querySelectorAll<HTMLElement>('button:not(:disabled),input,textarea,a[href]'));const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}};el?.querySelector<HTMLElement>('button')?.focus();document.addEventListener('keydown',key,true);return()=>{document.removeEventListener('keydown',key,true);prior?.focus()}},[]);
  const [message,setMessage]=useState('');
- const [query,setQuery]=useState(''); const [tab,setTab]=useState<'notes'|'highlights'>('notes'); const [active,setActive]=useState<string|null>(null);
+ const [query,setQuery]=useState(''); const [tab,setTab]=useState<'notes'|'highlights'>('notes'); const [active,setActive]=useState<string|null>(initialNoteId ?? null);
  const note=store.ledger.find(n=>n.id===active); const q=query.toLowerCase();
  const patch=(change:Partial<LedgerNote>)=>store.setLedger(ns=>ns.map(n=>n.id===active?{...n,...change,updated:Date.now()}:n));
  const create=()=>{const n:LedgerNote={id:uid(),title:'Untitled note',text:'',tags:'',...current,updated:Date.now()};store.setLedger(ns=>[n,...ns]);setActive(n.id);setTab('notes')};

@@ -11,27 +11,37 @@ const LivingTome = lazy(() => import('./components/LivingTome'));
 const Ledger = lazy(() => import('./components/Ledger'));
 const SearchOverlay = lazy(() => import('./components/SearchOverlay'));
 import Starfield from './components/Starfield';
-
-type View = { name: 'atrium' } | { name: 'room'; roomId: RoomId } | { name: 'reader'; bookId: string; chapterId: string };
+import { libraryRouteUrl, readLibraryRoute, type LibraryView } from './navigation';
 
 export default function App() {
   const store = useLibraryStore();
-  const [view, setView] = useState<View>(() => {const p=new URLSearchParams(location.search),b=getBook(p.get('book')||'');const c=b?.chapters.find(c=>c.id===p.get('chapter'));return b&&c?{name:'reader',bookId:b.id,chapterId:c.id}:['wisdom','becoming','visionary','patterns'].includes(p.get('room')||'')?{name:'room',roomId:p.get('room') as RoomId}:{name:'atrium'};});
+  const [initialRoute] = useState(() => readLibraryRoute(location.search));
+  const [view, setView] = useState<LibraryView>(initialRoute.view);
   const [detailBook, setDetailBook] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [soulOpen, setSoulOpen] = useState(false);
-  const [ledgerOpen, setLedgerOpen] = useState(() => new URLSearchParams(location.search).has('ledger'));
+  const [ledgerOpen, setLedgerOpen] = useState(initialRoute.ledger);
   const [codexOpen, setCodexOpen] = useState(false);
   const [veil, setVeil] = useState<{ text: string; sub: string } | null>(null);
+  const traversalTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const cancelTraversal = useCallback(() => {
+    traversalTimers.current.forEach(clearTimeout);
+    traversalTimers.current = [];
+    setVeil(null);
+  }, []);
+  useEffect(() => () => traversalTimers.current.forEach(clearTimeout), []);
 
   const motionOff = store.store.readerPrefs.motionSafe || store.store.atmosphere === 'minimal';
 
   const traverse = useCallback((text: string, sub: string, fn: () => void, cinematic: boolean) => {
+    cancelTraversal();
     if (!cinematic || motionOff) { fn(); window.scrollTo(0, 0); return; }
     setVeil({ text, sub });
-    setTimeout(() => { fn(); window.scrollTo(0, 0); }, 450);
-    setTimeout(() => setVeil(null), 950);
-  }, [motionOff]);
+    traversalTimers.current = [
+      setTimeout(() => { fn(); window.scrollTo(0, 0); }, 450),
+      setTimeout(() => setVeil(null), 950),
+    ];
+  }, [motionOff, cancelTraversal]);
 
   const goHome = useCallback((cinematic = false) => traverse('The Grand Atrium', 'All portals await', () => setView({ name: 'atrium' }), cinematic), [traverse]);
   const goRoom = useCallback((roomId: RoomId, cinematic = true) => {
@@ -39,18 +49,19 @@ export default function App() {
     traverse(r.name, r.subtitle, () => setView({ name: 'room', roomId }), cinematic);
   }, [traverse]);
 
-  const [skipCover, setSkipCover] = useState(false);
-  const [readerAnchor,setReaderAnchor]=useState<PassageAnchor|undefined>(()=>{const p=new URLSearchParams(location.search);return p.get('passage')?{passageId:p.get('passage')!,offset:0}:undefined});
+  const [skipCover, setSkipCover] = useState(initialRoute.view.name === 'reader');
+  const [readerAnchor,setReaderAnchor]=useState<PassageAnchor|undefined>(initialRoute.anchor);
   const [readerPage, setReaderPage] = useState<number | undefined>(undefined);
   const openChapter = useCallback((bookId: string, chapterId: string, page?: number, direct = false, anchor?:PassageAnchor) => {
     const b = getBook(bookId);
     if (!b || b.chapters.length === 0) { setDetailBook(bookId); return; }
     const ch = b.chapters.find((c) => c.id === chapterId) ?? b.chapters[0];
+    cancelTraversal();
     setDetailBook(null); setSearchOpen(false);
     setReaderPage(page); setReaderAnchor(anchor); setSkipCover(direct);
     setView({ name: 'reader', bookId, chapterId: ch.id });
     window.scrollTo(0, 0);
-  }, []);
+  }, [cancelTraversal]);
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
@@ -65,8 +76,32 @@ export default function App() {
   useEffect(() => { if (!store.store.onboardingSeen) store.markOnboarded(); }, [store]);
 
   const historyReady=useRef(false),fromPop=useRef(false);
-  useEffect(()=>{const pop=()=>{const p=new URLSearchParams(location.search),b=getBook(p.get('book')||''),c=b?.chapters.find(c=>c.id===p.get('chapter'));fromPop.current=true;setView(b&&c?{name:'reader',bookId:b.id,chapterId:c.id}:['wisdom','becoming','visionary','patterns'].includes(p.get('room')||'')?{name:'room',roomId:p.get('room') as RoomId}:{name:'atrium'});setReaderAnchor(p.get('passage')?{passageId:p.get('passage')!,offset:0}:undefined);setDetailBook(null)};window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop)},[]);
-  useEffect(()=>{if(fromPop.current){fromPop.current=false;return}const p=new URLSearchParams();if(view.name==='reader'){p.set('book',view.bookId);p.set('chapter',view.chapterId);if(readerAnchor)p.set('passage',readerAnchor.passageId)}else if(view.name==='room')p.set('room',view.roomId);const target='/library'+(p.size?'?'+p:'');if(historyReady.current&&location.pathname+location.search!==target)history.pushState(null,'',target);historyReady.current=true;},[view,readerAnchor]);
+  useEffect(() => {
+    const pop = () => {
+      const route = readLibraryRoute(location.search);
+      fromPop.current = true;
+      cancelTraversal();
+      setView(route.view);
+      setReaderAnchor(route.anchor);
+      setReaderPage(undefined);
+      setSkipCover(true);
+      setLedgerOpen(route.ledger);
+      setDetailBook(null);
+      setSearchOpen(false);
+      setCodexOpen(false);
+    };
+    window.addEventListener('popstate', pop);
+    return () => window.removeEventListener('popstate', pop);
+  }, [cancelTraversal]);
+  useEffect(() => {
+    if (fromPop.current) { fromPop.current = false; return; }
+    const target = libraryRouteUrl({ view, anchor: readerAnchor, ledger: ledgerOpen });
+    if (location.pathname + location.search !== target) {
+      if (historyReady.current) history.pushState(history.state, '', target);
+      else history.replaceState(history.state, '', target);
+    }
+    historyReady.current = true;
+  }, [view, readerAnchor, ledgerOpen]);
   const roomId = view.name === 'reader' ? getBook(view.bookId)?.roomId ?? null : view.name === 'room' ? view.roomId : null;
 
   return (
@@ -82,7 +117,7 @@ export default function App() {
           onSearch={() => setSearchOpen(true)}
           onSoulHub={() => { location.href='/#home'; }}
           onCodex={() => setCodexOpen(true)}
-          onNotes={() => setLedgerOpen(true)}
+          onNotes={() => setLedgerOpen('1')}
         />
       )}
 
@@ -94,7 +129,7 @@ export default function App() {
       )}
       {view.name === 'reader' && (
         <LivingTome
-          key={view.bookId + view.chapterId + readerPage}
+          key={`${view.bookId}:${view.chapterId}:${readerPage}:${readerAnchor?.passageId}:${readerAnchor?.offset}`}
           bookId={view.bookId}
           chapterId={view.chapterId}
           initialPage={readerPage}
@@ -107,11 +142,11 @@ export default function App() {
             else setView({ name: 'atrium' });
           }}
           onNavigate={openChapter}
-          onNotes={() => setLedgerOpen(true)}
+          onNotes={() => setLedgerOpen('1')}
         />
       )}
 
-      {ledgerOpen && <Ledger store={store} onClose={()=>setLedgerOpen(false)} current={view.name==='reader'?{bookId:view.bookId,chapterId:view.chapterId}:undefined} onJump={(bookId,chapterId,passage)=>{
+      {ledgerOpen && <Ledger key={ledgerOpen} store={store} initialNoteId={ledgerOpen === '1' ? undefined : ledgerOpen} onClose={()=>setLedgerOpen(null)} current={view.name==='reader'?{bookId:view.bookId,chapterId:view.chapterId}:undefined} onJump={(bookId,chapterId,passage)=>{
         const chapter=getBook(bookId)?.chapters.find(c=>c.id===chapterId); if (!chapter) return;
         openChapter(bookId,chapterId,undefined,true,passage?{passageId:passage,offset:0}:undefined);
       }} />}
