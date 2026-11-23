@@ -83,3 +83,12 @@ node tests/library-api.mjs
 ```
 
 See `docs/library-integration-2026-11-23.md` for test evidence, local preview commands and remaining gates. This pass was not pushed or deployed.
+
+
+## Library account-switch safety — first scheduled cycle, November 23, 2026
+
+Fixed a reproducible stale-request bug in `LibraryHost`: a late account A load could replace account B's state and persist it under B's local cache key. Loads, background checks, error reporting and write locks now respect the current account generation. Mounted readers keep their original adapter; an invalidated adapter rejects access rather than saving old data through another account's adapter. Failed saves retain dirty local recovery and can be retried.
+
+Run the complete bounded suite with `npm run test:library`. It includes the real host and store hooks under controlled, deferred network responses, with a stub reading surface. The new regression reproduced the old-account overwrite before the fix. `react-test-renderer` is a development-only dependency pinned to the installed React version; it emits its upstream deprecation notice. No runtime test code or mock API is shipped.
+
+Details and limitations: `docs/library-account-safety-2026-11-23.md`. This local cycle does not establish live cross-device, physical-browser or complete account-system security acceptance.

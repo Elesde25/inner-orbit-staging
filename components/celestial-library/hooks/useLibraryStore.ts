@@ -3,13 +3,15 @@ import { getLibraryPersistence, defaults, type LibraryState, type LibrarySnapsho
 import type { Atmosphere, Bookmark, ProgressEntry } from '../data/types';
 
 export function useLibraryStore() {
+  // Bind this mounted reader to its account adapter, even while the host changes accounts.
+  const [adapter] = useState(getLibraryPersistence);
   // Read one consistent snapshot before subscribing. Never overwrite damaged storage.
-  const [loaded] = useState<{snapshot:LibrarySnapshot;failed:boolean}>(()=>{try{return {snapshot:getLibraryPersistence().load(),failed:false}}catch{return {snapshot:{version:2,library:defaults,highlights:[],ledger:[]},failed:true}}});
+  const [loaded] = useState<{snapshot:LibrarySnapshot;failed:boolean}>(()=>{try{return {snapshot:adapter.load(),failed:false}}catch{return {snapshot:{version:2,library:defaults,highlights:[],ledger:[]},failed:true}}});
   const [highlights,setHighlights]=useState(loaded.snapshot.highlights);
   const [ledger,setLedger]=useState(loaded.snapshot.ledger);
   const [store,setStore]=useState<LibraryState>(loaded.snapshot.library);
   const [storageError,setStorageError]=useState(loaded.failed);
-  useEffect(()=>{if(loaded.failed)return;try{getLibraryPersistence().save({version:2,library:store,highlights,ledger});setStorageError(false)}catch{setStorageError(true)}},[loaded.failed,store,highlights,ledger]);
+  useEffect(()=>{if(loaded.failed)return;try{adapter.save({version:2,library:store,highlights,ledger});setStorageError(false)}catch{setStorageError(true)}},[adapter,loaded.failed,store,highlights,ledger]);
 
   // respect OS reduced-motion on first run
   useEffect(() => {
