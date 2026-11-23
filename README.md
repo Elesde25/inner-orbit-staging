@@ -92,3 +92,9 @@ Fixed a reproducible stale-request bug in `LibraryHost`: a late account A load c
 Run the complete bounded suite with `npm run test:library`. It includes the real host and store hooks under controlled, deferred network responses, with a stub reading surface. The new regression reproduced the old-account overwrite before the fix. `react-test-renderer` is a development-only dependency pinned to the installed React version; it emits its upstream deprecation notice. No runtime test code or mock API is shipped.
 
 Details and limitations: `docs/library-account-safety-2026-11-23.md`. This local cycle does not establish live cross-device, physical-browser or complete account-system security acceptance.
+
+## Library logout and storage failure — November 23, 2026
+
+Sign-out now waits for any active account save and stops while edits remain unsynced. A browser storage quota failure no longer prevents account sync; the status explains when the browser recovery copy could not be saved. Guest changes remain available for export during the current session.
+
+`npm run test:library` covers deferred-save sign-out and simulated storage quota failure, plus prior account race, failed-save retry, API, model and navigation cases. See `docs/library-account-safety-2026-11-23.md`. Changes remain local and unpublished.

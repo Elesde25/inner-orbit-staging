@@ -14,6 +14,7 @@ let renderer;
 const pending = [];
 const requests = [];
 const records = new Map();
+let quotaError = false;
 const listeners = new Map();
 const response = (data, status = 200) => ({ ok: status < 400, status, json: async () => data });
 const deferred = () => { let resolve; const promise = new Promise(r => { resolve = r; }); return { promise, resolve }; };
@@ -21,7 +22,7 @@ const expectRequest = (path, value, method = 'GET') => pending.push({ path, valu
 const flush = async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); };
 const userA = { id: 'account-a', email: 'a@example.invalid' };
 const userB = { id: 'account-b', email: 'b@example.invalid' };
-globalThis.localStorage = { getItem: key => records.get(key) ?? null, setItem: (key, value) => records.set(key, value) };
+globalThis.localStorage = { getItem: key => records.get(key) ?? null, setItem: (key, value) => { if (quotaError) throw Error('QuotaExceededError'); records.set(key, value); } };
 globalThis.window = {
   addEventListener: (name, handler) => listeners.set(name, handler),
   removeEventListener: (name, handler) => { if (listeners.get(name) === handler) listeners.delete(name); },
@@ -133,6 +134,59 @@ try {
   assert.equal(cached.dirty, false); assert.equal(cached.revision, 2);
   await unmount();
   console.log('PASS failed saves retain dirty local recovery and manual retry commits it');
+
+  // Quota failure must still allow account-backed sync and recovery export.
+  expectRequest('/api/orbit/session', response({ user: userB }));
+  expectRequest('/api/library', remote(userB, 'B private note'));
+  await mount();
+  quotaError = true;
+  await act(async () => {
+    const changed = getLibraryPersistence().load(); changed.ledger[0].text = 'Account-synced despite browser quota';
+    getLibraryPersistence().save(changed); await flush();
+  });
+  expectRequest('/api/library', response({ revision: 2 }), 'PUT');
+  await click('Refresh / retry');
+  assert.equal(getLibraryPersistence().load().ledger[0].text, 'Account-synced despite browser quota');
+  assert(JSON.stringify(renderer.toJSON()).includes('browser recovery unavailable'));
+  quotaError = false;
+  await unmount();
+  console.log('PASS browser quota failure does not block account sync and reports recovery limits');
+
+  // Sign-out waits for an active save before revoking the account session.
+  expectRequest('/api/orbit/session', response({ user: userB }));
+  expectRequest('/api/library', remote(userB, 'B private note'));
+  await mount();
+  await act(async () => {
+    const changed = getLibraryPersistence().load(); changed.ledger[0].text = 'Must sync before sign-out';
+    getLibraryPersistence().save(changed); await flush();
+  });
+  const pendingSave = deferred();
+  expectRequest('/api/library', pendingSave.promise, 'PUT');
+  expectRequest('/api/orbit/logout', response({ ok: true }), 'POST');
+  expectRequest('/api/orbit/session', response({ user: null }));
+  await click('Sign out');
+  assert(requests.some(r => r.path === '/api/library' && r.method === 'PUT'));
+  assert(!requests.some(r => r.path === '/api/orbit/logout'), 'Logout raced ahead of active save');
+  await act(async () => { pendingSave.resolve(response({ revision: 2 })); await flush(); });
+  assert(requests.some(r => r.path === '/api/orbit/logout'), 'Logout did not continue after successful save');
+  await unmount();
+  console.log('PASS sign-out waits for active account save before revoking session');
+
+  // A failed flush must keep the session active so the user can retry.
+  expectRequest('/api/orbit/session', response({ user: userB }));
+  expectRequest('/api/library', remote(userB, 'B private note'));
+  await mount();
+  await act(async () => {
+    const changed = getLibraryPersistence().load(); changed.ledger[0].text = 'Keep session after failed save';
+    getLibraryPersistence().save(changed); await flush();
+  });
+  expectRequest('/api/library', response({ error: 'Offline test' }, 503), 'PUT');
+  const beforeFailedSignOut = requests.length;
+  await click('Sign out');
+  assert(!requests.slice(beforeFailedSignOut).some(r => r.path === '/api/orbit/logout'), 'Failed save still revoked the session');
+  assert.equal(JSON.parse(records.get('io:library:account-b:v2')).dirty, true);
+  await unmount();
+  console.log('PASS sign-out preserves session and dirty edits when save fails');
 
   // A mounted reader must not pick up a new account's module-global adapter for old effects.
   let oldStore, validA = true, savedB = [];
