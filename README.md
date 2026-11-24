@@ -110,3 +110,7 @@ If the session cannot be checked, the Library leaves account recovery untouched 
 ## Library two-tab reconnect check — November 23, 2026
 
 Host regression simulates a second tab committing while the current tab has a local edit. Refocus triggers conflict merge and saves the combined snapshot at the next revision. This is controlled host coverage; live two-tab browser acceptance remains open.
+
+## Local browser account-sync acceptance — November 23, 2026
+
+Two in-app tabs on the local Worker preview shared a disposable test account. A Ledger note saved in one tab appeared in the other after account refresh. Sign-out in one tab returned the other to Guest preview after reload. Temporary account and D1 records were removed; guest data was preserved. Live cross-device acceptance remains open.

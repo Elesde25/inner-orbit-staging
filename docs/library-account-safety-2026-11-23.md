@@ -70,3 +70,9 @@ Changed boot failure status to state that local account recovery was left untouc
 Added a host-level multi-tab simulation using a synthetic shared account snapshot. One tab makes a local edit while an external tab advances the server revision. On focus, the Library receives a compare-and-swap conflict, merges independent local/remote notes, retries the latest revision and clears its dirty state only after the simulated save succeeds.
 
 The focused test passed, then the full `npm run test:library` suite, focused Library TypeScript and `git diff --check` passed. This verifies the existing focus/revision-conflict path under controlled requests; it does not replace a real two-tab browser or live cross-device test. Those remain open, as do physical Safari, accessibility, GPU lifecycle and editorial review.
+
+## Local browser acceptance — two-tab account sync
+
+Used the existing local Worker preview at `http://127.0.0.1:4178/library` with two new in-app browser tabs. The local D1 started empty. Created a disposable account using an `.invalid` email, confirmed both tabs shared that account session, and created a synthetic Inner Ledger note in tab one. Tab two showed the note after its account refresh cycle. Signing out in tab one and reloading tab two returned it to Guest preview. No real account credentials or production records were used.
+
+Removed the temporary account, session, Library snapshot, journal rows and login-attempt row from the local D1; all five tables returned to zero rows. Existing guest library data remained intact. This proves same-browser local preview behavior only; live cross-device, real account and physical-browser acceptance remain open.
