@@ -102,3 +102,7 @@ Sign-out now waits for any active account save and stops while edits remain unsy
 ## Library stale logout guard — November 23, 2026
 
 Logout now requires the expected account ID and validates it against the current session cookie before deleting that session. Stale account requests return an error without clearing or revoking the replacement session. API and host regressions cover mismatched identities and valid logout. See `docs/library-account-safety-2026-11-23.md`.
+
+## Library offline startup — November 23, 2026
+
+If the session cannot be checked, the Library leaves account recovery untouched and tells the user to reconnect and retry. A host regression verifies no account snapshot request runs until the owner is confirmed, and retry restores the preserved local edit. Live browser and multi-device behavior remain unverified.

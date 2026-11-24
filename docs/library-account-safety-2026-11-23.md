@@ -56,3 +56,11 @@ Logout now requires the client to send its expected account ID. The server compa
 API regression uses two synthetic accounts, sends A's valid cookie with B's expected ID, verifies 409 and no `Set-Cookie`, confirms A remains signed in, then verifies A's matching logout succeeds. Host regression verifies the expected identity is sent after the pending save completes. `npm run test:library`, focused Library TypeScript, Worker/client build and `git diff --check` passed. Existing renderer deprecation, chunk-size and Vinext route-classification warnings remain.
 
 Live cross-device/logout concurrency remains unverified. Offline startup, multi-tab reconnection, physical Safari, accessibility, GPU lifecycle and editorial rights remain open. No push, publication, production account access or deployment.
+
+## Immediate fourth cycle — preserve recovery during offline startup
+
+The next IO-031 acceptance gap was startup without a reachable session endpoint. The host intentionally avoids anonymous fallback because it cannot confirm which account owns the cached records. The error view only showed the raw network error, so users had no clear confirmation that local recovery remained untouched.
+
+Changed boot failure status to state that local account recovery was left untouched and offer retry when connection returns. Added a real-host regression with a synthetic dirty account cache and rejected session request. It verifies no Library API request runs before session confirmation, the cached bytes remain unchanged, and retry restores the local note only after that account session succeeds.
+
+`npm run test:library`, focused Library TypeScript, Worker/client build and `git diff --check` passed. This is a controlled hook test, not live browser or device acceptance. Multi-tab reconnection and live cross-device synchronization remain open, along with physical Safari, accessibility, GPU lifecycle and editorial review. No production data or services were accessed.

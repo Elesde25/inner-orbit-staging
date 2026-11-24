@@ -52,6 +52,23 @@ try {
   const click = async text => { await act(async () => { renderer.root.findAllByType('button').find(b => b.props.children === text).props.onClick(); await flush(); }); };
   const unmount = async () => { await act(async () => { renderer.unmount(); await flush(); }); renderer = null; assert.equal(pending.length, 0); };
 
+  // Offline startup must leave an account cache untouched until its owner is confirmed.
+  const recovery = { snapshot: snapshot('Offline recovery'), base: emptySnapshot(), revision: 0, dirty: true };
+  records.set('io:library:account-a:v2', JSON.stringify(recovery));
+  expectRequest('/api/orbit/session', Promise.reject(Error('Network offline')));
+  await mount();
+  assert(JSON.stringify(renderer.toJSON()).includes('Network offline'));
+  assert(JSON.stringify(renderer.toJSON()).includes('Your local account recovery was left untouched'));
+  assert.equal(records.get('io:library:account-a:v2'), JSON.stringify(recovery));
+  assert(!requests.some(r => r.path === '/api/library'), 'Offline boot tried account API before session confirmation');
+  expectRequest('/api/orbit/session', response({ user: userA }));
+  expectRequest('/api/library', response({ userId: userA.id, snapshot: emptySnapshot(), revision: 0 }));
+  await click('Retry connection');
+  assert.equal(getLibraryPersistence().load().ledger[0].title, 'Offline recovery');
+  records.delete('io:library:account-a:v2');
+  await unmount();
+  console.log('PASS offline startup keeps account recovery untouched and retry restores after session confirmation');
+
   // A's request starts first, B finishes first, then A returns late.
   const lateA = deferred();
   expectRequest('/api/orbit/session', response({ user: userA }));
