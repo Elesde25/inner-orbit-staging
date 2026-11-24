@@ -69,6 +69,34 @@ try {
   await unmount();
   console.log('PASS offline startup keeps account recovery untouched and retry restores after session confirmation');
 
+  // Reconnecting an edited tab must merge a write committed by another tab.
+  const sharedBase = emptySnapshot();
+  sharedBase.ledger.push({ id: 'shared-base', title: 'Shared base', text: 'Base', tags: '', updated: 1 });
+  expectRequest('/api/orbit/session', response({ user: userA }));
+  expectRequest('/api/library', response({ userId: userA.id, snapshot: sharedBase, revision: 1 }));
+  await mount();
+  await act(async () => {
+    const changed = getLibraryPersistence().load();
+    changed.ledger.push({ id: 'local-tab', title: 'Local tab edit', text: 'Local', tags: '', updated: 2 });
+    getLibraryPersistence().save(changed); await flush();
+  });
+  const remoteTab = structuredClone(sharedBase);
+  remoteTab.ledger.push({ id: 'remote-tab', title: 'Other tab edit', text: 'Remote', tags: '', updated: 3 });
+  expectRequest('/api/orbit/session', response({ user: userA }));
+  expectRequest('/api/library', response({ error: 'Another device changed these records.', snapshot: remoteTab, revision: 2 }, 409), 'PUT');
+  await act(async () => { listeners.get('focus')(); await flush(); });
+  let mergedTitles = getLibraryPersistence().load().ledger.map(note => note.title);
+  assert(mergedTitles.includes('Local tab edit'));
+  assert(mergedTitles.includes('Other tab edit'));
+  expectRequest('/api/orbit/session', response({ user: userA }));
+  expectRequest('/api/library', response({ revision: 3 }), 'PUT');
+  await act(async () => { listeners.get('focus')(); await flush(); });
+  const recovered = JSON.parse(records.get('io:library:account-a:v2'));
+  assert.equal(recovered.revision, 3);
+  assert.equal(recovered.dirty, false);
+  await unmount();
+  console.log('PASS focus reconnect merges concurrent tab edits and saves latest revision');
+
   // A's request starts first, B finishes first, then A returns late.
   const lateA = deferred();
   expectRequest('/api/orbit/session', response({ user: userA }));

@@ -64,3 +64,9 @@ The next IO-031 acceptance gap was startup without a reachable session endpoint.
 Changed boot failure status to state that local account recovery was left untouched and offer retry when connection returns. Added a real-host regression with a synthetic dirty account cache and rejected session request. It verifies no Library API request runs before session confirmation, the cached bytes remain unchanged, and retry restores the local note only after that account session succeeds.
 
 `npm run test:library`, focused Library TypeScript, Worker/client build and `git diff --check` passed. This is a controlled hook test, not live browser or device acceptance. Multi-tab reconnection and live cross-device synchronization remain open, along with physical Safari, accessibility, GPU lifecycle and editorial review. No production data or services were accessed.
+
+## Immediate fifth cycle — two-tab reconnect acceptance
+
+Added a host-level multi-tab simulation using a synthetic shared account snapshot. One tab makes a local edit while an external tab advances the server revision. On focus, the Library receives a compare-and-swap conflict, merges independent local/remote notes, retries the latest revision and clears its dirty state only after the simulated save succeeds.
+
+The focused test passed, then the full `npm run test:library` suite, focused Library TypeScript and `git diff --check` passed. This verifies the existing focus/revision-conflict path under controlled requests; it does not replace a real two-tab browser or live cross-device test. Those remain open, as do physical Safari, accessibility, GPU lifecycle and editorial review.

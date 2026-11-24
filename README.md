@@ -106,3 +106,7 @@ Logout now requires the expected account ID and validates it against the current
 ## Library offline startup — November 23, 2026
 
 If the session cannot be checked, the Library leaves account recovery untouched and tells the user to reconnect and retry. A host regression verifies no account snapshot request runs until the owner is confirmed, and retry restores the preserved local edit. Live browser and multi-device behavior remain unverified.
+
+## Library two-tab reconnect check — November 23, 2026
+
+Host regression simulates a second tab committing while the current tab has a local edit. Refocus triggers conflict merge and saves the combined snapshot at the next revision. This is controlled host coverage; live two-tab browser acceptance remains open.
