@@ -28,7 +28,7 @@ globalThis.window = {
   removeEventListener: (name, handler) => { if (listeners.get(name) === handler) listeners.delete(name); },
 };
 globalThis.fetch = async (path, options = {}) => {
-  requests.push({ path, method: options.method || 'GET' });
+  requests.push({ path, method: options.method || 'GET', body: options.body });
   const planned = pending.shift();
   assert(planned, `Unexpected request: ${path}`);
   assert.equal(path, planned.path);
@@ -169,6 +169,7 @@ try {
   assert(!requests.some(r => r.path === '/api/orbit/logout'), 'Logout raced ahead of active save');
   await act(async () => { pendingSave.resolve(response({ revision: 2 })); await flush(); });
   assert(requests.some(r => r.path === '/api/orbit/logout'), 'Logout did not continue after successful save');
+  assert.equal(requests.find(r => r.path === '/api/orbit/logout').body, JSON.stringify({ userId: userB.id }));
   await unmount();
   console.log('PASS sign-out waits for active account save before revoking session');
 

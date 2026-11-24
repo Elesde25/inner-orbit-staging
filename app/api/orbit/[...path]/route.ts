@@ -17,8 +17,13 @@ async function api(req:Request){
  const user=token?await db.prepare('SELECT accounts.id, accounts.email FROM sessions JOIN accounts ON accounts.id=sessions.user_id WHERE token=? AND expires>?').bind(tokenHash,Date.now()).first<{id:string,email:string}>():null;
  if(req.method==='GET'&&action==='session'){await db.prepare('SELECT 1 FROM accounts LIMIT 1').first();return json({user});}
  const cookie=(value:string,max=2592000)=>`io_session=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${max}${url.protocol==='https:'?'; Secure':''}`;
- if(req.method==='POST'&&action==='logout'){if(token)await db.prepare('DELETE FROM sessions WHERE token=?').bind(tokenHash).run();return json({ok:true},200,cookie('',0));}
  let body:any={};if(mut){const raw=await req.text();if(raw.length>24000)return json({error:'Entry is too long.'},413);try{body=JSON.parse(raw)}catch{return json({error:'Invalid request.'},400)}}
+ if(req.method==='POST'&&action==='logout'){
+  if(typeof body.userId!=='string')return json({error:'Confirm the account before signing out.'},400);
+  if(!user)return json({error:'Your session has changed. Refresh account status before signing out.'},401);
+  if(user.id!==body.userId)return json({error:'Your session has changed. Refresh account status before signing out.'},409);
+  await db.prepare('DELETE FROM sessions WHERE token=? AND user_id=?').bind(tokenHash,user.id).run();return json({ok:true},200,cookie('',0));
+ }
  if(req.method==='POST'&&(action==='login'||action==='register')){
   const email=typeof body.email==='string'?body.email.trim().toLowerCase():'',pass=body.password;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||typeof pass!=='string'||pass.length<12||pass.length>128)return json({error:'Use a valid email and a password of 12–128 characters.'},400);

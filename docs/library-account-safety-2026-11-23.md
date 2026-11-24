@@ -46,3 +46,13 @@ Added host regression cases for a simulated storage quota exception, sign-out du
 Browser `Storage.setItem()` can throw `QuotaExceededError` when storage capacity is exhausted; the code now handles failed cache writes without suppressing the independent account save. Reference: https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem .
 
 Remaining: offline startup without a confirmed session, multi-tab reconnection, live cross-device acceptance, physical Safari, accessibility, GPU lifecycle and editorial rights. No push, publication, production data access or deployment.
+
+## Immediate third cycle — bind logout to the current account
+
+The previous cycle guarded the client save flow but left the logout endpoint willing to revoke whichever session cookie arrived. A stale tab could submit an old account's logout after the cookie changed to another signed-in account.
+
+Logout now requires the client to send its expected account ID. The server compares it with the identity resolved from the current HttpOnly session cookie before deleting that exact token/account pair. Missing identity returns 400; missing session returns 401; mismatch returns 409 without deleting a session or clearing the cookie. On 401/409, the client reloads current session state. Cloudflare Workers treats incoming cookies as request headers; the server continues to resolve identity from the HttpOnly cookie and uses the body only as a stale-operation guard. Reference: https://developers.cloudflare.com/workers/runtime-apis/request/ .
+
+API regression uses two synthetic accounts, sends A's valid cookie with B's expected ID, verifies 409 and no `Set-Cookie`, confirms A remains signed in, then verifies A's matching logout succeeds. Host regression verifies the expected identity is sent after the pending save completes. `npm run test:library`, focused Library TypeScript, Worker/client build and `git diff --check` passed. Existing renderer deprecation, chunk-size and Vinext route-classification warnings remain.
+
+Live cross-device/logout concurrency remains unverified. Offline startup, multi-tab reconnection, physical Safari, accessibility, GPU lifecycle and editorial rights remain open. No push, publication, production account access or deployment.

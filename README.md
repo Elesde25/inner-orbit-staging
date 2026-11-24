@@ -98,3 +98,7 @@ Details and limitations: `docs/library-account-safety-2026-11-23.md`. This local
 Sign-out now waits for any active account save and stops while edits remain unsynced. A browser storage quota failure no longer prevents account sync; the status explains when the browser recovery copy could not be saved. Guest changes remain available for export during the current session.
 
 `npm run test:library` covers deferred-save sign-out and simulated storage quota failure, plus prior account race, failed-save retry, API, model and navigation cases. See `docs/library-account-safety-2026-11-23.md`. Changes remain local and unpublished.
+
+## Library stale logout guard — November 23, 2026
+
+Logout now requires the expected account ID and validates it against the current session cookie before deleting that session. Stale account requests return an error without clearing or revoking the replacement session. API and host regressions cover mismatched identities and valid logout. See `docs/library-account-safety-2026-11-23.md`.
