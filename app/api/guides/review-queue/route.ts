@@ -68,13 +68,18 @@ async function handle(request: Request) {
       reviewed_at=?,review_note=?,updated_at=? WHERE id=? AND status=? AND EXISTS
       (SELECT 1 FROM guide_providers WHERE id=guide_offerings.provider_id AND status IN ${parent})`)
       .bind(next, access.userId, now, note, now, offeringId, prior);
+    const expireHolds = env.DB.prepare(`UPDATE guide_reservations SET status='expired',updated_at=?
+      WHERE status='held' AND expires_at<=? AND slot_id IN
+      (SELECT id FROM guide_availability_slots WHERE offering_id=? AND status='open') AND EXISTS
+      (SELECT 1 FROM guide_offerings WHERE id=? AND status=? AND reviewer_id=? AND reviewed_at=?)`)
+      .bind(now, now, offeringId, offeringId, next, access.userId, now);
     const slotUpdate = env.DB.prepare(`UPDATE guide_availability_slots SET status='closed',updated_at=?
       WHERE offering_id=? AND status='open' AND NOT EXISTS
       (SELECT 1 FROM guide_reservations WHERE slot_id=guide_availability_slots.id
         AND status IN ('held','confirmed')) AND EXISTS
       (SELECT 1 FROM guide_offerings WHERE id=? AND status=? AND reviewer_id=? AND reviewed_at=?)`)
       .bind(now, offeringId, offeringId, next, access.userId, now);
-    const results = await env.DB.batch([offeringUpdate, slotUpdate]);
+    const results = await env.DB.batch([offeringUpdate, expireHolds, slotUpdate]);
     if (results[0].meta.changes !== 1) return json({ error: 'This offering changed or is unavailable.' }, 409);
     return json({ offeringId, status: next });
   }
@@ -100,13 +105,18 @@ async function handle(request: Request) {
       WHERE provider_id=? AND status='approved' AND EXISTS
       (SELECT 1 FROM guide_providers WHERE id=? AND status='suspended' AND reviewer_id=? AND reviewed_at=?)`)
       .bind(access.userId, now, note, now, providerId, providerId, access.userId, now);
+  const expireHolds = env.DB.prepare(`UPDATE guide_reservations SET status='expired',updated_at=?
+    WHERE status='held' AND expires_at<=? AND slot_id IN
+    (SELECT id FROM guide_availability_slots WHERE provider_id=? AND status='open') AND EXISTS
+    (SELECT 1 FROM guide_providers WHERE id=? AND status=? AND reviewer_id=? AND reviewed_at=?)`)
+    .bind(now, now, providerId, providerId, nextStatus, access.userId, now);
   const slotUpdate = env.DB.prepare(`UPDATE guide_availability_slots SET status='closed',updated_at=?
     WHERE provider_id=? AND status='open' AND NOT EXISTS
     (SELECT 1 FROM guide_reservations WHERE slot_id=guide_availability_slots.id
       AND status IN ('held','confirmed')) AND EXISTS
     (SELECT 1 FROM guide_providers WHERE id=? AND status=? AND reviewer_id=? AND reviewed_at=?)`)
     .bind(now, providerId, providerId, nextStatus, access.userId, now);
-  const results = await env.DB.batch([providerUpdate, offeringUpdate, slotUpdate]);
+  const results = await env.DB.batch([providerUpdate, offeringUpdate, expireHolds, slotUpdate]);
   if (results[0].meta.changes !== 1) return json({ error: 'This provider changed or is unavailable.' }, 409);
   return json({ providerId, status: nextStatus });
 }
