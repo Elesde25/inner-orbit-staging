@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const [url, cookie, screenshotPath, widthArg] = process.argv.slice(2);
+const [url, cookie, screenshotPath, widthArg, action] = process.argv.slice(2);
 if (!url || !/^[a-f0-9]{64}$/.test(cookie || '')) throw new Error('URL and test session are required.');
 const width = Number(widthArg || 1280);
 if (!Number.isInteger(width) || width < 320 || width > 2560) throw new Error('Invalid viewport width.');
@@ -58,6 +58,50 @@ try {
     await pause(100);
   }
   if (!panel) throw new Error('Provider scheduling panel did not render.');
+  if (action === 'exercise') {
+    const setup = await command('Runtime.evaluate', {
+      expression: `(() => {
+        const form = document.querySelector('.guide-schedule-form');
+        const input = form?.querySelector('input[type="datetime-local"]');
+        if (!form || !input) throw new Error('Provider scheduling form is missing.');
+        const date = new Date(Date.now() + 3 * 86400000);
+        const pad = number => String(number).padStart(2, '0');
+        input.value = date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) + 'T' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+        const label = new Date(input.value).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+        form.requestSubmit();
+        return label;
+      })()`,
+      returnByValue: true,
+    });
+    if (setup.exceptionDetails || !setup.result?.value) throw new Error('Provider form submission failed.');
+    const label = setup.result.value;
+    let created = false;
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const result = await command('Runtime.evaluate', {
+        expression: `(() => { const row = [...document.querySelectorAll('.guide-schedule-list li')].find(item => item.innerText.includes(${JSON.stringify(label)})); return !!row?.querySelector('button') })()`,
+        returnByValue: true,
+      });
+      if (result.result?.value) { created = true; break; }
+      await pause(100);
+    }
+    if (!created) throw new Error('New preview time did not appear after form submission.');
+    const close = await command('Runtime.evaluate', {
+      expression: `(() => { const row = [...document.querySelectorAll('.guide-schedule-list li')].find(item => item.innerText.includes(${JSON.stringify(label)})); row.querySelector('button').click(); return true })()`,
+      returnByValue: true,
+    });
+    if (close.exceptionDetails || !close.result?.value) throw new Error('Close time control failed.');
+    let closed = false;
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const result = await command('Runtime.evaluate', {
+        expression: `(() => { const row = [...document.querySelectorAll('.guide-schedule-list li')].find(item => item.innerText.includes(${JSON.stringify(label)})); return !!row?.innerText.includes('closed') })()`,
+        returnByValue: true,
+      });
+      if (result.result?.value) { closed = true; break; }
+      await pause(100);
+    }
+    if (!closed) throw new Error('New preview time did not close through the browser control.');
+    panel.createdAndClosed = true;
+  }
   if (screenshotPath) {
     await command('Runtime.evaluate', { expression: "document.querySelector('.guide-provider-schedule').scrollIntoView({block:'start'})" });
     await pause(200);

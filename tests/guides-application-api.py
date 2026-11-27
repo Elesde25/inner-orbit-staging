@@ -213,13 +213,14 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         assert (status, closed_slot["status"]) == (200, "closed"), (status, closed_slot)
         provider_browser = subprocess.run(
             ["node", str(root / "tests/guide-provider-browser.mjs"), f"http://127.0.0.1:{port}/#guides",
-             approved_cookie, str(Path(directory) / "desktop.png")],
+             approved_cookie, str(Path(directory) / "desktop.png"), "1280", "exercise"],
             cwd=root, capture_output=True, text=True, timeout=35,
         )
         assert provider_browser.returncode == 0, provider_browser.stderr[-1000:]
         provider_panel = json.loads(provider_browser.stdout)
         assert "Your guide schedule" in provider_panel["text"] and "held reservation" in provider_panel["text"], provider_panel
         assert provider_panel["closeButtons"] == 1, provider_panel
+        assert provider_panel["createdAndClosed"] is True, provider_panel
         assert provider_panel["scrollWidth"] <= provider_panel["viewportWidth"] + 1, provider_panel
         mobile_browser = subprocess.run(
             ["node", str(root / "tests/guide-provider-browser.mjs"), f"http://127.0.0.1:{port}/#guides",
@@ -325,6 +326,6 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
                if row["id"] in ("approved-slot", "reserved-future")), rows
     assert all(row["status"] == "closed" for row in rows
                if row["id"] not in ("approved-slot", "reserved-future")), rows
-    assert len(rows) == 5, rows
+    assert len(rows) == 6, rows
 
 print("Guide application and review Worker flows pass in isolated D1")
