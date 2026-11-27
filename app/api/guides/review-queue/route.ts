@@ -64,11 +64,20 @@ async function handle(request: Request) {
   const priorStatus = decision === 'reject' ? 'submitted' : 'approved';
   const nextStatus = decision === 'reject' ? 'rejected' : 'suspended';
   const now = Date.now();
-  const updated = await env.DB.prepare(`UPDATE guide_providers SET status=?,reviewer_id=?,
-    reviewed_at=?,review_note=?,updated_at=? WHERE id=? AND status=? RETURNING id`)
-    .bind(nextStatus, access.userId, now, note, now, providerId, priorStatus)
-    .first<{ id: string }>();
-  if (!updated) return json({ error: 'This provider changed or is unavailable.' }, 409);
+  const providerUpdate = env.DB.prepare(`UPDATE guide_providers SET status=?,reviewer_id=?,
+    reviewed_at=?,review_note=?,updated_at=? WHERE id=? AND status=?`)
+    .bind(nextStatus, access.userId, now, note, now, providerId, priorStatus);
+  const offeringUpdate = decision === 'reject'
+    ? env.DB.prepare(`UPDATE guide_offerings SET status='rejected',reviewer_id=?,reviewed_at=?,updated_at=?
+      WHERE provider_id=? AND status='submitted' AND EXISTS
+      (SELECT 1 FROM guide_providers WHERE id=? AND status='rejected' AND reviewer_id=? AND reviewed_at=?)`)
+      .bind(access.userId, now, now, providerId, providerId, access.userId, now)
+    : env.DB.prepare(`UPDATE guide_offerings SET status='paused',updated_at=?
+      WHERE provider_id=? AND status='approved' AND EXISTS
+      (SELECT 1 FROM guide_providers WHERE id=? AND status='suspended' AND reviewer_id=? AND reviewed_at=?)`)
+      .bind(now, providerId, providerId, access.userId, now);
+  const results = await env.DB.batch([providerUpdate, offeringUpdate]);
+  if (results[0].meta.changes !== 1) return json({ error: 'This provider changed or is unavailable.' }, 409);
   return json({ providerId, status: nextStatus });
 }
 

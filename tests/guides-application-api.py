@@ -92,7 +92,7 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
          "--ip", "127.0.0.1", "--inspector-port", "0", "--port", str(port),
          "--var", "GUIDES_APPLICATIONS_ENABLED:true", "--var", "GUIDES_TERMS_VERSION:test-v1",
          "--var", "GUIDES_REVIEW_ENABLED:true", "--var", "IO_MODERATOR_ACCOUNT_IDS:moderator",
-         "--var", "GUIDES_MARKETPLACE_ENABLED:true"],
+         "--var", "GUIDES_MARKETPLACE_ENABLED:true", "--var", "GUIDES_ALLOWED_CATEGORIES:reflection"],
         cwd=root, stdout=worker_log, stderr=subprocess.STDOUT,
     )
     try:
@@ -129,6 +129,21 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         assert body["application"]["terms_accepted_at"] > 0, body
         assert request(url, "POST", data, f"http://127.0.0.1:{port}")[0] == 409
 
+        offerings_url = f"http://127.0.0.1:{port}/api/guides/offerings"
+        status, own_offerings = request(offerings_url)
+        assert status == 200 and own_offerings["offerings"] == [], (status, own_offerings)
+        offering = {
+            "title": "Reflective Session",
+            "description": "A guided reflective conversation with time for questions and next steps.",
+            "category": "reflection",
+            "durationMinutes": 60,
+            "action": "submit",
+        }
+        assert request(offerings_url, "POST", {**offering, "category": "unapproved"}, f"http://127.0.0.1:{port}")[0] == 403
+        status, saved_offering = request(offerings_url, "POST", offering, f"http://127.0.0.1:{port}")
+        assert status == 201 and saved_offering["status"] == "submitted", (status, saved_offering)
+        assert request(offerings_url, "POST", {**offering, "offeringId": saved_offering["offeringId"]}, f"http://127.0.0.1:{port}")[0] == 409
+
         catalog_url = f"http://127.0.0.1:{port}/api/guides"
         status, catalog = request(catalog_url)
         assert status == 200 and len(catalog["guides"]) == 1, (status, catalog)
@@ -154,8 +169,12 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         assert request(review_url, "POST", decision, f"http://127.0.0.1:{port}", moderator_cookie)[0] == 409
         status, body = request(url)
         assert body["application"]["status"] == "rejected", (status, body)
+        status, queue = request(review_url, session_cookie=moderator_cookie)
+        assert status == 200 and queue["offerings"] == [], (status, queue)
         status, body = request(url, "POST", data, f"http://127.0.0.1:{port}")
         assert (status, body["status"]) == (200, "submitted"), (status, body)
+        status, own_offerings = request(offerings_url)
+        assert status == 200 and own_offerings["offerings"][0]["status"] == "rejected", (status, own_offerings)
 
         suspension = {"providerId": "approved-provider", "decision": "suspend", "note": "Provider listing requires further review."}
         status, result = request(review_url, "POST", suspension, f"http://127.0.0.1:{port}", moderator_cookie)
@@ -167,6 +186,8 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         assert (status, result.get("status")) == (200, "suspended"), (status, result)
         status, catalog = request(catalog_url)
         assert status == 200 and catalog["guides"] == [], (status, catalog)
+        status, paused = request(offerings_url, session_cookie=approved_cookie)
+        assert status == 403, (status, paused)
         page = browser_dom(f"http://127.0.0.1:{port}/#guides")
         if page is not None:
             assert 'class="guide-listings"' not in page and "No approved guide profiles are available yet" in page
