@@ -26,9 +26,9 @@ function stars(count: number, rMin: number, rMax: number, warm: number) {
   });
 }
 
-const NEAR = stars(70, 0.5, 1.3, 0.25);
-const FAR = stars(150, 0.25, 0.7, 0.1);
-const DOTS = Array.from({ length: 22 }, (_, i) => {
+const NEAR = stars(240, 0.5, 1.4, 0.25);
+const FAR = stars(420, 0.25, 0.75, 0.1);
+const DOTS = Array.from({ length: 180 }, (_, i) => {
   const left = rnd() * 100;
   const top = rnd() * 100;
   const size = 3 + rnd() * 5;

@@ -328,7 +328,7 @@ export default function LivingTome({ bookId, chapterId, initialPage, initialAnch
   ];
 
   return (
-    <div className="fixed inset-0 z-[55] flex flex-col overflow-hidden bg-[#060312]">
+    <div className="fixed inset-0 z-[150] flex flex-col overflow-hidden bg-[#060312]">
       {/* backdrop */}
       <div className="absolute inset-0">
         <img src={room.image} alt="" className="h-full w-full object-cover opacity-35" />
@@ -431,6 +431,7 @@ export default function LivingTome({ bookId, chapterId, initialPage, initialAnch
                       {chapter.subtitle && <p className={`font-display mt-1 text-[16px] italic ${night ? 'text-[#c9bda0]' : 'text-[#6b5322]'}`}>{chapter.subtitle}</p>}
                       <div className={`mx-auto mt-3 h-px w-32 ${night ? 'bg-[#e8c476]/40' : 'bg-[#8a5a1c]/40'}`} />
                       <p className={`mt-2 text-[11px] italic ${night ? 'text-[#8a7c5c]' : 'text-[#8a6f3e]'}`}>{chapter.sourceLabel}</p>
+                      {chapter.citations?.length ? <nav aria-label={`Sources for ${chapter.title}`} className={`mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[10px] ${night ? 'text-[#e8c476]' : 'text-[#8a5a1c]'}`}><span className="sr-only">Scholarly sources:</span>{chapter.citations.map((citation) => <a key={citation.url} href={citation.url} target="_blank" rel="noopener noreferrer" className="underline decoration-current/40 underline-offset-2 hover:decoration-current">{citation.title} ↗</a>)}</nav> : null}
                     </header>
                   )}
                   <div className="reader-body font-reading" style={{ fontSize: prefs.fontSize, lineHeight: prefs.lineSpacing }}>

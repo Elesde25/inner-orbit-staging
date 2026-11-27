@@ -14,15 +14,17 @@ function bindSoulSpace(){
  const trail=document.createElementNS('http://www.w3.org/2000/svg','svg');trail.setAttribute('class','soul-light-route');trail.setAttribute('aria-hidden','true');map.prepend(trail);
  const controls=document.createElement('div');controls.className='soul-camera-controls';controls.innerHTML='<span id="soul-camera-help">Drag the sky to look around</span><div role="group" aria-label="Look around your universe"><button data-look="left" aria-label="Look left">←</button><button data-look="center" aria-label="Center the universe">◎</button><button data-look="right" aria-label="Look right">→</button></div><small id="soul-camera-position" aria-live="polite">At your soul seat</small>';hub.append(controls);
  const handle=document.createElement('button');handle.className='soul-look-handle';handle.setAttribute('aria-label','Look around the sky. Drag, or use arrow keys.');handle.setAttribute('aria-describedby','soul-camera-help');handle.innerHTML='✧ <span>Look around</span> <span aria-hidden="true">↔</span>';hub.append(handle);
+ function placeMobileCameraControls(){if(hub.clientWidth>600){controls.style.removeProperty('top');handle.style.removeProperty('top');return}const story=hub.querySelector('.u-hub-story');if(!story)return;const top=Math.ceil(story.getBoundingClientRect().bottom-hub.getBoundingClientRect().top+12);controls.style.top=top+'px';handle.style.top=top+8+'px'}
+ const mobileCameraObserver=new ResizeObserver(placeMobileCameraControls);const mobileIntro=hub.querySelector('.hub-intro'),mobileStory=hub.querySelector('.u-hub-story');if(mobileIntro)mobileCameraObserver.observe(mobileIntro);if(mobileStory)mobileCameraObserver.observe(mobileStory);placeMobileCameraControls();
  const depths=[.85,1.1,.8,1.05,1,.95,1.16,.9];
- const realms=[...hub.querySelectorAll('[data-realm]')];realms.forEach((el,i)=>{el.style.setProperty('--realm-depth',depths[i]??1);el.insertAdjacentHTML('afterbegin','<span class="realm-ground" aria-hidden="true"></span><span class="realm-lantern" aria-hidden="true"></span>')});
+ const realms=[...hub.querySelectorAll('[data-realm]')];realms.forEach((el,i)=>{const depth=depths[i]??1;el.style.setProperty('--realm-depth',depth);el.style.setProperty('--realm-z',`${(depth-1)*260}px`);el.insertAdjacentHTML('afterbegin','<span class="realm-ground" aria-hidden="true"></span><span class="realm-lantern" aria-hidden="true"></span>')});
  const clamp=(n,m)=>Math.max(-m,Math.min(m,n));
  function paint(){
   const list=worldState.list,mobile=hub.clientWidth<601,limit=mobile?24:80;
   soulCamera.x=clamp(soulCamera.x,limit);soulCamera.y=clamp(soulCamera.y,mobile?22:38);
   hub.style.setProperty('--look-x',list?'0px':soulCamera.x+'px');hub.style.setProperty('--look-y',list?'0px':soulCamera.y+'px');
   const sel=hub.querySelector('.realm.selected');hub.dataset.looking=sel?sel.dataset.realm:'sky';
-  document.getElementById('soul-camera-position').textContent=sel?'Approaching '+sel.querySelector('strong').textContent:Math.abs(soulCamera.x)<5?'At your soul seat':soulCamera.x>0?'Looking toward the western sky':'Looking toward the eastern sky';
+  document.getElementById('soul-camera-position').textContent=sel?(hub.dataset.flight==='arrived'?'Arrived at ':'Traveling to ')+sel.querySelector('strong').textContent:Math.abs(soulCamera.x)<5?'At your soul seat':soulCamera.x>0?'Looking toward the western sky':'Looking toward the eastern sky';
   const r=map.getBoundingClientRect();trail.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
   if(sel&&!list){const box=sel.querySelector('.realm-art').getBoundingClientRect(),x=box.x+box.width/2-r.x,y=box.y+box.height/2-r.y;trail.innerHTML=`<path d="M${r.width*.5} ${r.height+160} Q${r.width*.5} ${y+110} ${x} ${y}"/><circle cx="${x}" cy="${y}" r="${box.width*.66}"/>`;}else trail.innerHTML='';
  }
@@ -45,8 +47,8 @@ function bindSoulSpace(){
  hub.querySelector('.enter-realm')?.addEventListener('click',()=>hub.classList.add('departing'));
  // Pause and reduced motion freeze ambient life, but keep direct camera controls usable.
  const sync=()=>{hub.dataset.motion=String(!reduce.matches&&!worldState.still);paint()};sync();document.getElementById('motion-toggle')?.addEventListener('click',sync);
- reduce.addEventListener('change',sync);soulSpaceCleanup=()=>reduce.removeEventListener('change',sync);
+ reduce.addEventListener('change',sync);soulSpaceCleanup=()=>{reduce.removeEventListener('change',sync);mobileCameraObserver.disconnect()};
 }
 
 const refinedCosmetics=applyHubCosmetics;
-applyHubCosmetics=function(){refinedCosmetics();if(state.route!=='home')return;document.querySelectorAll('.soul-vista [data-realm]').forEach(b=>{const id=b.dataset.realm,art=b.querySelector('.realm-art');if(!art||id==='journey')return;art.classList.add('refined-realm-object');art.style.backgroundImage=`url('assets/destinations-v22/${id}.webp')`;art.style.backgroundPosition='center';art.style.backgroundSize='contain';art.style.backgroundRepeat='no-repeat';});};
+applyHubCosmetics=function(){refinedCosmetics();if(state.route!=='home')return;document.querySelectorAll('.soul-vista [data-realm]').forEach(b=>{const id=b.dataset.realm,art=b.querySelector('.realm-art');if(!art||id==='journey'||id==='library')return;art.classList.add('refined-realm-object');art.style.backgroundImage=`url('assets/destinations-v22/${id}.webp')`;art.style.backgroundPosition='center';art.style.backgroundSize='contain';art.style.backgroundRepeat='no-repeat';});};

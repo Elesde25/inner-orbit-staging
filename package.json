@@ -14,7 +14,8 @@
     "db:generate": "drizzle-kit generate",
     "chart:build": "npm --prefix observatory run build && node scripts/sync-observatory.mjs",
     "test:journal": "node tests/journal-api.mjs",
-    "test:library": "node tests/library-model.mjs && node tests/library-api.mjs && node tests/library-navigation.mjs && node tests/library-host-races.mjs"
+    "test:journal-content": "node tests/journal-content.mjs",
+    "test:library": "node tests/library-model.mjs && node tests/account-data-merge.mjs && node tests/library-api.mjs && node tests/library-navigation.mjs && node tests/library-host-races.mjs && node tests/relationship-model.test.cjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

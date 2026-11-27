@@ -51,4 +51,29 @@ Development: http://127.0.0.1:4177/library . Built Worker: http://127.0.0.1:4178
 
 ## Next checklist step
 
-Review client account-switch/offline synchronization, then broaden integrated keyboard/touch and GPU lifecycle checks. Reconcile individual IO acceptance items against evidence rather than historical status labels. Release requires separate owner approval.
+IO-031: local browser QA confirmed export gating and explicit deletion safeguards. Provider retention audit recommends provider-default D1 history, shortest available Workers Logs retention, no user-content logging, and restore-time deletion reconciliation. Verify production plan/settings and build a tested restore runbook before release. Alchemy journeys and offline caches remain separate from account deletion. Profile, birth-chart, avatar/customization and audio-preference persistence remain open; cross-device acceptance remains open. See `library-account-safety-2026-11-23.md`. No deployment or push.
+
+
+## IO-032 public profile sharing — November 24, 2026
+
+Implemented an opt-in profile vertical slice. New `public_profiles` D1 table stores selected public display name/avatar, random 256-bit path token, and publish state. Authenticated settings default private and allow field selection. Anonymous route exposes only selected fields, sets no-store headers, and returns the same unavailable response for unknown, private or revoked links. Profile pages request `noindex,nofollow`. Account export includes profile settings; account deletion removes the profile row.
+
+`npm run test:library` passed API coverage for private default, account isolation, unpredictable link, selected name only, empty-publication rejection, avatar-only response, revoked-link 404 and account-deletion cleanup. `npm run build` and `git diff --check` passed. Local Worker/D1 preview on port 4196 verified publishing a name-only profile and then unpublishing it; the public page showed the selected name and then the private/unavailable state. The synthetic `.invalid` account was signed out.
+
+This is one IO-032 checklist item slice, not full IO-032 completion. Remaining work: consent-based connections/discovery, block/report and moderation controls, relationship astrology, validated synastry/composite calculations, shared chart visualizations, milestones/celebrations and end-to-end privacy acceptance. Public sharing has no discovery directory or moderation yet. No production migration, push or deployment occurred.
+
+## IO-032 report-intake checkpoint — November 24, 2026
+
+Added `profile_reports` storage and an authenticated `POST /api/orbit/report-profile` endpoint. Reports accept a published profile slug and one of four fixed reasons; free-text collection is excluded. The endpoint rejects unsigned users, self-reports, invalid slugs/reasons and hidden targets. It limits each account to five reports per day. Reporter identity becomes null if that account is deleted; target report records remain for moderation evidence.
+
+`npm run test:library`, `npm run build` and `git diff --check` passed after applying migration 0005 in the isolated test database. Tests cover auth, self-report rejection, reason validation, daily limit and retaining target reports when profile owner deletes account. Existing build warnings remain for large client chunks and dynamic API route classification; test renderer deprecation notice remains.
+
+This is backend groundwork only. No report form, moderator review queue, decision/appeal workflow or account blocking exists. Do not expose report intake as a reviewed safety feature or publish the current social slice. Next IO-032 subtask: design and implement moderator review and user blocking together, with defined removal/appeal actions and privacy handling. No production migration, push or deployment.
+
+## Site-wide destination navigation follow-up — November 23, 2026
+
+Added site-wide destination navigation to the static experience and shared `SiteFooter` to native routes (`/library`, `/alchemy`, `/profile`). Expanded homepage navigation with a Library top-level link, homepage destination-band option and Library discovery card. Added a direct Library link to the Soul Hub dock and made the Explore menu Library item use `/library`. Fixed the directory’s self-referential “Explore every destination” action; it now offers “Open the Celestial Library.”
+
+The first footer implementation used page-end placement and was hidden on the static Hub. It was difficult to find after long pages. Replaced it with a persistent bottom navigation bar on static and native routes. The bar shows Soul Hub, Destinations, Blueprint, Journey and Celestial Library. “More” opens Connections, Inner Alchemy, Spirit Guides, Stardust & Access, Supporters and privacy information. The Library account/sync status sits above the bar.
+
+Local Worker preview on `http://127.0.0.1:4197` visually confirmed the persistent bar on the Soul Hub and Library route; the More menu exposed secondary destinations. The Hub and Library links are present in the visible bar. `npm run build` and `git diff --check` passed. Build retains existing large-chunk and route-classification warnings. No production change, push or deployment.

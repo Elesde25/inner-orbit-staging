@@ -29,3 +29,7 @@ body:is([data-world=entry],[data-world=hub]) .primary{display:none}body:is([data
 .owner-name{display:inline-block;max-width:360px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;white-space:nowrap}.core-title{max-width:170px}.core-title{white-space:nowrap}.soul-identity strong{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:480px){.owner-name{display:block;max-width:260px}}
 .owner-name{margin-right:.2em}@media(max-width:480px){.owner-name{margin-right:0}}
+
+.realm-instrument-connections .sacred-vesica circle,.realm-instrument-connections .sacred-vesica path{stroke:#e9c891;stroke-width:1.5;opacity:.78}.realm-instrument-connections .sacred-vesica circle{stroke-dasharray:4 3}
+
+.realm-instrument-connections .sacred-vesica circle,.realm-instrument-connections .sacred-vesica path{stroke:#e9c891;stroke-width:1.5;opacity:.78}.realm-instrument-connections .sacred-vesica circle{stroke-dasharray:4 3}

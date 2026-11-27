@@ -1,11 +1,36 @@
-# Inner Orbit original effects — IO-004, version 1
+# Inner Orbit original sound kit — IO-004
 
-These three effects are generated entirely by the repository's `scripts/make-sound-kit.py`, using deterministic oscillators, envelopes and seeded noise. No external recording, sampled song, purchased library, voice, or competitor asset is used. They were created specifically for Inner Orbit; no third-party sample licence is required for these generated source materials. This records provenance, not a guarantee of copyright protection or exclusive ownership of simple tones.
+Updated November 25, 2026. Every WAV below is generated for Inner Orbit by deterministic Python synthesis. No third-party recording, sampled music, voice, external audio service, or purchased library is used. This records source provenance; it is not a legal opinion, copyright registration, or exclusive-ownership guarantee. Owner review remains open.
 
-- `realm-travel.wav`: 1.65-second airy stellar-current whoosh.
-- `gateway-arrival.wav`: 1.90-second gentle three-note arrival.
-- `milestone-light.wav`: 2.20-second ascending illumination reward.
+## Music loops
 
-Format: 24 kHz mono, 16-bit PCM WAV. Consistent RMS target with a -9 dBFS peak ceiling, click-free fade edges, no looping. Playback uses the existing independent effects channel and saved user volume; cues replace one another rather than stacking.
+| File | Use | Length | Format | Peak / RMS |
+| --- | --- | ---: | --- | ---: |
+| `celestial-ambient.wav` | Main celestial ambient loop | 48 s | 24 kHz, mono, 16-bit PCM | -12 / -23.48 dBFS |
+| `library-ambient.wav` | Library environment | 48 s | 24 kHz, mono, 16-bit PCM | -12 / -23.45 dBFS |
+| `alchemy-ambient.wav` | Alchemy environment | 48 s | 24 kHz, mono, 16-bit PCM | -12 / -23.41 dBFS |
 
-The existing `inner-orbit-celestial.mp3` is unchanged and is not covered by this new-effects provenance statement. The full kit still needs environmental music layers, selection/glimmer/Starforge effects, music-rights review, and human listening/mix approval on actual devices. No YouTube audio was copied.
+All loops use the same peak target, share a similar RMS level, and repeat on a 48-second period. Measured first-to-last sample deltas are -34.49 dBFS for the main loop and -32.74 dBFS for each environment loop. These are gentle prototype layers; listen on speakers and headphones before production use.
+
+## Sound effects
+
+| File | Use | Length | Peak ceiling |
+| --- | --- | ---: | ---: |
+| `crystal-selection.wav` | Crystal and Starforge choice | 0.82 s | -9.50 dBFS |
+| `star-glimmer.wav` | Journey star selection | 1.05 s | -9.75 dBFS |
+| `focus-whoosh.wav` | Airy focus transition | 1.65 s | -9 dBFS |
+| `realm-travel.wav` | Distant-realm travel | 1.65 s | -9 dBFS |
+| `gateway-arrival.wav` | Soft arrival chime | 1.90 s | -9 dBFS |
+| `milestone-light.wav` | Journey milestone illumination | 2.20 s | -9 dBFS |
+| `chart-focus.wav` | Combined chart-focus whoosh and chime | 2.06 s | -9.49 dBFS |
+| `starforge-customize.wav` | Applied Starforge customization | 1.45 s | -9.27 dBFS |
+
+Effects use the same 24 kHz mono 16-bit PCM format and approximately -21 to -24 dBFS RMS range. Short fade-in and fade-out envelopes reach silence at both edges. Cues use the existing separate effects volume, four listening modes, mute, and one-effect-at-a-time behavior. The static experience previews every cue; Journey star selection and Starforge choices call the corresponding effects when sound is enabled.
+
+## Rebuild and evidence
+
+Run `python3 scripts/make-sound-kit.py`, then `python3 scripts/make-chart-focus-cue.py`, then `python3 scripts/make-environment-music.py`. The scripts write directly to this directory and record measured output under `verification/sound-kit/`.
+
+The main player now uses `celestial-ambient.wav`. The older `inner-orbit-celestial.mp3` remains in the folder for preservation, but runtime players no longer select it. Its source and commercial-use terms are unknown; do not distribute it commercially until verified or removed with owner approval.
+
+No human mix acceptance or legal clearance has been claimed. Owner review and listening on actual devices remain open. See `docs/APPROVALS_NEEDED.md` and `docs/io-004-original-celestial-sound-asset-kit.md`.

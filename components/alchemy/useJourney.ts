@@ -41,6 +41,7 @@ export function useJourney() {
   const [ready, setReady] = useState(false);
   const [save, setSave] = useState<SaveState>("idle");
   const dirty = useRef(false);
+  const accountHydrated = useRef(false);
   const idRef = useRef("");
 
   useEffect(() => {
@@ -48,6 +49,21 @@ export function useJourney() {
   }, [journey.id]);
 
   useEffect(() => {
+    const restoreAccountJourney = (event: Event) => {
+      const detail = (event as CustomEvent<{ keys?: string[] }>).detail;
+      if (!detail?.keys?.includes(KEY) || dirty.current) return;
+      try {
+        const restored = normalize(JSON.parse(window.localStorage.getItem(KEY) ?? "null"));
+        if (restored) {
+          accountHydrated.current = true;
+          idRef.current = restored.id;
+          setJourney(restored);
+        }
+      } catch {
+        /* Keep the in-memory journey if restored browser data is malformed. */
+      }
+    };
+    window.addEventListener("io-account-data-hydrated", restoreAccountJourney);
     let local: Journey | null = null;
     try {
       local = normalize(JSON.parse(window.localStorage.getItem(KEY) ?? "null"));
@@ -63,11 +79,12 @@ export function useJourney() {
       .then((data: unknown) => {
         const d = data as { journey?: unknown } | null;
         const remote = normalize(d?.journey);
-        if (!cancelled && remote && (!local || remote.updatedAt > start.updatedAt) && !dirty.current) setJourney(remote);
+        if (!cancelled && remote && (!local || remote.updatedAt > start.updatedAt) && !dirty.current && !accountHydrated.current) setJourney(remote);
       })
       .catch(() => undefined);
     return () => {
       cancelled = true;
+      window.removeEventListener("io-account-data-hydrated", restoreAccountJourney);
     };
   }, []);
 

@@ -100,7 +100,7 @@ export default function RoomView({ roomId, store, onBack, onOpenBook, onOpenChap
                       {readable ? `${b.chapters.length} readings` : 'Awaiting content'}
                     </span>
                     {b.edition.contentType === 'original' && <span className="rounded-full bg-[#c9a8ff]/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[#c9a8ff]">Inner Orbit original</span>}
-                    {b.edition.contentType === 'public-domain' && <span className="rounded-full bg-[#7fb8ff]/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[#7fb8ff]">Public domain</span>}
+                    {b.edition.contentType === 'public-domain' && <span title="U.S. public-domain basis; verify territory, source transcription, and artwork before distribution." className="rounded-full bg-[#7fb8ff]/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[#7fb8ff]">Rights review</span>}
                   </div>
                   <h2 className="font-display mt-1.5 text-2xl font-semibold text-[#fdf6e3] sm:text-[26px]">{b.title}</h2>
                   <p className="text-xs text-[#a89a7c]">{b.author} · {b.tradition}</p>

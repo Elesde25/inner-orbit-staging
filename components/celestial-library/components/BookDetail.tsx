@@ -1,13 +1,15 @@
 import { X, Play, BookOpen, ScrollText, Link2, ShieldCheck, Clock } from 'lucide-react';
 import { getBook, getRoom } from '../data/library';
+import { bookCompanions, firstGuidePassageId } from '../data/companions';
 import type { LibraryStore } from '../hooks/useLibraryStore';
+import type { PassageAnchor } from '../data/types';
 import RotatableBook from './RotatableBook';
 
 interface Props {
   bookId: string;
   store: LibraryStore;
   onClose: () => void;
-  onRead: (bookId: string, chapterId: string) => void;
+  onRead: (bookId: string, chapterId: string, page?: number, direct?: boolean, anchor?: PassageAnchor) => void;
   onOpenBook: (bookId: string) => void;
 }
 
@@ -18,6 +20,9 @@ export default function BookDetail({ bookId, store, onClose, onRead, onOpenBook 
   const room = getRoom(book.roomId);
   const prog = s.progress[book.id];
   const readable = book.chapters.length > 0;
+  const companion = bookCompanions[book.id];
+  const currentChapterIndex = Math.max(0, book.chapters.findIndex((chapter) => chapter.id === prog?.chapterId));
+  const visibleGuides = companion?.guides.filter((guide) => s.readerPrefs.spoilerPreference === 'show-all' || book.chapters.findIndex((chapter) => chapter.id === guide.chapterId) <= currentChapterIndex).sort((a, b) => book.chapters.findIndex((chapter) => chapter.id === a.chapterId) - book.chapters.findIndex((chapter) => chapter.id === b.chapterId)) ?? [];
 
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6" onClick={onClose}>
@@ -54,6 +59,53 @@ export default function BookDetail({ bookId, store, onClose, onRead, onOpenBook 
               )}
             </div>
           </div>
+
+          {companion && (
+            <section className="mt-6 rounded-2xl border border-[#e8c476]/25 bg-black/30 p-4 sm:p-5" aria-labelledby="reading-companion-title">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h3 id="reading-companion-title" className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#e8c476]"><BookOpen size={13} /> The Essence Reading Companion</h3>
+                  <p className="mt-1 text-[11px] text-[#a89a7c]">Inner Orbit summaries and interpretations · separate from the source text or translation.</p>
+                </div>
+                <div className="shrink-0" role="group" aria-label="Spoiler preference">
+                  <span className="mb-1 block text-[10px] uppercase tracking-wider text-[#8a7c5c]">Spoiler preference</span>
+                  <div className="flex gap-1 rounded-full border border-white/10 p-1">
+                    <button type="button" aria-pressed={s.readerPrefs.spoilerPreference === 'avoid-ahead'} onClick={() => store.setReaderPrefs({ spoilerPreference: 'avoid-ahead' })} className={`rounded-full px-3 py-1.5 text-[11px] transition ${s.readerPrefs.spoilerPreference === 'avoid-ahead' ? 'bg-[#e8c476] text-[#1a1030]' : 'text-[#c9bda0] hover:bg-white/5'}`}>Hide ahead</button>
+                    <button type="button" aria-pressed={s.readerPrefs.spoilerPreference === 'show-all'} onClick={() => store.setReaderPrefs({ spoilerPreference: 'show-all' })} className={`rounded-full px-3 py-1.5 text-[11px] transition ${s.readerPrefs.spoilerPreference === 'show-all' ? 'bg-[#e8c476] text-[#1a1030]' : 'text-[#c9bda0] hover:bg-white/5'}`}>Show all</button>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-4 grid gap-4 md:grid-cols-2">
+                <div>
+                  <h4 className="font-display text-lg font-semibold text-[#fdf6e3]">Central meaning · Inner Orbit summary</h4>
+                  <p className="mt-1 text-sm leading-relaxed text-[#d8cdb4]">{companion.centralMeaning}</p>
+                </div>
+                <div>
+                  <h4 className="font-display text-lg font-semibold text-[#fdf6e3]">Historical context</h4>
+                  <p className="mt-1 text-sm leading-relaxed text-[#d8cdb4]">{companion.historicalContext}</p>
+                  {companion.source && <a className="mt-2 inline-flex text-xs text-[#f7dd9a] underline decoration-[#e8c476]/40 underline-offset-4" href={companion.source.href} target="_blank" rel="noreferrer">Context source: {companion.source.label}</a>}
+                </div>
+              </div>
+              <div className="mt-4">
+                <h4 className="font-display text-lg font-semibold text-[#fdf6e3]">Important interpretations</h4>
+                <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                  {companion.perspectives.map((perspective) => <div key={perspective.label} className="rounded-xl border border-white/10 bg-black/25 p-3"><div className="text-[10px] font-semibold uppercase tracking-widest text-[#e8c476]">{perspective.label}</div><p className="mt-1 text-xs leading-relaxed text-[#c9bda0]">{perspective.text}</p></div>)}
+                </div>
+              </div>
+              <div className="mt-4">
+                <h4 className="font-display text-lg font-semibold text-[#fdf6e3]">Chapter summaries and passage notes</h4>
+                <p className="mt-1 text-xs text-[#a89a7c]">Summaries condense each linked chapter. Passage notes explain a focus for reading; neither replaces the cited edition.</p>
+                {visibleGuides.length ? <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                  {visibleGuides.map((guide) => {
+                    const chapter = book.chapters.find((item) => item.id === guide.chapterId);
+                    if (!chapter) return null;
+                    const passageId = firstGuidePassageId(chapter);
+                    return <article key={guide.chapterId} className="rounded-xl border border-[#e8c476]/15 bg-black/25 p-3"><h5 className="font-display text-[15px] font-semibold text-[#f7dd9a]">{chapter.title}</h5><p className="mt-1 text-xs leading-relaxed text-[#d8cdb4]"><strong className="text-[#fdf6e3]">Summary:</strong> {guide.summary}</p><p className="mt-1 text-xs leading-relaxed text-[#c9bda0]"><strong className="text-[#f7dd9a]">Passage focus:</strong> {guide.passageFocus}</p>{chapter.citations?.length ? <nav aria-label={`Sources for ${chapter.title}`} className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#e8c476]">{chapter.citations.map((citation) => <a key={citation.url} href={citation.url} target="_blank" rel="noopener noreferrer" className="underline decoration-current/40 underline-offset-2 hover:decoration-current">{citation.title} ↗</a>)}</nav> : null}<button type="button" onClick={() => onRead(book.id, chapter.id, undefined, true, passageId ? { passageId, offset: 0 } : undefined)} className="mt-2 rounded-full border border-[#e8c476]/30 px-3 py-1 text-[11px] text-[#f7dd9a] transition hover:bg-[#e8c476]/10">Open source passage</button></article>;
+                  })}
+                </div> : <p className="mt-2 rounded-lg border border-dashed border-white/10 p-3 text-xs text-[#a89a7c]">Chapter notes begin with your current reading. Choose “Show all” to reveal notes for later chapters.</p>}
+              </div>
+            </section>
+          )}
 
           {/* TOC */}
           <div className="mt-6">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type { CSSProperties } from "react";
 import StageScene from "./StageScene";
 import { BASE_METALS, CATALYSTS, METALS, STAGES } from "./data";
@@ -124,52 +124,24 @@ export function Ingredients() {
 }
 
 /* ------------------------------------------------------------------ */
-/*  The Seven Stages — pinned, scroll-driven                           */
+/*  The Seven Stages — click-led                                       */
 /* ------------------------------------------------------------------ */
 
 export function StagesExplorer() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const barRef = useRef<HTMLSpanElement>(null);
   const [idx, setIdx] = useState(0);
-
-  useEffect(() => {
-    let raf = 0;
-    const measure = () => {
-      raf = 0;
-      const el = trackRef.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const span = Math.max(1, r.height - window.innerHeight);
-      const p = Math.min(1, Math.max(0, -r.top / span));
-      setIdx(Math.min(6, Math.floor(p * 7)));
-      if (barRef.current) barRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(measure);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    measure();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  const goTo = (i: number) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const span = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + ((i + 0.5) / 7) * span, behavior: "smooth" });
-  };
-
+  const last = STAGES.length - 1;
   const s = STAGES[idx];
   const metal = METALS[s.metal];
 
   return (
-    <section id="stages" className="al-stages-section">
+    <section
+      id="stages"
+      className="al-stages-section"
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") setIdx((i) => Math.min(last, i + 1));
+        if (e.key === "ArrowLeft") setIdx((i) => Math.max(0, i - 1));
+      }}
+    >
       <div className="al-wrap">
         <header className="al-heading">
           <span className="al-eyebrow">The seven stages of transformation</span>
@@ -177,17 +149,17 @@ export function StagesExplorer() {
             One slow turning <em>of lead to gold.</em>
           </h2>
           <p>
-            Psychological and alchemical traditions map the inner journey through seven operations. Scroll to move the
-            matter through each one — and watch what it becomes.
+            Psychological and alchemical traditions map the inner journey through seven operations. Choose a stage to
+            watch the matter change — each one builds on the last.
           </p>
         </header>
-      </div>
 
-      <div className="al-stages-track" ref={trackRef}>
-        <div className="al-stages-sticky" style={{ "--stage": s.color } as CSSProperties}>
-          <StageScene stage={idx} className="al-stages-scene" />
+        <div className="al-stages-stage" style={{ "--stage": s.color } as CSSProperties}>
+          <div className="al-stages-visual">
+            <StageScene stage={idx} className="al-stages-scene" />
+          </div>
 
-          <div className="al-stage-copy" key={s.id}>
+          <div className="al-stage-copy" key={s.id} aria-live="polite">
             <span className="al-stage-num" aria-hidden="true">
               {String(idx + 1).padStart(2, "0")}
             </span>
@@ -217,28 +189,50 @@ export function StagesExplorer() {
               </div>
             </dl>
             <p className="al-stage-question">“{s.question}”</p>
-          </div>
 
-          <nav className="al-stage-rail" aria-label="Stages">
-            <span className="al-stage-rail-line" aria-hidden="true">
-              <span ref={barRef} />
-            </span>
-            {STAGES.map((st, i) => (
+            <div className="al-stage-nav">
               <button
-                key={st.id}
                 type="button"
-                className="al-stage-dot"
-                aria-current={i === idx ? "step" : undefined}
-                data-done={i < idx}
-                onClick={() => goTo(i)}
-                style={{ "--c": st.color } as CSSProperties}
+                className="al-btn al-btn-ghost al-btn-sm"
+                disabled={idx === 0}
+                onClick={() => setIdx((i) => Math.max(0, i - 1))}
               >
-                <MetalGlyph metal={st.metal} />
-                <span>{st.name}</span>
+                ← Previous
               </button>
-            ))}
-          </nav>
+              <span className="al-stage-count">
+                {idx + 1} / 7
+              </span>
+              <button
+                type="button"
+                className="al-btn al-btn-primary al-btn-sm"
+                disabled={idx === last}
+                onClick={() => setIdx((i) => Math.min(last, i + 1))}
+              >
+                Next stage <Arrow />
+              </button>
+            </div>
+          </div>
         </div>
+
+        <nav className="al-stage-rail" aria-label="Choose a stage">
+          <span className="al-stage-rail-line" aria-hidden="true">
+            <span style={{ transform: `scaleX(${idx / last})` }} />
+          </span>
+          {STAGES.map((st, i) => (
+            <button
+              key={st.id}
+              type="button"
+              className="al-stage-dot"
+              aria-current={i === idx ? "step" : undefined}
+              data-done={i < idx}
+              onClick={() => setIdx(i)}
+              style={{ "--c": st.color } as CSSProperties}
+            >
+              <MetalGlyph metal={st.metal} />
+              <span>{st.name}</span>
+            </button>
+          ))}
+        </nav>
       </div>
     </section>
   );

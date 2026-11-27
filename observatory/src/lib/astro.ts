@@ -463,3 +463,84 @@ export function computeChart(input: ChartInput): ChartData {
     ephemeris: { ...DEMO_EPHEMERIS },
   };
 }
+
+export interface TransitPosition {
+  index: number;
+  name: string;
+  glyph: string;
+  color: string;
+  lon: number;
+  speed: number;
+  retro: boolean;
+}
+
+export interface TransitContact {
+  transitIndex: number;
+  natalIndex: number;
+  type: AspectType;
+  exactAngle: number;
+  separation: number;
+  orb: number;
+}
+
+/** Calculate geocentric tropical ecliptic longitudes and daily motion at a UTC instant. */
+export function computeTransitPositions(utcMs: number): TransitPosition[] {
+  if (!Number.isFinite(utcMs)) throw new Error("Choose a valid UTC date and time.");
+  const date = new Date(utcMs);
+  if (date.getUTCFullYear() < 1800 || date.getUTCFullYear() > 2050) {
+    throw new Error("The demonstration ephemeris covers 1800–2050.");
+  }
+  const next = new Date(utcMs + 86400000);
+  return PLANETS.map((planet, index) => {
+    const currentLon = geoEcliptic(planet.id, date).elon;
+    const nextLon = geoEcliptic(planet.id, next).elon;
+    let speed = nextLon - currentLon;
+    if (speed > 180) speed -= 360;
+    if (speed < -180) speed += 360;
+    return {
+      index,
+      name: planet.name,
+      glyph: planet.glyph,
+      color: planet.color,
+      lon: norm360(currentLon),
+      speed,
+      retro: speed < -0.005,
+    };
+  });
+}
+
+/** Find the closest configured aspect between every moving body and natal body. */
+export function calculateTransitContacts(
+  transits: TransitPosition[],
+  natal: PlanetView[],
+  maxOrb = 3,
+): TransitContact[] {
+  if (!Number.isFinite(maxOrb) || maxOrb < 0 || maxOrb > 8) throw new Error("Aspect tolerance must be between 0° and 8°.");
+  const contacts: TransitContact[] = [];
+  for (const moving of transits) {
+    for (const birth of natal) {
+      const separation = OrbitMathDistance(moving.lon, birth.lon);
+      let closest: TransitContact | null = null;
+      for (const aspect of ASPECTS) {
+        const orb = Math.abs(separation - aspect.angle);
+        if (orb <= maxOrb && (!closest || orb < closest.orb)) {
+          closest = {
+            transitIndex: moving.index,
+            natalIndex: birth.index,
+            type: aspect.type,
+            exactAngle: aspect.angle,
+            separation,
+            orb,
+          };
+        }
+      }
+      if (closest) contacts.push(closest);
+    }
+  }
+  return contacts.sort((a, b) => a.orb - b.orb);
+}
+
+function OrbitMathDistance(a: number, b: number): number {
+  const distance = Math.abs(a - b) % 360;
+  return distance > 180 ? 360 - distance : distance;
+}

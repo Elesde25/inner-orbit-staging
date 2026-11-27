@@ -104,6 +104,39 @@ function makeDotTexture(): THREE.Texture {
   return new THREE.CanvasTexture(c);
 }
 
+function makeFocusNebulaTexture(): THREE.Texture {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const ctx = c.getContext("2d")!;
+  const glow = ctx.createRadialGradient(128, 128, 10, 128, 128, 126);
+  glow.addColorStop(0, "rgba(214,177,255,0.42)");
+  glow.addColorStop(0.28, "rgba(133,82,204,0.3)");
+  glow.addColorStop(0.7, "rgba(86,42,156,0.12)");
+  glow.addColorStop(1, "rgba(58,26,110,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 256, 256);
+  ctx.save();
+  ctx.translate(128, 128);
+  for (let arm = 0; arm < 3; arm++) {
+    ctx.beginPath();
+    for (let step = 0; step <= 180; step++) {
+      const t = step / 180 * Math.PI * 2.5;
+      const r = 4 + step / 180 * 104;
+      const a = t + arm * Math.PI * 2 / 3;
+      const x = Math.cos(a) * r;
+      const y = Math.sin(a) * r;
+      if (step === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = "rgba(215,184,255,0.34)";
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+  }
+  ctx.restore();
+  const texture = new THREE.CanvasTexture(c);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
 /* Procedural miniature surface: bands + speckle per world. Decorative only. */
 function makePlanetTexture(id: string, tint: string): THREE.Texture {
   const W = 128, H = 64;
@@ -462,6 +495,10 @@ export class NatalScene {
   private cosmos: CosmosExtras | null = null;
   private aura: THREE.Sprite | null = null;
   private auraMat: THREE.SpriteMaterial | null = null;
+  private focusNebula: THREE.Sprite | null = null;
+  private focusNebulaMat: THREE.SpriteMaterial | null = null;
+  private focusNebulaTex: THREE.Texture | null = null;
+  private focusElapsed = 0;
   private keyLight: THREE.DirectionalLight | null = null;
   private atmosphere: AtmosphereMode = "full";
   private connection: ConnectionMode = "routed";
@@ -548,6 +585,17 @@ export class NatalScene {
     this.chartGroup.add(this.planetGroup);
     this.chartGroup.add(this.aspectGroup);
     this.chartGroup.add(this.labelGroup);
+
+    this.focusNebulaTex = makeFocusNebulaTexture();
+    this.focusNebulaMat = new THREE.SpriteMaterial({
+      map: this.focusNebulaTex, transparent: true, opacity: 0,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    });
+    this.focusNebula = new THREE.Sprite(this.focusNebulaMat);
+    this.focusNebula.scale.setScalar(2.8);
+    this.focusNebula.renderOrder = -1;
+    this.focusNebula.visible = false;
+    this.chartGroup.add(this.focusNebula);
 
     this.buildStars();
     this.buildAtmosphere();
@@ -1344,7 +1392,16 @@ export class NatalScene {
   }
 
   selectIndex(i: number | null) {
+    if (i !== this.selectIdx) this.focusElapsed = 0;
     this.selectIdx = i;
+    if (this.focusNebula && this.focusNebulaMat) {
+      if (i !== null && this.planets[i]) {
+        this.focusNebula.position.copy(this.planets[i].root.position);
+        this.focusNebula.position.y -= 0.16;
+        this.focusNebula.visible = true;
+        this.focusNebula.scale.setScalar(1.8);
+      }
+    }
     for (let k = 0; k < this.planets.length; k++) {
       const ring = (this.planets[k].ring.material as THREE.SpriteMaterial);
       if (k === i) ring.opacity = 0.9;
@@ -1552,6 +1609,17 @@ export class NatalScene {
         pg.sprite.geometry.dispose();
         pg.mat.dispose();
         this.pings.splice(i, 1);
+      }
+    }
+    if (this.focusNebula && this.focusNebulaMat) {
+      if (this.selectIdx !== null) {
+        this.focusElapsed = Math.min(0.9, this.focusElapsed + dt);
+        const k = easeInOut(this.focusElapsed / 0.9);
+        this.focusNebula.scale.setScalar(1.8 + k * 1.4);
+        this.focusNebulaMat.opacity = 0.38 * k;
+      } else {
+        this.focusNebulaMat.opacity = Math.max(0, this.focusNebulaMat.opacity - dt * 1.2);
+        if (this.focusNebulaMat.opacity === 0) this.focusNebula.visible = false;
       }
     }
 
@@ -1829,6 +1897,7 @@ export class NatalScene {
     this.glowTex.dispose();
     this.ringTex.dispose();
     this.dotTex.dispose();
+    this.focusNebulaTex?.dispose();
     this.renderer.dispose();
   }
 }

@@ -29,3 +29,7 @@
 .u-number-reflection{margin-top:28px;max-width:960px}.u-number-reflection [aria-pressed=true]{background:#704d53;border-color:#ffe0a3;box-shadow:inset 0 0 12px #efbd7733}.u-number-reflection .button{min-height:44px;white-space:normal}.u-number-invitation{margin-block:24px}.u-number-reflection h2{scroll-margin-top:110px}
 
 .u-personal-cycles{margin-top:28px}.u-cycle-reading-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-block:26px}.u-cycle-reading-grid article{min-width:0;border-top:1px solid #c7a778;padding-top:20px}.u-cycle-reading-grid h3{font-size:25px}.u-cycle-reading-grid summary{min-height:44px;cursor:pointer;color:var(--gold)}#number-cycle-form{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-block:22px}#number-cycle-explore{width:210px;min-height:48px;font-size:16px}#number-cycle-error{width:100%}@media(max-width:900px){.u-cycle-reading-grid{grid-template-columns:1fr}#number-cycle-form{align-items:flex-start;flex-direction:column}}
+
+.u-number-chart-context{margin-top:28px;max-width:960px}.u-number-chart-context>p{max-width:76ch}.u-chart-number-pairings{border-left:1px solid #c7a778;padding-left:20px;margin-block:22px}.u-chart-number-pairings p{line-height:1.8;max-width:76ch}
+
+.u-blueprint-synthesis{margin-top:28px;max-width:1040px;border-color:#d1ad7955;background:linear-gradient(135deg,#211632ed,#321d42e8 58%,#1a162eea)}.u-blueprint-synthesis p{max-width:78ch;line-height:1.8}.u-blueprint-synthesis .u-fine{font-size:13px}

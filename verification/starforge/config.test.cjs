@@ -1,7 +1,10 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const defaults={tier:'soulseed',palette:'violet',stars:'gold',density:36,lines:'orbits',decor:'moon',light:65,motion:false};
-const ctx=vm.createContext({universeDefaults:()=>({cosmetics:{...defaults}}),forgeDraft:{...defaults},worldState:{still:false},applyHubCosmetics:()=>{}});
-vm.runInContext(fs.readFileSync('dist/starforge.js','utf8'),ctx);
+const sandbox={universeDefaults:()=>({cosmetics:{...defaults}}),forgeDraft:{...defaults},worldState:{still:false},applyHubCosmetics:()=>{}};
+sandbox.window=sandbox;
+const ctx=vm.createContext(sandbox);
+vm.runInContext(fs.readFileSync('public/sacred-geometry.js','utf8'),ctx);
+vm.runInContext(fs.readFileSync('public/starforge.js','utf8'),ctx);
 const config=x=>ctx.forgeConfig(x),effective=x=>ctx.forgeEffective(x);
 assert.equal(config({...defaults,motion:true}).motionLevel,'gentle','legacy motion migrates');
 assert.equal(config({...defaults,density:500}).density,100);
@@ -20,6 +23,6 @@ for(const pattern of ['meridian','wings','lattice'])assert.ok(ctx.forgeAvatar({.
 ctx.worldState.still=true;
 assert.ok(ctx.forgeAvatar(draft).includes('data-animated="false"'));
 assert.ok(ctx.forgeEnvironment(draft).includes('data-motion="false"'));
-assert.ok(fs.readFileSync('dist/starforge.css','utf8').includes('@media(prefers-reduced-motion:reduce)'));
-assert.ok(!fs.readFileSync('dist/starforge.js','utf8').includes('universeSession.entitlement='));
+assert.ok(fs.readFileSync('public/starforge.css','utf8').includes('@media(prefers-reduced-motion:reduce)'));
+assert.ok(!fs.readFileSync('public/starforge.js','utf8').includes('universeSession.entitlement='));
 console.log('PASS: migration, tier constraints, preserved draft, star density, patterns, motion override and cosmetic-only ownership boundary.');

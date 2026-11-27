@@ -3,11 +3,12 @@ import { getBook } from './library';
 
 export type Highlight = {id:string; bookId:string; chapterId:string; passage:string; start:number; end:number; quote:string; color:string; note:string; updated:number};
 export type LedgerNote = {id:string; title:string; text:string; tags:string; bookId?:string; chapterId?:string; passage?:string; updated:number; journalId?:string};
-export type LibraryState = {progress:Record<string,ProgressEntry>;bookmarks:Bookmark[];notes:Record<string,{text:string;updated:number}>;recent:RecentVisit[];atmosphere:Atmosphere;readerPrefs:{fontSize:number;lineSpacing:number;theme:'parchment'|'night'|'dawn';motionSafe:boolean};soulHubRoute:string;onboardingSeen:boolean};
+export type LibraryState = {progress:Record<string,ProgressEntry>;bookmarks:Bookmark[];notes:Record<string,{text:string;updated:number}>;recent:RecentVisit[];atmosphere:Atmosphere;readerPrefs:{fontSize:number;lineSpacing:number;theme:'parchment'|'night'|'dawn';motionSafe:boolean;spoilerPreference:'avoid-ahead'|'show-all'};soulHubRoute:string;onboardingSeen:boolean};
 export interface LibrarySnapshot {version:2; library:LibraryState; highlights:Highlight[];ledger:LedgerNote[]}
 /** Synchronous local cache contract. An account integration must provide a hydrated cache, enqueue writes and surface sync conflicts separately. */
 export interface LibraryPersistenceAdapter {load():LibrarySnapshot;save(snapshot:LibrarySnapshot):void}
-export const defaults:LibraryState={progress:{},bookmarks:[],notes:{},recent:[],atmosphere:'full',readerPrefs:{fontSize:19,lineSpacing:1.75,theme:'parchment',motionSafe:false},soulHubRoute:'/soul-hub',onboardingSeen:false};
+export const defaults:LibraryState={progress:{},bookmarks:[],notes:{},recent:[],atmosphere:'full',readerPrefs:{fontSize:19,lineSpacing:1.75,theme:'parchment',motionSafe:false,spoilerPreference:'avoid-ahead'},soulHubRoute:'/soul-hub',onboardingSeen:false};
+export function hydrateLibrarySnapshot(snapshot:LibrarySnapshot):LibrarySnapshot{return {...snapshot,library:{...defaults,...snapshot.library,readerPrefs:{...defaults.readerPrefs,...snapshot.library?.readerPrefs}}}}
 export const COLORS: Record<string,string> = {Gold:'#f5dc83', Lavender:'#dbbaf3', Rose:'#f4b9c4', Emerald:'#a8dfbf', Sapphire:'#acd0f5', Amber:'#f3c58c'};
 const KEY='inner-orbit-celestial-v2';
 /** Legacy vN:lN is resolved once against the exact supplied edition, never against page numbers. */
@@ -25,7 +26,7 @@ function migrate():LibrarySnapshot {
  return {version:2,library,highlights:highlights.map(h=>({...h,passage:migratePassage(h.bookId,h.chapterId,h.passage)})),ledger:ledger.map(n=>n.passage&&n.bookId&&n.chapterId?{...n,passage:migratePassage(n.bookId,n.chapterId,n.passage)}:n)};
 }
 export const localLibraryAdapter:LibraryPersistenceAdapter={
- load(){const value=read(KEY) as LibrarySnapshot|null;if(value!==null){if(value.version!==2||!value.library||!Array.isArray(value.highlights)||!Array.isArray(value.ledger))throw new Error('Invalid library snapshot');return value}return migrate()},
+ load(){const value=read(KEY) as LibrarySnapshot|null;if(value!==null){if(value.version!==2||!value.library||!Array.isArray(value.highlights)||!Array.isArray(value.ledger))throw new Error('Invalid library snapshot');return hydrateLibrarySnapshot(value)}return migrate()},
  save(snapshot){localStorage.setItem(KEY,JSON.stringify(snapshot))},
 };
 let activeAdapter:LibraryPersistenceAdapter=localLibraryAdapter;

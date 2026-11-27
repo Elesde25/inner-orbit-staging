@@ -15,3 +15,7 @@
 .sf-destination-map strong{color:#ffedce;background:#10091ca6;border-radius:8px;padding:4px 7px;text-shadow:0 1px 5px #000;backdrop-filter:blur(5px)}
 
 @media(min-width:761px) and (max-width:1000px){.sf-workbench{grid-template-columns:1fr}.sf-preview-column{position:relative;top:auto}.sf-stage{height:650px}.sf-controls{padding:30px}.sf-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.sf-destination-map a{width:140px}.sf-destination-map strong{font-size:20px}}
+
+.sf-geometry .sacred-golden-spiral{fill:none;stroke:#f1d29a;stroke-width:1.5;stroke-dasharray:3 6;opacity:.76}.sf-geometry .sacred-vesica circle,.sf-geometry .sacred-vesica path{stroke:#f1d29a;stroke-width:1.4;opacity:.68}
+
+.sf-geometry .sacred-golden-spiral{fill:none;stroke:#f1d29a;stroke-width:1.5;stroke-dasharray:3 6;opacity:.76}.sf-geometry .sacred-vesica circle,.sf-geometry .sacred-vesica path{stroke:#f1d29a;stroke-width:1.4;opacity:.68}

@@ -22,6 +22,97 @@
       "when": 1795075200000,
       "tag": "0002_library_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1795486998484,
+      "tag": "0003_pretty_swordsman",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1795497672532,
+      "tag": "0004_massive_weapon_omega",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1795500108091,
+      "tag": "0005_messy_kronos",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1795579889434,
+      "tag": "0006_wet_tiger_shark",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1795580170922,
+      "tag": "0007_powerful_elektra",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1795580550714,
+      "tag": "0008_yielding_daredevil",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1795582445380,
+      "tag": "0009_lucky_black_crow",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1795582685937,
+      "tag": "0010_romantic_alex_wilder",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1795584238713,
+      "tag": "0011_wet_greymalkin",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1795585980648,
+      "tag": "0012_high_dormammu",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1795588722543,
+      "tag": "0013_smiling_blue_blade",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1795593276274,
+      "tag": "0014_chunky_strong_guy",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1795597732482,
+      "tag": "0015_hesitant_enchantress",
+      "breakpoints": true
     }
   ]
 }

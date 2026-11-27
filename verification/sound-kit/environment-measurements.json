@@ -1,0 +1,38 @@
+{
+  "celestial-ambient.wav": {
+    "duration_seconds": 48,
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "sample_format": "16-bit PCM WAV",
+    "peak_dbfs": -12.0,
+    "rms_dbfs": -23.48,
+    "bytes": 2304044,
+    "source": "deterministic oscillator synthesis; no recordings or external samples",
+    "loop_period_seconds": 48,
+    "loop_boundary_delta_dbfs": -34.489
+  },
+  "library-ambient.wav": {
+    "duration_seconds": 48,
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "sample_format": "16-bit PCM WAV",
+    "peak_dbfs": -12.0,
+    "rms_dbfs": -23.454,
+    "bytes": 2304044,
+    "source": "deterministic oscillator synthesis; no recordings or external samples",
+    "loop_period_seconds": 48,
+    "loop_boundary_delta_dbfs": -32.739
+  },
+  "alchemy-ambient.wav": {
+    "duration_seconds": 48,
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "sample_format": "16-bit PCM WAV",
+    "peak_dbfs": -12.0,
+    "rms_dbfs": -23.406,
+    "bytes": 2304044,
+    "source": "deterministic oscillator synthesis; no recordings or external samples",
+    "loop_period_seconds": 48,
+    "loop_boundary_delta_dbfs": -32.739
+  }
+}

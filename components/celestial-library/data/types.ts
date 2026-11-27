@@ -15,6 +15,7 @@ export interface VerseBlock { heading?: string; lines: Passage[]; }
 
 export interface Perspective { label: string; text: string; }
 export interface LifeExample { title: string; text: string; }
+export interface SourceCitation { title: string; url: string; }
 
 export interface Chapter {
   id: string;
@@ -29,6 +30,7 @@ export interface Chapter {
   bringToLife: LifeExample[];
   reflection: { questions: string[]; exercise?: string; journeyHook?: string };
   livingPage?: LivingPageId;
+  citations?: SourceCitation[];
   connections: { bookId: string; chapterId?: string; reason: string }[];
 }
 

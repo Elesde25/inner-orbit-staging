@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import GreatWork from "./GreatWork";
 import HeroVessel from "./HeroVessel";
 import { Ingredients, StagesExplorer } from "./Learn";
-import { Arrow } from "./glyphs";
+import { Arrow, Brand } from "./glyphs";
 
 const NAV = [
   { id: "art", label: "The Art" },
@@ -49,6 +49,7 @@ export default function AlchemyExperience() {
       </a>
 
       <header className="al-header" data-scrolled={scrolled}>
+        <Brand />
         <nav className="al-nav" aria-label="Inner Alchemy">
           {NAV.map((n) => (
             <a key={n.id} href={`#${n.id}`} aria-current={active === n.id ? "page" : undefined}>
@@ -57,9 +58,9 @@ export default function AlchemyExperience() {
           ))}
         </nav>
         <div className="al-header-actions">
-          <a href="/#home" target="_top" className="al-realm">
-            <i aria-hidden="true" /> SOUL HUB
-          </a>
+          <span className="al-realm">
+            <i aria-hidden="true" /> INNER ALCHEMY
+          </span>
           <a className="al-btn al-btn-primary al-btn-sm" href="#great-work">
             Begin <Arrow />
           </a>

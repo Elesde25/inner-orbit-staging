@@ -910,50 +910,46 @@ body {
 }
 
 /* ------------------------------------------------------------------
-   The seven stages (pinned)
+   The seven stages — click-led (no scroll-jacking)
    ------------------------------------------------------------------ */
 .al-stages-section {
   position: relative;
-  padding-top: 60px;
+  padding-top: 110px;
 }
 .al-stages-section .al-heading {
-  margin-bottom: 0;
+  margin-bottom: 52px;
 }
-.al-stages-track {
-  position: relative;
-  height: calc(7 * 85svh + 100svh);
-}
-.al-stages-sticky {
+.al-stages-stage {
   --stage: var(--gold);
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+}
+.al-stages-visual {
+  position: relative;
+  height: clamp(440px, 64svh, 620px);
+  min-width: 0;
 }
 .al-stages-scene {
   position: absolute !important;
-  inset: 76px 0 104px 34%;
-  width: auto !important;
-  height: auto !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
 }
 .al-stage-copy {
   position: relative;
-  z-index: 2;
-  width: min(540px, 44%);
-  margin-left: max(5%, calc((100vw - 1320px) / 2));
-  padding-bottom: 60px;
+  min-width: 0;
+  padding-top: 36px;
   animation: al-rise 0.8s var(--ease) both;
 }
 .al-stage-num {
   position: absolute;
-  top: -78px;
-  left: auto;
+  top: -20px;
   right: 0;
   font-family: var(--serif);
   font-variant-numeric: lining-nums;
-  font-size: 132px;
+  font-size: 128px;
   line-height: 1;
   letter-spacing: -0.04em;
   color: transparent;
@@ -1028,15 +1024,26 @@ body {
   line-height: 1.35;
   color: var(--stage) !important;
 }
-.al-stage-rail {
-  position: absolute;
-  left: 50%;
-  bottom: 22px;
-  z-index: 3;
-  transform: translateX(-50%);
+.al-stage-nav {
   display: flex;
-  gap: clamp(8px, 2vw, 30px);
-  padding: 12px 22px 10px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px;
+}
+.al-stage-count {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.al-stage-rail {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 56px;
+  padding: 16px 26px 14px;
   border: 1px solid #d6ac7940;
   border-radius: 999px;
   background: #140a26b8;
@@ -1045,9 +1052,9 @@ body {
 }
 .al-stage-rail-line {
   position: absolute;
-  left: 40px;
-  right: 40px;
-  top: 28px;
+  left: 72px;
+  right: 72px;
+  top: 32px;
   height: 1px;
   background: #d6ac7930;
 }
@@ -1058,14 +1065,17 @@ body {
   transform: scaleX(0);
   background: linear-gradient(90deg, #9aa3c7, var(--gold));
   box-shadow: 0 0 8px var(--gold);
+  transition: transform 0.7s var(--ease);
 }
 .al-stage-dot {
   --c: var(--gold);
   position: relative;
+  z-index: 1;
   display: grid;
   justify-items: center;
-  gap: 5px;
-  min-width: 62px;
+  gap: 6px;
+  width: 92px;
+  padding: 0;
   font-size: 9px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1090,6 +1100,9 @@ body {
 .al-stage-dot:hover svg {
   color: var(--c);
   transform: translateY(-2px);
+}
+.al-stage-dot:focus-visible {
+  outline-offset: 6px;
 }
 .al-stage-dot[aria-current="step"] {
   color: var(--text);
@@ -1997,18 +2010,20 @@ body {
   .al-table { grid-template-columns: 1fr; gap: 26px; padding: 26px 22px; }
   .al-table-result { padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--line); }
 
-  .al-stages-sticky { align-items: flex-end; }
-  .al-stages-scene { inset: 56px 0 auto 0; height: 44svh !important; }
-  .al-stage-copy { width: 90%; margin: 0 auto; padding-bottom: 96px; }
+  .al-stages-section { padding-top: 84px; }
+  .al-stages-stage { grid-template-columns: 1fr; gap: 14px; }
+  .al-stages-visual { height: 40svh; min-height: 300px; }
+  .al-stage-copy { padding-top: 0; }
   .al-stage-num { display: none; }
   .al-stage-copy h3 { font-size: clamp(40px, 11vw, 58px); margin-bottom: 12px; }
   .al-stage-summary { font-size: 19px; }
   .al-stage-body { font-size: 14px; margin-top: 10px !important; }
   .al-stage-facts { display: none; }
   .al-stage-question { font-size: 18px; margin-top: 12px !important; }
-  .al-stage-rail { gap: 6px; padding: 9px 12px; bottom: 14px; }
+  .al-stage-nav { margin-top: 22px; }
+  .al-stage-rail { gap: 0; padding: 10px 8px; margin-top: 26px; }
   .al-stage-rail-line { display: none; }
-  .al-stage-dot { min-width: 0; }
+  .al-stage-dot { width: auto; flex: 1; }
   .al-stage-dot span { display: none; }
   .al-stage-dot svg { width: 26px; height: 26px; padding: 5px; }
 
@@ -2072,12 +2087,3 @@ body {
 }
 
 .al-vessel:has(.al-vessel-stage[data-failed="true"]) .al-vessel-hint{visibility:hidden}
-
-/* The host already supplies the Inner Orbit brand and primary navigation. */
-.al-header,.al-header[data-scrolled="true"]{height:64px}
-.al-header .al-nav{display:flex}
-.al-header .al-header-actions>.al-btn{display:none}
-.al-header .al-realm{display:inline-flex;font-size:11px;min-height:44px;letter-spacing:.08em}
-@media(max-width:600px){.al-header,.al-header[data-scrolled="true"]{height:56px;padding:0 16px;gap:12px}.al-header .al-nav{gap:15px;font-size:12px}.al-header .al-realm{font-size:10px;letter-spacing:0}.al-header .al-realm i{display:none}}
-.al-header .al-nav{font-size:14px}
-@media(max-width:600px){.al-header .al-nav{gap:8px}.al-header .al-realm{font-size:12px}}

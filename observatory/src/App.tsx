@@ -1,6 +1,8 @@
 import { setJournalChartSource } from "./components/Journal";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Chart2D from "./components/Chart2D";
+import ConnectionPlacementShare from "./components/ConnectionPlacementShare";
+import TransitExplorer from "./components/TransitExplorer";
 import CosmicBackdrop from "./components/CosmicBackdrop";
 import {
   AspectExplorer, Blueprint, DataBadge, GuideFive, Patterns, TourPanel,
@@ -26,7 +28,11 @@ import { loadSamples } from "./lib/samples";
 import { cn } from "./utils/cn";
 
 type Stage = "form" | "casting" | "chart";
-type PanelTab = "blueprint" | "reading" | "aspects" | "patterns";
+type PanelTab = "blueprint" | "reading" | "aspects" | "patterns" | "transits";
+
+function capitalizeNameInitial(value: string) {
+  return value.replace(/(^|\s)(\p{L})/gu, (_match, spacing: string, initial: string) => spacing + initial.toLocaleUpperCase());
+}
 
 const CAST_STEPS = [
   "Aligning to the local meridian",
@@ -82,6 +88,13 @@ const I = {
   eye: (<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="2.6" /></svg>),
   layers: (<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M12 3l9 5-9 5-9-5 9-5z" strokeLinejoin="round" /><path d="M3 13l9 5 9-5" /></svg>),
 };
+
+function playChartFocusCue() {
+  try {
+    const host = window.parent as Window & { playSoundCue?: (name: string) => Promise<boolean> };
+    if (host.location.origin === window.location.origin) void host.playSoundCue?.("chart-focus");
+  } catch { /* audio host unavailable or cross-origin */ }
+}
 
 function Brand() {
   return (
@@ -238,7 +251,7 @@ function FormStage({ onCast, onDemo }: { onCast: (input: ChartInput) => void; on
           <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="md:col-span-2">
               <label htmlFor="birth-name" className="label-caps mb-1.5 block">Name <span className="normal-case tracking-normal opacity-50">· optional</span></label>
-              <input id="birth-name" name="name" autoComplete="name" className="field" value={f.name} onChange={(e) => set("name", e.target.value)} placeholder="Who is this chart for?" maxLength={40} />
+              <input id="birth-name" name="name" autoComplete="name" autoCapitalize="sentences" className="field" value={f.name} onChange={(e) => set("name", capitalizeNameInitial(e.target.value))} placeholder="Who is this chart for?" maxLength={40} />
             </div>
             <div>
               <label htmlFor="birth-date" className="label-caps mb-1.5 block">Date of birth</label>
@@ -478,6 +491,7 @@ export default function App() {
 
   const applySelection = useCallback((s: Selection, forceTab?: PanelTab, quiet = false) => {
     setSel(s);
+    if (s.kind !== "none") playChartFocusCue();
     if (!quiet && window.innerWidth < 1024) setSheetOpen(true);
     setTrail((t) => pushHistory(t, s));
     const sc = sceneRef.current;
@@ -649,7 +663,13 @@ export default function App() {
   }, [frameScene]);
 
   const cast = useCallback((input: ChartInput) => {
-    try { const computed = computeChart(input); try { localStorage.setItem("inner-orbit:imported-birth:v1", JSON.stringify({...input,resolvedCity:CITIES.find(c=>c.id===input.placeId)})); } catch {} runCast(computed, false, undefined); }
+    try {
+      const computed = computeChart(input);
+      const savedInput = {...input, resolvedCity:CITIES.find(c=>c.id===input.placeId)};
+      try { localStorage.setItem("inner-orbit:imported-birth:v1", JSON.stringify(savedInput)); } catch {}
+      if (window.parent !== window) window.parent.postMessage({type:"inner-orbit-birth-input",input:savedInput}, location.origin);
+      runCast(computed, false, undefined);
+    }
     catch (e) { window.alert(e instanceof Error ? e.message : "That birth data could not be used."); }
   }, [runCast]);
 
@@ -750,7 +770,8 @@ export default function App() {
     { id: "reading", label: "Reading" },
     { id: "aspects", label: "Aspects" },
     { id: "patterns", label: "Patterns" },
-  ], []);
+    ...(prefs.depth === "deep" ? [{ id: "transits" as const, label: "Transits" }] : []),
+  ], [prefs.depth]);
 
   return (
     <div className={cn("space-bg relative h-full w-full overflow-hidden font-body", portraitOpen && "reading-mode")}>
@@ -928,6 +949,7 @@ export default function App() {
                   <Blueprint chart={chart} onSelect={(s) => applySelection(s, s.kind === "aspect" ? "aspects" : "reading")} onBegin={startTour}
                     onReadPortrait={openPortrait} portraitProgress={portraitPct} />
                   <DataBadge isDemo={isDemo} note={demoNote} />
+                  {!isDemo && <ConnectionPlacementShare placements={chart.planets.map((planet) => ({ name: planet.name, longitude: planet.lon }))} />}
                 </div>
               )}
               {tab === "reading" && (
@@ -979,6 +1001,7 @@ export default function App() {
                   <DataBadge isDemo={isDemo} />
                 </div>
               )}
+              {tab === "transits" && prefs.depth === "deep" && <TransitExplorer chart={chart} />}
             </div>
             {/* footer: depth + house note */}
             <div className="shrink-0 border-t border-gold-700/20 px-3.5 py-2.5">
@@ -1148,4 +1171,4 @@ export default function App() {
     </div>
   );
 }
-  
+

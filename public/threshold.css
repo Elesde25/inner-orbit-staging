@@ -66,3 +66,7 @@ body.threshold-opening .threshold-stage>.threshold-portal{transform:none;opacity
 @media(min-width:601px) and (max-width:1000px){.threshold-wordmark{margin-bottom:620px}.threshold-resonance{top:605px;left:5%;right:auto}}
 
 .threshold-gateway-art{mask-image:linear-gradient(#000 0 94%,transparent)}
+
+.threshold-instrument .portal-harmonics{fill:none;stroke:#f5d6a2;stroke-width:1.4;opacity:calc(.18 + var(--music-power,.1)*.72);transition:opacity .08s linear;filter:drop-shadow(0 0 8px currentColor)}
+
+.threshold-instrument .portal-harmonics{fill:none;stroke:#f5d6a2;stroke-width:1.4;opacity:calc(.18 + var(--music-power,.1)*.72);transition:opacity .08s linear;filter:drop-shadow(0 0 8px currentColor)}

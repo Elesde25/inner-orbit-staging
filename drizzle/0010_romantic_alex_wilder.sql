@@ -1,0 +1,1 @@
+CREATE INDEX `public_profiles_discovery_idx` ON `public_profiles` (`discoverable`,`published`,`share_name`,`display_name`);

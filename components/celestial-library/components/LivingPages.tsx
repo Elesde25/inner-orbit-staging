@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { Play, Pause, Info, RotateCcw, Eye, EyeOff, VolumeX } from 'lucide-react';
+import { Play, Pause, Info, RotateCcw, Eye, EyeOff, VolumeX, Volume2 } from 'lucide-react';
 import type { LivingPageId } from '../data/types';
 
 const MotionSafeContext = createContext(false);
@@ -38,6 +38,63 @@ function ActivateGate({ onActivate, label, hint }: { onActivate: () => void; lab
       <span className="font-display text-lg text-[#fdf6e3]">{label}</span>
       <span className="max-w-md text-xs text-[#a89a7c]">{hint}</span>
     </button>
+  );
+}
+
+function PopUpStoryScene({ src, alt, motionOff }: { src: string; alt: string; motionOff: boolean }) {
+  const [raised, setRaised] = useState(false);
+  const [soundState, setSoundState] = useState<'idle' | 'playing' | 'unavailable'>('idle');
+
+  const playSceneSound = async () => {
+    if (typeof window === 'undefined') return;
+    const AudioContextType = window.AudioContext;
+    if (!AudioContextType) {
+      setSoundState('unavailable');
+      return;
+    }
+    try {
+      const context = new AudioContextType();
+      await context.resume();
+      const gain = context.createGain();
+      gain.gain.setValueAtTime(0.0001, context.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.035, context.currentTime + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 1.25);
+      gain.connect(context.destination);
+      [523.25, 659.25, 783.99].forEach((frequency, index) => {
+        const tone = context.createOscillator();
+        tone.type = 'sine';
+        tone.frequency.value = frequency;
+        tone.connect(gain);
+        tone.start(context.currentTime + index * 0.09);
+        tone.stop(context.currentTime + 1.3);
+      });
+      setSoundState('playing');
+      window.setTimeout(() => setSoundState('idle'), 1400);
+      window.setTimeout(() => { void context.close(); }, 1600);
+    } catch {
+      setSoundState('unavailable');
+    }
+  };
+
+  return (
+    <div className="living-popup-wrap">
+      <div className={`living-popup-stage${raised ? ' is-raised' : ''}${motionOff ? ' motion-off' : ''}`}>
+        <div className="living-popup-book" aria-hidden="true"><span /><span /></div>
+        <figure className="living-popup-art">
+          <img src={src} alt={alt} />
+          <figcaption>Interpretive illumination · not source text</figcaption>
+        </figure>
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-2 px-4 py-3">
+        <button type="button" onClick={() => setRaised(value => !value)} aria-pressed={raised} className="rounded-full bg-[#e8c476]/15 px-4 py-2 text-sm text-[#f7dd9a] transition hover:bg-[#e8c476]/30">
+          {raised ? 'Lay scene on the page' : 'Raise scene from the page'}
+        </button>
+        <button type="button" onClick={() => void playSceneSound()} disabled={soundState === 'playing'} className="flex items-center gap-2 rounded-full border border-[#e8c476]/40 px-4 py-2 text-sm text-[#e8c476] transition hover:bg-[#e8c476]/10 disabled:opacity-60" aria-label="Play optional scene chime">
+          <Volume2 size={15} /> {soundState === 'playing' ? 'Chime playing' : soundState === 'unavailable' ? 'Sound unavailable' : 'Play scene chime'}
+        </button>
+      </div>
+      <p className="px-4 pb-3 text-center text-[11px] text-[#a89a7c]">Sound plays only when selected. Scene animation follows reduced-motion settings.</p>
+    </div>
   );
 }
 
@@ -151,16 +208,17 @@ function GitaChariot() {
         <ActivateGate onActivate={() => setActive(true)} label="Enter the illumination" hint="Reader-controlled · reveals the scene with optional dawn-light animation and contextual annotations." />
       ) : (
         <div>
-          <div className="relative h-72 overflow-hidden sm:h-96">
-            <img src="/library-assets/images/living-gita.jpg" alt="Krishna and Arjuna on the chariot at Kurukshetra" className="absolute inset-0 h-full w-full object-cover" style={glow && !reduced ? { animation: 'glowPulse 6s ease-in-out infinite' } : undefined} />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#060312]/70 via-transparent to-[#ff9d45]/10" />
-            {glow && !reduced && <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 30%, rgba(255,180,100,.25), transparent 60%)' }} />}
-            {notes && annotations.map((a, i) => (
-              <div key={i} className="absolute z-10 w-44 -translate-x-1/2 rounded-lg border border-[#e8c476]/50 bg-[#060312]/90 p-2.5 text-left shadow-xl backdrop-blur sm:w-52" style={{ left: a.x, top: a.y }}>
-                <div className="text-xs font-semibold text-[#f7dd9a]">{a.t}</div>
-                <div className="mt-1 text-[11px] leading-snug text-[#d8cdb4]">{a.d}</div>
-              </div>
-            ))}
+          <div className="relative overflow-hidden">
+            <div className="absolute inset-x-0 top-5 z-10 flex justify-center gap-2 px-3">
+              {notes && annotations.map((a, i) => (
+                <details key={i} className="max-w-48 rounded-lg border border-[#e8c476]/50 bg-[#060312]/90 p-2.5 text-left shadow-xl backdrop-blur">
+                  <summary className="cursor-pointer text-xs font-semibold text-[#f7dd9a]">{a.t}</summary>
+                  <p className="mt-1 text-[11px] leading-snug text-[#d8cdb4]">{a.d}</p>
+                </details>
+              ))}
+            </div>
+            <PopUpStoryScene src="/library-assets/images/living-gita.jpg" alt="Krishna and Arjuna on the chariot at Kurukshetra at dawn, with armies in the distance" motionOff={reduced} />
+            {glow && !reduced && <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_25%,rgba(255,180,100,.18),transparent_62%)]" />}
           </div>
           <div className="flex flex-wrap items-center gap-2 px-4 py-3">
             <button onClick={() => setGlow(!glow)} className="flex items-center gap-2 rounded-full bg-[#e8c476]/15 px-4 py-2 text-sm text-[#f7dd9a] transition hover:bg-[#e8c476]/30">
