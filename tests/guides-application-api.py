@@ -16,10 +16,14 @@ wrangler = root / "node_modules/wrangler/bin/wrangler.js"
 config = root / "dist/server/wrangler.json"
 cookie = "a" * 64
 token_hash = hashlib.sha256(cookie.encode()).hexdigest()
+moderator_cookie = "b" * 64
+moderator_hash = hashlib.sha256(moderator_cookie.encode()).hexdigest()
+approved_cookie = "c" * 64
+approved_hash = hashlib.sha256(approved_cookie.encode()).hexdigest()
 
 
-def request(url, method="GET", data=None, origin=None):
-    headers = {"Cookie": f"io_session={cookie}"}
+def request(url, method="GET", data=None, origin=None, session_cookie=cookie):
+    headers = {"Cookie": f"io_session={session_cookie}"}
     if data is not None:
         headers["Content-Type"] = "application/json"
     if origin is not None:
@@ -42,10 +46,19 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
     seed.write_text(
         "CREATE TABLE accounts(id TEXT PRIMARY KEY);\n"
         "CREATE TABLE sessions(token TEXT PRIMARY KEY,user_id TEXT NOT NULL,expires INTEGER NOT NULL);\n"
-        f"INSERT INTO accounts VALUES ('owner');\nINSERT INTO sessions VALUES ('{token_hash}','owner',9999999999999);\n"
+        f"INSERT INTO accounts VALUES ('owner'),('moderator'),('approved-owner');\n"
+        f"INSERT INTO sessions VALUES ('{token_hash}','owner',9999999999999),"
+        f"('{moderator_hash}','moderator',9999999999999),"
+        f"('{approved_hash}','approved-owner',9999999999999);\n"
         + (root / "drizzle/0016_cool_carlie_cooper.sql").read_text()
         + "\n"
         + (root / "drizzle/0017_lyrical_nemesis.sql").read_text()
+        + "\nINSERT INTO guide_providers"
+        "(id,account_id,display_name,status,reviewer_id,reviewed_at,created_at,updated_at)"
+        " VALUES ('approved-provider','approved-owner','Approved Guide','approved','moderator',2,1,2);\n"
+        "INSERT INTO guide_offerings"
+        "(id,provider_id,title,category,duration_minutes,status,reviewer_id,reviewed_at,created_at,updated_at)"
+        " VALUES ('approved-offering','approved-provider','Sample Session','reflection',60,'approved','moderator',2,1,2);\n"
     )
     prepared = subprocess.run(
         ["node", str(wrangler), "d1", "execute", "site-creator-d1", "--local", "--yes",
@@ -57,12 +70,15 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
+    worker_log = open(Path(directory) / "worker.log", "w+", encoding="utf-8")
     server = subprocess.Popen(
         ["node", "--import", str(root / "scripts/sites-env.mjs"), str(wrangler),
          "dev", "--config", str(config), "--local", "--persist-to", directory,
          "--ip", "127.0.0.1", "--inspector-port", "0", "--port", str(port),
-         "--var", "GUIDES_APPLICATIONS_ENABLED:true", "--var", "GUIDES_TERMS_VERSION:test-v1"],
-        cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+         "--var", "GUIDES_APPLICATIONS_ENABLED:true", "--var", "GUIDES_TERMS_VERSION:test-v1",
+         "--var", "GUIDES_REVIEW_ENABLED:true", "--var", "IO_MODERATOR_ACCOUNT_IDS:moderator",
+         "--var", "GUIDES_MARKETPLACE_ENABLED:true"],
+        cwd=root, stdout=worker_log, stderr=subprocess.STDOUT,
     )
     try:
         url = f"http://127.0.0.1:{port}/api/guides/application"
@@ -97,6 +113,46 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         assert body["application"]["terms_version"] == "test-v1", body
         assert body["application"]["terms_accepted_at"] > 0, body
         assert request(url, "POST", data, f"http://127.0.0.1:{port}")[0] == 409
+
+        catalog_url = f"http://127.0.0.1:{port}/api/guides"
+        status, catalog = request(catalog_url)
+        assert status == 200 and len(catalog["guides"]) == 1, (status, catalog)
+
+        review_url = f"http://127.0.0.1:{port}/api/guides/review-queue"
+        assert request(review_url)[0] == 403
+        status, queue = request(review_url, session_cookie=moderator_cookie)
+        assert status == 200 and len(queue["providers"]) == 1, (status, queue)
+        provider_id = queue["providers"][0]["id"]
+        decision = {"providerId": provider_id, "decision": "reject", "note": "Qualification details need clarification."}
+        assert request(review_url, "POST", decision, "http://invalid.example", moderator_cookie)[0] == 403
+        time.sleep(1)
+        status, result = request(review_url, "POST", decision, f"http://127.0.0.1:{port}", moderator_cookie)
+        if status == 503 and "worker restarted mid-request" in result.get("raw", ""):
+            current_status, current = request(url)
+            assert current_status == 200, (current_status, current)
+            if current["application"]["status"] == "submitted":
+                status, result = request(review_url, "POST", decision, f"http://127.0.0.1:{port}", moderator_cookie)
+        assert (status, result.get("status")) == (200, "rejected"), (status, result)
+        assert request(review_url, "POST", decision, f"http://127.0.0.1:{port}", moderator_cookie)[0] == 409
+        status, body = request(url)
+        assert body["application"]["status"] == "rejected", (status, body)
+        status, body = request(url, "POST", data, f"http://127.0.0.1:{port}")
+        assert (status, body["status"]) == (200, "submitted"), (status, body)
+
+        suspension = {"providerId": "approved-provider", "decision": "suspend", "note": "Provider listing requires further review."}
+        status, result = request(review_url, "POST", suspension, f"http://127.0.0.1:{port}", moderator_cookie)
+        if status == 503 and "worker restarted mid-request" in result.get("raw", ""):
+            current_status, current = request(url, session_cookie=approved_cookie)
+            assert current_status == 200, (current_status, current)
+            if current["application"]["status"] == "approved":
+                status, result = request(review_url, "POST", suspension, f"http://127.0.0.1:{port}", moderator_cookie)
+        assert (status, result.get("status")) == (200, "suspended"), (status, result)
+        status, catalog = request(catalog_url)
+        assert status == 200 and catalog["guides"] == [], (status, catalog)
+    except Exception:
+        worker_log.flush()
+        print((Path(directory) / "worker.log").read_text()[-5000:])
+        raise
     finally:
         server.terminate()
         try:
@@ -104,5 +160,6 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         except subprocess.TimeoutExpired:
             server.kill()
             server.wait(timeout=5)
+        worker_log.close()
 
-print("Guide application Worker flow passes in isolated D1")
+print("Guide application and review Worker flows pass in isolated D1")
