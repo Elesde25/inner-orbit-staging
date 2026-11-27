@@ -73,8 +73,8 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         + "\n"
         + (root / "drizzle/0019_tired_grey_gargoyle.sql").read_text()
         + "\nINSERT INTO guide_providers"
-        "(id,account_id,display_name,status,reviewer_id,reviewed_at,created_at,updated_at)"
-        " VALUES ('approved-provider','approved-owner','Approved Guide','approved','moderator',2,1,2);\n"
+        "(id,account_id,display_name,status,reviewer_id,reviewed_at,terms_version,terms_accepted_at,created_at,updated_at)"
+        " VALUES ('approved-provider','approved-owner','Approved Guide','approved','moderator',2,'test-v1',2,1,2);\n"
         "INSERT INTO guide_offerings"
         "(id,provider_id,title,category,duration_minutes,status,reviewer_id,reviewed_at,created_at,updated_at)"
         " VALUES ('approved-offering','approved-provider','Sample Session','reflection',60,'approved','moderator',2,1,2);\n"
@@ -105,7 +105,9 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
          "--ip", "127.0.0.1", "--inspector-port", "0", "--port", str(port),
          "--var", "GUIDES_APPLICATIONS_ENABLED:true", "--var", "GUIDES_TERMS_VERSION:test-v1",
          "--var", "GUIDES_REVIEW_ENABLED:true", "--var", "IO_MODERATOR_ACCOUNT_IDS:moderator",
-         "--var", "GUIDES_MARKETPLACE_ENABLED:true", "--var", "GUIDES_ALLOWED_CATEGORIES:reflection"],
+         "--var", "GUIDES_MARKETPLACE_ENABLED:true", "--var", "GUIDES_ALLOWED_CATEGORIES:reflection",
+         "--var", "GUIDES_SCHEDULING_ENABLED:true", "--var", "GUIDES_MIN_LEAD_MINUTES:0",
+         "--var", "GUIDES_MAX_HORIZON_DAYS:30", "--var", "GUIDES_SLOT_BUFFER_MINUTES:0"],
         cwd=root, stdout=worker_log, stderr=subprocess.STDOUT,
     )
     try:
@@ -163,6 +165,22 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         page = browser_dom(f"http://127.0.0.1:{port}/#guides")
         if page is not None:
             assert 'class="guide-listings"' in page and "Approved Guide" in page
+
+        slots_url = f"http://127.0.0.1:{port}/api/guides/slots"
+        assert request(slots_url)[0] == 403
+        status, own_slots = request(slots_url, session_cookie=approved_cookie)
+        assert status == 200 and own_slots["slots"] == [], (status, own_slots)
+        future = int(time.time() * 1000) + 86400000
+        new_slot = {"action": "create", "offeringId": "approved-offering", "startsAt": future, "timeZone": "America/Denver"}
+        assert request(slots_url, "POST", {**new_slot, "timeZone": "bad/time-zone"}, f"http://127.0.0.1:{port}", approved_cookie)[0] == 400
+        status, created_slot = request(slots_url, "POST", new_slot, f"http://127.0.0.1:{port}", approved_cookie)
+        assert status == 201 and created_slot["status"] == "open", (status, created_slot)
+        assert request(slots_url, "POST", new_slot, f"http://127.0.0.1:{port}", approved_cookie)[0] == 409
+        adjacent = {**new_slot, "startsAt": future + 3600000}
+        status, adjacent_slot = request(slots_url, "POST", adjacent, f"http://127.0.0.1:{port}", approved_cookie)
+        assert status == 201, (status, adjacent_slot)
+        status, closed_slot = request(slots_url, "POST", {"action": "close", "slotId": adjacent_slot["slotId"]}, f"http://127.0.0.1:{port}", approved_cookie)
+        assert (status, closed_slot["status"]) == (200, "closed"), (status, closed_slot)
 
         review_url = f"http://127.0.0.1:{port}/api/guides/review-queue"
         assert request(review_url)[0] == 403
@@ -249,9 +267,7 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
     )
     assert slots.returncode == 0, slots.stderr or slots.stdout
     rows = json.loads(slots.stdout)[0]["results"]
-    assert rows == [
-        {"id": "approved-slot", "status": "closed"},
-        {"id": "pause-slot", "status": "closed"},
-    ], rows
+    assert all(row["status"] == "closed" for row in rows), rows
+    assert len(rows) == 4, rows
 
 print("Guide application and review Worker flows pass in isolated D1")
