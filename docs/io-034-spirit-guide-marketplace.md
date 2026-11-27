@@ -26,6 +26,6 @@ See [`APPROVALS_NEEDED.md`](APPROVALS_NEEDED.md#io-034--spirit-guide-marketplace
 
 ## Verification and next checkpoint
 
-`node --check public/app.js`, `node --check public/universe.js`, and `git diff --check` pass. The full app build passed, but it does not bundle the preserved static app. Route/browser review and full marketplace transactions remain unverified. No provider or customer records were created; no money moved.
+`npm run build`, `npm run test:library`, `node tests/alchemy-api.mjs`, JavaScript syntax checks, and `git diff --check` pass. A local static server returned HTTP 200 for the homepage and new stylesheet; markup checks found the expected no-listings status. Browser interaction and full marketplace transactions remain unverified. No provider or customer records were created; no money moved.
 
 Next: review the product and jurisdiction decisions above. Then build the provider schema and verification queue, exact approved listings, and server-side booking state machine. Add provider payments only after IO-033 benefit map and marketplace payment terms are approved. Keep IO-034 unchecked.
