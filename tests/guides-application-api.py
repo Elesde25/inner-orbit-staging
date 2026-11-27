@@ -57,6 +57,8 @@ def browser_dom(url):
 
 
 with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
+    seed_now = int(time.time() * 1000)
+    reserved_start = seed_now + 86400000
     seed = Path(directory) / "seed.sql"
     seed.write_text(
         "CREATE TABLE accounts(id TEXT PRIMARY KEY);\n"
@@ -96,6 +98,12 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         "INSERT INTO guide_reservations"
         "(id,slot_id,customer_id,customer_terms_version,terms_accepted_at,expires_at,created_at,updated_at)"
         " VALUES ('test-hold','approved-slot','owner','test-v1',1,600000,1,1);\n"
+        "INSERT INTO guide_availability_slots"
+        "(id,provider_id,offering_id,starts_at,ends_at,time_zone,created_at,updated_at)"
+        f" VALUES ('reserved-future','approved-provider','approved-offering',{reserved_start},{reserved_start + 3600000},'UTC',{seed_now},{seed_now});\n"
+        "INSERT INTO guide_reservations"
+        "(id,slot_id,customer_id,customer_terms_version,terms_accepted_at,expires_at,created_at,updated_at)"
+        f" VALUES ('future-hold','reserved-future','owner','test-v1',{seed_now},{seed_now + 600000},{seed_now},{seed_now});\n"
     )
     prepared = subprocess.run(
         ["node", str(wrangler), "d1", "execute", "site-creator-d1", "--local", "--yes",
@@ -171,6 +179,9 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         catalog_url = f"http://127.0.0.1:{port}/api/guides"
         status, catalog = request(catalog_url)
         assert status == 200 and len(catalog["guides"]) == 2, (status, catalog)
+        availability_url = f"http://127.0.0.1:{port}/api/guides/availability"
+        status, availability = request(availability_url)
+        assert status == 200 and availability["slots"] == [], (status, availability)
         page = browser_dom(f"http://127.0.0.1:{port}/#guides")
         if page is not None:
             assert 'class="guide-listings"' in page and "Approved Guide" in page
@@ -178,16 +189,15 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         slots_url = f"http://127.0.0.1:{port}/api/guides/slots"
         assert request(slots_url)[0] == 403
         status, own_slots = request(slots_url, session_cookie=approved_cookie)
-        assert status == 200 and own_slots["slots"] == [], (status, own_slots)
+        assert status == 200 and len(own_slots["slots"]) == 1, (status, own_slots)
         status, close_hold = request(slots_url, "POST", {"action": "close", "slotId": "approved-slot"},
                                      f"http://127.0.0.1:{port}", approved_cookie)
         assert status == 409, (status, close_hold)
-        future = int(time.time() * 1000) + 86400000
+        future = reserved_start + 3600000
         new_slot = {"action": "create", "offeringId": "approved-offering", "startsAt": future, "timeZone": "America/Denver"}
         assert request(slots_url, "POST", {**new_slot, "timeZone": "bad/time-zone"}, f"http://127.0.0.1:{port}", approved_cookie)[0] == 400
         status, created_slot = request(slots_url, "POST", new_slot, f"http://127.0.0.1:{port}", approved_cookie)
         assert status == 201 and created_slot["status"] == "open", (status, created_slot)
-        availability_url = f"http://127.0.0.1:{port}/api/guides/availability"
         status, availability = request(availability_url)
         assert status == 200 and len(availability["slots"]) == 1, (status, availability)
         assert availability["slots"][0]["offeringId"] == "approved-offering", availability
@@ -290,8 +300,10 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
     )
     assert slots.returncode == 0, slots.stderr or slots.stdout
     rows = json.loads(slots.stdout)[0]["results"]
-    assert next(row["status"] for row in rows if row["id"] == "approved-slot") == "open", rows
-    assert all(row["status"] == "closed" for row in rows if row["id"] != "approved-slot"), rows
-    assert len(rows) == 4, rows
+    assert all(row["status"] == "open" for row in rows
+               if row["id"] in ("approved-slot", "reserved-future")), rows
+    assert all(row["status"] == "closed" for row in rows
+               if row["id"] not in ("approved-slot", "reserved-future")), rows
+    assert len(rows) == 5, rows
 
 print("Guide application and review Worker flows pass in isolated D1")
