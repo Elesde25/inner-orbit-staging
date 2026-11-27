@@ -175,12 +175,21 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         assert request(slots_url, "POST", {**new_slot, "timeZone": "bad/time-zone"}, f"http://127.0.0.1:{port}", approved_cookie)[0] == 400
         status, created_slot = request(slots_url, "POST", new_slot, f"http://127.0.0.1:{port}", approved_cookie)
         assert status == 201 and created_slot["status"] == "open", (status, created_slot)
+        availability_url = f"http://127.0.0.1:{port}/api/guides/availability"
+        status, availability = request(availability_url)
+        assert status == 200 and len(availability["slots"]) == 1, (status, availability)
+        assert availability["slots"][0]["offeringId"] == "approved-offering", availability
+        page = browser_dom(f"http://127.0.0.1:{port}/#guides")
+        if page is not None:
+            assert "Preview times · booking closed" in page and "Guide time:" in page
         assert request(slots_url, "POST", new_slot, f"http://127.0.0.1:{port}", approved_cookie)[0] == 409
         adjacent = {**new_slot, "startsAt": future + 3600000}
         status, adjacent_slot = request(slots_url, "POST", adjacent, f"http://127.0.0.1:{port}", approved_cookie)
         assert status == 201, (status, adjacent_slot)
         status, closed_slot = request(slots_url, "POST", {"action": "close", "slotId": adjacent_slot["slotId"]}, f"http://127.0.0.1:{port}", approved_cookie)
         assert (status, closed_slot["status"]) == (200, "closed"), (status, closed_slot)
+        status, availability = request(availability_url)
+        assert status == 200 and len(availability["slots"]) == 1, (status, availability)
 
         review_url = f"http://127.0.0.1:{port}/api/guides/review-queue"
         assert request(review_url)[0] == 403
@@ -241,6 +250,8 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         assert (status, result.get("status")) == (200, "suspended"), (status, result)
         status, catalog = request(catalog_url)
         assert status == 200 and catalog["guides"] == [], (status, catalog)
+        status, availability = request(availability_url)
+        assert status == 200 and availability["slots"] == [], (status, availability)
         status, paused = request(offerings_url, session_cookie=approved_cookie)
         assert status == 403, (status, paused)
         page = browser_dom(f"http://127.0.0.1:{port}/#guides")

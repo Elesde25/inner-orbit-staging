@@ -69,6 +69,13 @@ async function loadGuideCatalog(){
   status.querySelector('span').textContent=data.guides.length?'Approved guide profiles are available to explore. Bookings and payments remain closed.':'No approved guide profiles are available yet. Bookings and payments remain closed.';
   $('.guide-marketplace-intro').textContent='Explore approved practitioner profiles and service descriptions. Booking is not available yet.';
   if(!data.guides.length)return;
+  let openSlots=[];
+  try{
+   const slotsResponse=await fetch('/api/guides/availability',{credentials:'same-origin',cache:'no-store'});
+   if(slotsResponse.ok){const availability=await slotsResponse.json();if(availability?.available===true&&Array.isArray(availability.slots))openSlots=availability.slots}
+  }catch{}
+  if(!status.isConnected||state.route!=='guides')return;
+  const viewerZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'your time zone';
   const listings=document.createElement('section');listings.className='guide-listings';listings.setAttribute('aria-labelledby','guide-listings-title');
   const heading=document.createElement('h2');heading.id='guide-listings-title';heading.textContent='Practitioner profiles';listings.append(heading);
   const intro=document.createElement('p');intro.textContent='Qualification details below are practitioner disclosures. Review them alongside each service description.';listings.append(intro);
@@ -82,6 +89,18 @@ async function loadGuideCatalog(){
    const service=document.createElement('h4');service.textContent=String(item.offering.title||'Service');card.append(service);
    const description=document.createElement('p');description.textContent=String(item.offering.description||'');card.append(description);
    const details=document.createElement('p');details.className='guide-listing-details';details.textContent=`${String(item.offering.category||'Service')} · ${Number(item.offering.durationMinutes)||0} minutes`;card.append(details);
+   const upcoming=openSlots.filter(slot=>slot?.offeringId===item.offering.id&&Number.isSafeInteger(slot.startsAt)).slice(0,3);
+   if(upcoming.length){
+    const timesTitle=document.createElement('h5');timesTitle.textContent='Preview times · booking closed';card.append(timesTitle);
+    const times=document.createElement('ul');times.className='guide-listing-times';
+    upcoming.forEach(slot=>{
+     const start=new Date(slot.startsAt);if(Number.isNaN(start.getTime()))return;
+     const local=start.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+     let guideTime='';try{guideTime=start.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short',timeZone:slot.timeZone})}catch{guideTime=local}
+     const row=document.createElement('li');row.textContent=`Your time: ${local} (${viewerZone}). Guide time: ${guideTime} (${String(slot.timeZone)}).`;times.append(row);
+    });
+    card.append(times);
+   }
    grid.append(card);
   });
   listings.append(grid);section.before(listings);
