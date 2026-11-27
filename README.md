@@ -2,6 +2,10 @@
 
 Cinematic, responsive astrology, numerology and personal-growth frontend prototype.
 
+## Source repository
+
+Private handoff: [Elesde25/inner-orbit-integrated-source](https://github.com/Elesde25/inner-orbit-integrated-source/tree/main), branch `main`. The existing public `inner-orbit-site` repository is unchanged.
+
 ## Run
 
 The current application is a Vinext/Cloudflare Worker with native `/library` and `/alchemy` routes and account-owned D1 APIs. The preserved main experience in `public/` uses hash routes. Serving only static files does not provide the Library account or journal APIs.
