@@ -24,6 +24,8 @@ slots_migration = (root / "drizzle/0019_tired_grey_gargoyle.sql").read_text()
 db.executescript(slots_migration.replace("--> statement-breakpoint", ""))
 reservations_migration = (root / "drizzle/0020_late_blue_marvel.sql").read_text()
 db.executescript(reservations_migration.replace("--> statement-breakpoint", ""))
+transitions_migration = (root / "drizzle/0021_guide_reservation_transitions.sql").read_text()
+db.executescript(transitions_migration.replace("--> statement-breakpoint", ""))
 
 
 def provider(provider_id, owner, status, reviewed):
