@@ -61,3 +61,22 @@ export const guideOfferings = sqliteTable('guide_offerings',{
   check('guide_offerings_duration_check',sql`${table.durationMinutes} BETWEEN 15 AND 240`),
   check('guide_offerings_time_check',sql`${table.createdAt} >= 0 AND ${table.updatedAt} >= ${table.createdAt}`),
 ]);
+
+export const guideAvailabilitySlots = sqliteTable('guide_availability_slots',{
+  id:text('id').primaryKey(),
+  providerId:text('provider_id').notNull().references(()=>guideProviders.id,{onDelete:'cascade'}),
+  offeringId:text('offering_id').notNull().references(()=>guideOfferings.id,{onDelete:'cascade'}),
+  startsAt:integer('starts_at').notNull(),
+  endsAt:integer('ends_at').notNull(),
+  timeZone:text('time_zone').notNull(),
+  status:text('status').notNull().default('open'),
+  createdAt:integer('created_at').notNull(),
+  updatedAt:integer('updated_at').notNull(),
+},table=>[
+  index('guide_slots_provider_time_idx').on(table.providerId,table.startsAt),
+  index('guide_slots_offering_status_time_idx').on(table.offeringId,table.status,table.startsAt),
+  check('guide_slots_status_check',sql`${table.status} IN ('open','closed')`),
+  check('guide_slots_interval_check',sql`${table.startsAt} >= 0 AND ${table.endsAt} > ${table.startsAt}`),
+  check('guide_slots_timezone_check',sql`length(trim(${table.timeZone})) BETWEEN 1 AND 64`),
+  check('guide_slots_time_check',sql`${table.createdAt} >= 0 AND ${table.updatedAt} >= ${table.createdAt}`),
+]);

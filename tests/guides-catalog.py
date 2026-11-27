@@ -20,6 +20,8 @@ terms_migration = (root / "drizzle/0017_lyrical_nemesis.sql").read_text()
 db.executescript(terms_migration.replace("--> statement-breakpoint", ""))
 review_migration = (root / "drizzle/0018_ancient_thor_girl.sql").read_text()
 db.executescript(review_migration.replace("--> statement-breakpoint", ""))
+slots_migration = (root / "drizzle/0019_tired_grey_gargoyle.sql").read_text()
+db.executescript(slots_migration.replace("--> statement-breakpoint", ""))
 
 
 def provider(provider_id, owner, status, reviewed):

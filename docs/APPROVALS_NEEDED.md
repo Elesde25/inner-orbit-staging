@@ -149,6 +149,7 @@ These requests do not block work on other checklist items. Keep each milestone u
 - Approve provider eligibility, credential verification, displayed status and recheck cadence. Listings must distinguish verified facts from practitioner statements.
 - Define allowed services and exclusions, especially medical, mental-health, legal, financial, crisis, and guaranteed-outcome claims. Approve the care and escalation language with qualified reviewers.
 - Choose booking, cancellation, refund, dispute, platform-fee, commission and provider-payout rules. Select a marketplace-capable payment provider after IO-033 provider and business-location decisions.
+- Set slot lead time, booking buffer, time-zone display, hold expiry, and cancellation cutoff before opening scheduling.
 - Approve per-booking consent fields, privacy/retention rules, review eligibility, review moderation, appeals and reporting workflow.
 - Review final marketplace terms before any provider application or customer booking opens.
 - Approve provider intake, age/jurisdiction checks, and a versioned terms text before setting `GUIDES_APPLICATIONS_ENABLED=true` and `GUIDES_TERMS_VERSION`.

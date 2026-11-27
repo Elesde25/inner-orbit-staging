@@ -70,6 +70,8 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         + (root / "drizzle/0017_lyrical_nemesis.sql").read_text()
         + "\n"
         + (root / "drizzle/0018_ancient_thor_girl.sql").read_text()
+        + "\n"
+        + (root / "drizzle/0019_tired_grey_gargoyle.sql").read_text()
         + "\nINSERT INTO guide_providers"
         "(id,account_id,display_name,status,reviewer_id,reviewed_at,created_at,updated_at)"
         " VALUES ('approved-provider','approved-owner','Approved Guide','approved','moderator',2,1,2);\n"
@@ -79,6 +81,12 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         "INSERT INTO guide_offerings"
         "(id,provider_id,title,category,duration_minutes,status,reviewer_id,reviewed_at,created_at,updated_at)"
         " VALUES ('pause-offering','approved-provider','Another Session','reflection',45,'approved','moderator',2,1,2);\n"
+        "INSERT INTO guide_availability_slots"
+        "(id,provider_id,offering_id,starts_at,ends_at,time_zone,created_at,updated_at)"
+        " VALUES ('approved-slot','approved-provider','approved-offering',3600000,7200000,'UTC',1,2);\n"
+        "INSERT INTO guide_availability_slots"
+        "(id,provider_id,offering_id,starts_at,ends_at,time_zone,created_at,updated_at)"
+        " VALUES ('pause-slot','approved-provider','pause-offering',7200000,9900000,'UTC',1,2);\n"
     )
     prepared = subprocess.run(
         ["node", str(wrangler), "d1", "execute", "site-creator-d1", "--local", "--yes",
@@ -232,5 +240,18 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
             server.kill()
             server.wait(timeout=5)
         worker_log.close()
+
+    slots = subprocess.run(
+        ["node", str(wrangler), "d1", "execute", "site-creator-d1", "--local", "--yes", "--json",
+         "--config", str(config), "--persist-to", directory,
+         "--command", "SELECT id,status FROM guide_availability_slots ORDER BY id"],
+        cwd=root, capture_output=True, text=True, timeout=30,
+    )
+    assert slots.returncode == 0, slots.stderr or slots.stdout
+    rows = json.loads(slots.stdout)[0]["results"]
+    assert rows == [
+        {"id": "approved-slot", "status": "closed"},
+        {"id": "pause-slot", "status": "closed"},
+    ], rows
 
 print("Guide application and review Worker flows pass in isolated D1")
