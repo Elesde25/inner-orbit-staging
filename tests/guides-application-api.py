@@ -211,6 +211,26 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         assert status == 201, (status, adjacent_slot)
         status, closed_slot = request(slots_url, "POST", {"action": "close", "slotId": adjacent_slot["slotId"]}, f"http://127.0.0.1:{port}", approved_cookie)
         assert (status, closed_slot["status"]) == (200, "closed"), (status, closed_slot)
+        provider_browser = subprocess.run(
+            ["node", str(root / "tests/guide-provider-browser.mjs"), f"http://127.0.0.1:{port}/#guides",
+             approved_cookie, str(Path(directory) / "desktop.png")],
+            cwd=root, capture_output=True, text=True, timeout=35,
+        )
+        assert provider_browser.returncode == 0, provider_browser.stderr[-1000:]
+        provider_panel = json.loads(provider_browser.stdout)
+        assert "Your guide schedule" in provider_panel["text"] and "held reservation" in provider_panel["text"], provider_panel
+        assert provider_panel["closeButtons"] == 1, provider_panel
+        assert provider_panel["scrollWidth"] <= provider_panel["viewportWidth"] + 1, provider_panel
+        mobile_browser = subprocess.run(
+            ["node", str(root / "tests/guide-provider-browser.mjs"), f"http://127.0.0.1:{port}/#guides",
+             approved_cookie, str(Path(directory) / "mobile.png"), "390"],
+            cwd=root, capture_output=True, text=True, timeout=35,
+        )
+        assert mobile_browser.returncode == 0, mobile_browser.stderr[-1000:]
+        mobile_panel = json.loads(mobile_browser.stdout)
+        assert mobile_panel["viewportWidth"] == 390 and mobile_panel["scrollWidth"] <= 391, mobile_panel
+        assert mobile_panel["footerHeight"] <= 80, mobile_panel
+        assert "held reservation" in mobile_panel["text"], mobile_panel
         status, availability = request(availability_url)
         assert status == 200 and len(availability["slots"]) == 1, (status, availability)
 
