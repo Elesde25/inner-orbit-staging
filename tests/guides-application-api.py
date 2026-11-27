@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import shutil
 import socket
 import subprocess
 import tempfile
@@ -39,6 +40,20 @@ def request(url, method="GET", data=None, origin=None, session_cookie=cookie):
             return error.code, json.loads(raw)
         except json.JSONDecodeError:
             return error.code, {"raw": raw[:1000]}
+
+
+def browser_dom(url):
+    chrome = shutil.which("google-chrome")
+    if not chrome:
+        return None
+    with tempfile.TemporaryDirectory(prefix="io-guide-browser-") as profile:
+        result = subprocess.run(
+            [chrome, "--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage",
+             "--virtual-time-budget=2500", f"--user-data-dir={profile}", "--dump-dom", url],
+            capture_output=True, text=True, timeout=35,
+        )
+    assert result.returncode == 0, result.stderr[-500:]
+    return result.stdout
 
 
 with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
@@ -117,6 +132,9 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         catalog_url = f"http://127.0.0.1:{port}/api/guides"
         status, catalog = request(catalog_url)
         assert status == 200 and len(catalog["guides"]) == 1, (status, catalog)
+        page = browser_dom(f"http://127.0.0.1:{port}/#guides")
+        if page is not None:
+            assert 'class="guide-listings"' in page and "Approved Guide" in page
 
         review_url = f"http://127.0.0.1:{port}/api/guides/review-queue"
         assert request(review_url)[0] == 403
@@ -149,6 +167,9 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         assert (status, result.get("status")) == (200, "suspended"), (status, result)
         status, catalog = request(catalog_url)
         assert status == 200 and catalog["guides"] == [], (status, catalog)
+        page = browser_dom(f"http://127.0.0.1:{port}/#guides")
+        if page is not None:
+            assert 'class="guide-listings"' not in page and "No approved guide profiles are available yet" in page
     except Exception:
         worker_log.flush()
         print((Path(directory) / "worker.log").read_text()[-5000:])
