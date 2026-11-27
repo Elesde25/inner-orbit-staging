@@ -68,6 +68,7 @@ async function loadGuideCatalog(){
   status.querySelector('strong').textContent='Guide directory preview';
   status.querySelector('span').textContent=data.guides.length?'Approved guide profiles are available to explore. Bookings and payments remain closed.':'No approved guide profiles are available yet. Bookings and payments remain closed.';
   $('.guide-marketplace-intro').textContent='Explore approved practitioner profiles and service descriptions. Booking is not available yet.';
+  $('.guide-listings')?.remove();
   if(!data.guides.length)return;
   let openSlots=[];
   try{
@@ -106,11 +107,76 @@ async function loadGuideCatalog(){
   listings.append(grid);section.before(listings);
  }catch{}
 }
+async function loadGuideProviderSchedule(){
+ const anchor=$('.guide-marketplace-section');if(!anchor)return;
+ let slots,offerings;
+ try{
+  const responses=await Promise.all([
+   fetch('/api/guides/slots',{credentials:'same-origin',cache:'no-store'}),
+   fetch('/api/guides/offerings',{credentials:'same-origin',cache:'no-store'})
+  ]);
+  if(!responses.every(response=>response.ok))return;
+  [slots,offerings]=await Promise.all(responses.map(response=>response.json()));
+ }catch{return}
+ if(!anchor.isConnected||state.route!=='guides'||!Array.isArray(slots?.slots)||!Array.isArray(offerings?.offerings))return;
+ const approved=offerings.offerings.filter(offering=>offering?.status==='approved');
+ const panel=document.createElement('section');panel.className='guide-provider-schedule';panel.setAttribute('aria-labelledby','guide-provider-schedule-title');
+ const title=document.createElement('h2');title.id='guide-provider-schedule-title';title.textContent='Your guide schedule';panel.append(title);
+ const intro=document.createElement('p');intro.textContent='Manage preview availability for your approved services. Customer booking and payment remain closed.';panel.append(intro);
+ const message=document.createElement('p');message.className='guide-schedule-message';message.setAttribute('role','status');message.setAttribute('aria-live','polite');
+ const localZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+ if(approved.length){
+  const form=document.createElement('form');form.className='guide-schedule-form';
+  const serviceLabel=document.createElement('label');serviceLabel.textContent='Approved service';
+  const service=document.createElement('select');service.name='offeringId';service.required=true;
+  approved.forEach(offering=>{const option=document.createElement('option');option.value=String(offering.id);option.textContent=String(offering.title||'Service');service.append(option)});
+  serviceLabel.append(service);
+  const timeLabel=document.createElement('label');timeLabel.textContent=`Start time (${localZone})`;
+  const time=document.createElement('input');time.type='datetime-local';time.name='start';time.required=true;timeLabel.append(time);
+  const add=document.createElement('button');add.type='submit';add.textContent='Add preview time';form.append(serviceLabel,timeLabel,add);
+  form.addEventListener('submit',async event=>{
+   event.preventDefault();const startsAt=new Date(time.value).getTime();
+   if(!Number.isSafeInteger(startsAt)){message.textContent='Choose a valid start time.';return}
+   add.disabled=true;message.textContent='Saving time…';
+   try{
+    const response=await fetch('/api/guides/slots',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create',offeringId:service.value,startsAt,timeZone:localZone})});
+    const result=await response.json();
+    if(!response.ok){message.textContent=String(result.error||'Time could not be saved.');return}
+    panel.remove();loadGuideProviderSchedule();loadGuideCatalog();
+   }catch{message.textContent='Time could not be saved.'}
+   finally{add.disabled=false}
+  });
+  panel.append(form);
+ }else{const empty=document.createElement('p');empty.textContent='An approved service is required before adding preview times.';panel.append(empty)}
+ const list=document.createElement('ul');list.className='guide-schedule-list';
+ slots.slots.forEach(slot=>{
+  const row=document.createElement('li');
+  const when=new Date(slot.starts_at);const local=Number.isNaN(when.getTime())?'Invalid time':when.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+  const detail=document.createElement('span');detail.textContent=`${local} · ${String(slot.status)}${slot.reservation_status?` · ${String(slot.reservation_status)} reservation`:''}`;row.append(detail);
+  if(slot.status==='open'&&!slot.reservation_status){
+   const close=document.createElement('button');close.type='button';close.textContent='Close time';
+   close.addEventListener('click',async()=>{
+    close.disabled=true;message.textContent='Closing time…';
+    try{
+     const response=await fetch('/api/guides/slots',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'close',slotId:slot.id})});
+     const result=await response.json();
+     if(!response.ok){message.textContent=String(result.error||'Time could not be closed.');return}
+     panel.remove();loadGuideProviderSchedule();loadGuideCatalog();
+    }catch{message.textContent='Time could not be closed.'}
+    finally{close.disabled=false}
+   });row.append(close);
+  }
+  list.append(row);
+ });
+ const timesTitle=document.createElement('h3');timesTitle.textContent='Upcoming times';panel.append(timesTitle);
+ if(list.children.length)panel.append(list);else{const empty=document.createElement('p');empty.textContent='No upcoming times yet.';panel.append(empty)}
+ panel.append(message);anchor.before(panel);
+}
 const views={discover:gateway,home:soulHub,numerology,relationships,cycles,sanctum,centers,unity,alchemy,onboarding,blueprint,resonance,insights,journey,expert,connections,guides,rewards,supporters};
 document.addEventListener('click',event=>{const tab=event.target.closest('[data-sanctum-wing]');if(tab){if($('#sanctum-note'))sanctumReflection=$('#sanctum-note').value;sanctumWing=tab.dataset.sanctumWing;rerender(`#sanctum-tab-${sanctumWing}`);return}const question=event.target.closest('[data-sanctum-question]');if(question){$('#sanctum-note').value=question.dataset.sanctumQuestion;$('#sanctum-note').focus();return}const center=event.target.closest('[data-center]');if(center){if($('#centers-note'))centersReflection=$('#centers-note').value;activeCenter=Number(center.dataset.center);rerender(`[data-center="${activeCenter}"]`);return}const centerPrompt=event.target.closest('[data-center-reflection]');if(centerPrompt){const note=$('#centers-note');note.value=centerReflections[Number(centerPrompt.dataset.centerReflection)];note.focus();return}if(event.target.closest('#save-centers-note')){centersReflection=$('#centers-note').value;const status=$('#centers-note-status');try{localStorage.setItem('inner-orbit-centers-reflection-v1',centersReflection);status.textContent='Saved in this browser.'}catch{status.textContent='Could not save in this browser.'}return}if(event.target.closest('#save-sanctum-note')){sanctumReflection=$('#sanctum-note').value;const status=$('#sanctum-note-status');try{localStorage.setItem('inner-orbit-sanctum-reflection-v1',sanctumReflection);status.textContent='Saved in this browser.'}catch{status.textContent='Could not save in this browser.'}}});
 document.addEventListener('keydown',event=>{if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;if(event.target.matches('[data-sanctum-wing]')){event.preventDefault();const keys=Object.keys(sanctumWings);const index=keys.indexOf(sanctumWing);sanctumWing=keys[(index+(event.key==='ArrowRight'?1:-1)+keys.length)%keys.length];rerender(`#sanctum-tab-${sanctumWing}`)}else if(event.target.matches('[data-center]')){event.preventDefault();if($('#centers-note'))centersReflection=$('#centers-note').value;activeCenter=(activeCenter+(event.key==='ArrowRight'?1:-1)+centerLessons.length)%centerLessons.length;rerender(`[data-center="${activeCenter}"]`)}});
 function closeMenu(){const menu=$('#universe-menu');menu.hidden=true;$('#menu-toggle').setAttribute('aria-expanded','false')}
-function render(focus=false){$('#main').innerHTML=views[state.route]();document.title=`${destinations.find(d=>d[0]===state.route)?.[1]|| (state.route==='soul-journal'?'Soul Journal':'Observatory')} — Inner Orbit`;$$('.primary a').forEach(a=>{if(a.hash===`#${state.route}`)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});bind();if(state.route==='guides')loadGuideCatalog();if(worldState.arriving){$('#main').inert=true;}if(focus&&!worldState.arriving)$('h1', $('#main'))?.focus({preventScroll:true})}
+function render(focus=false){$('#main').innerHTML=views[state.route]();document.title=`${destinations.find(d=>d[0]===state.route)?.[1]|| (state.route==='soul-journal'?'Soul Journal':'Observatory')} — Inner Orbit`;$$('.primary a').forEach(a=>{if(a.hash===`#${state.route}`)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});bind();if(state.route==='guides'){loadGuideCatalog();loadGuideProviderSchedule()}if(worldState.arriving){$('#main').inert=true;}if(focus&&!worldState.arriving)$('h1', $('#main'))?.focus({preventScroll:true})}
 function navigate(){const route=location.hash.slice(1)||'discover';if(route==='main'){document.querySelector('#main h1')?.focus({preventScroll:false});return}if(!views[route]){location.hash='discover';return}if(route==='expert'&&state.route!=='expert')natalMode='depth';state.route=route;closeMenu();const update=()=>{render(true);window.scrollTo({top:0,behavior:'instant'})};if(!worldState.arriving&&!worldState.still&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){$('#main').inert=true;const transition=document.startViewTransition(update);transition.finished.finally(()=>{if(!worldState.arriving)$('#main').inert=false})}else update()}
 function rerender(focusSelector){render(false);if(focusSelector)$(focusSelector)?.focus({preventScroll:true})}
 function updateExpert(){const focus=document.activeElement?.id;rerender(focus?`#${focus}`:undefined)}
