@@ -190,6 +190,7 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         assert request(slots_url)[0] == 403
         status, own_slots = request(slots_url, session_cookie=approved_cookie)
         assert status == 200 and len(own_slots["slots"]) == 1, (status, own_slots)
+        assert own_slots["slots"][0]["reservation_status"] == "held", own_slots
         status, close_hold = request(slots_url, "POST", {"action": "close", "slotId": "approved-slot"},
                                      f"http://127.0.0.1:{port}", approved_cookie)
         assert status == 409, (status, close_hold)

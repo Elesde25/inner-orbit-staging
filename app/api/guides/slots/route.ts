@@ -40,8 +40,11 @@ async function handle(request: Request) {
   if (!provider) return json({ error: 'An approved provider with current terms is required.' }, 403);
 
   if (request.method === 'GET') {
-    const result = await env.DB.prepare(`SELECT id,offering_id,starts_at,ends_at,time_zone,status
-      FROM guide_availability_slots WHERE provider_id=? AND ends_at>? ORDER BY starts_at ASC LIMIT 100`)
+    const result = await env.DB.prepare(`SELECT s.id,s.offering_id,s.starts_at,s.ends_at,s.time_zone,s.status,
+      r.status AS reservation_status FROM guide_availability_slots AS s
+      LEFT JOIN guide_reservations AS r ON r.slot_id=s.id
+        AND r.status IN ('held','confirmed','completed')
+      WHERE s.provider_id=? AND s.ends_at>? ORDER BY s.starts_at ASC LIMIT 100`)
       .bind(provider.id, Date.now()).all();
     return json({ slots: result.results });
   }
