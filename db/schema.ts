@@ -17,3 +17,44 @@ export const profileConnectionCharts = sqliteTable('profile_connection_charts',{
 export const profileConnectionMilestones = sqliteTable('profile_connection_milestones',{id:text('id').primaryKey(),connectionId:text('connection_id').notNull().references(()=>profileConnections.id,{onDelete:'cascade'}),creatorUserId:text('creator_user_id').notNull().references(()=>accounts.id,{onDelete:'cascade'}),kind:text('kind').notNull(),created:integer('created').notNull()},table=>[index('profile_connection_milestones_connection_created_idx').on(table.connectionId,table.created)]);
 export const commerceEntitlements = sqliteTable('commerce_entitlements',{id:text('id').primaryKey(),userId:text('user_id').notNull().references(()=>accounts.id,{onDelete:'cascade'}),entitlementKey:text('entitlement_key').notNull(),source:text('source').notNull(),sourceReference:text('source_reference').notNull(),status:text('status').notNull().default('active'),grantedAt:integer('granted_at').notNull(),expiresAt:integer('expires_at'),revokedAt:integer('revoked_at')},table=>[uniqueIndex('commerce_entitlements_source_reference_unique').on(table.source,table.sourceReference,table.entitlementKey),index('commerce_entitlements_user_status_expiry_idx').on(table.userId,table.status,table.expiresAt),check('commerce_entitlements_source_check',sql`${table.source} IN ('purchase','reward','sponsor')`),check('commerce_entitlements_status_check',sql`${table.status} IN ('active','revoked')`),check('commerce_entitlements_lifecycle_check',sql`(${table.status} = 'active' AND ${table.revokedAt} IS NULL) OR (${table.status} = 'revoked' AND ${table.revokedAt} IS NOT NULL)`),check('commerce_entitlements_expiry_check',sql`${table.expiresAt} IS NULL OR ${table.expiresAt} > ${table.grantedAt}`)]);
 export const stardustTransactions = sqliteTable('stardust_transactions',{id:text('id').primaryKey(),userId:text('user_id').notNull().references(()=>accounts.id,{onDelete:'cascade'}),eventType:text('event_type').notNull(),sourceReference:text('source_reference').notNull(),amount:integer('amount').notNull(),createdAt:integer('created_at').notNull()},table=>[uniqueIndex('stardust_event_source_unique').on(table.eventType,table.sourceReference),index('stardust_user_created_idx').on(table.userId,table.createdAt),check('stardust_event_type_check',sql`${table.eventType} IN ('earn','redeem')`),check('stardust_amount_direction_check',sql`(${table.eventType} = 'earn' AND ${table.amount} > 0) OR (${table.eventType} = 'redeem' AND ${table.amount} < 0)`),check('stardust_reference_length_check',sql`length(${table.sourceReference}) BETWEEN 1 AND 200`),check('stardust_created_at_check',sql`${table.createdAt} >= 0`)]);
+
+export const guideProviders = sqliteTable('guide_providers',{
+  id:text('id').primaryKey(),
+  accountId:text('account_id').notNull().references(()=>accounts.id,{onDelete:'cascade'}),
+  displayName:text('display_name').notNull(),
+  bio:text('bio').notNull().default(''),
+  credentialDisclosure:text('credential_disclosure').notNull().default(''),
+  verificationReference:text('verification_reference'),
+  status:text('status').notNull().default('draft'),
+  reviewerId:text('reviewer_id'),
+  reviewedAt:integer('reviewed_at'),
+  reviewNote:text('review_note'),
+  createdAt:integer('created_at').notNull(),
+  updatedAt:integer('updated_at').notNull(),
+},table=>[
+  uniqueIndex('guide_providers_account_unique').on(table.accountId),
+  index('guide_providers_review_queue_idx').on(table.status,table.updatedAt),
+  check('guide_providers_status_check',sql`${table.status} IN ('draft','submitted','approved','rejected','suspended')`),
+  check('guide_providers_review_check',sql`${table.status} NOT IN ('approved','rejected','suspended') OR (${table.reviewerId} IS NOT NULL AND ${table.reviewedAt} IS NOT NULL)`),
+  check('guide_providers_time_check',sql`${table.createdAt} >= 0 AND ${table.updatedAt} >= ${table.createdAt}`),
+]);
+
+export const guideOfferings = sqliteTable('guide_offerings',{
+  id:text('id').primaryKey(),
+  providerId:text('provider_id').notNull().references(()=>guideProviders.id,{onDelete:'cascade'}),
+  title:text('title').notNull(),
+  description:text('description').notNull().default(''),
+  category:text('category').notNull(),
+  durationMinutes:integer('duration_minutes').notNull(),
+  status:text('status').notNull().default('draft'),
+  reviewerId:text('reviewer_id'),
+  reviewedAt:integer('reviewed_at'),
+  createdAt:integer('created_at').notNull(),
+  updatedAt:integer('updated_at').notNull(),
+},table=>[
+  index('guide_offerings_provider_status_idx').on(table.providerId,table.status),
+  check('guide_offerings_status_check',sql`${table.status} IN ('draft','submitted','approved','rejected','paused')`),
+  check('guide_offerings_review_check',sql`${table.status} NOT IN ('approved','rejected') OR (${table.reviewerId} IS NOT NULL AND ${table.reviewedAt} IS NOT NULL)`),
+  check('guide_offerings_duration_check',sql`${table.durationMinutes} BETWEEN 15 AND 240`),
+  check('guide_offerings_time_check',sql`${table.createdAt} >= 0 AND ${table.updatedAt} >= ${table.createdAt}`),
+]);

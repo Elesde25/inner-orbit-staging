@@ -8,6 +8,12 @@ Replaced the static `#guides` screen's ambiguous “future destination” framin
 
 The Explore directory now labels this destination as a marketplace preview. The page collects no personal data and has no booking, payment, practitioner application, or review controls.
 
+## Provider data foundation
+
+Added dormant `guide_providers` and `guide_offerings` tables in [`db/schema.ts`](../db/schema.ts) with migration [`0016_cool_carlie_cooper.sql`](../drizzle/0016_cool_carlie_cooper.sql). Both records start as drafts. Database checks require review metadata before approval, reject unknown states, and bound offering duration to 15–240 minutes. Provider account IDs are unique; review queue and provider offering indexes support later workflows. The verification reference is an opaque pointer, not a place for identity documents. No provider intake or public listing API uses these tables yet, and the migration creates no provider records.
+
+When public listings are built, query offerings only when both offering and provider are approved. A suspended provider must disappear even if an offering retains its approved state. Reviewer IDs intentionally remain plain audit identifiers so deletion of a reviewer account cannot erase or block historical review decisions. Application intake, reviewer authorization, verification evidence storage, category rules, and listing edits still need design and approval.
+
 ## Safe product boundary
 
 - Publish only approved providers. Display identity and qualification checks with exact scope and verification date; never imply a credential or background check that was not completed.
@@ -26,6 +32,6 @@ See [`APPROVALS_NEEDED.md`](APPROVALS_NEEDED.md#io-034--spirit-guide-marketplace
 
 ## Verification and next checkpoint
 
-`npm run build`, `npm run test:library`, `node tests/alchemy-api.mjs`, JavaScript syntax checks, and `git diff --check` pass. A local static server returned HTTP 200 for the homepage and new stylesheet; markup checks found the expected no-listings status. Browser interaction and full marketplace transactions remain unverified. No provider or customer records were created; no money moved.
+`npm run build`, `npm run test:library`, `node tests/alchemy-api.mjs`, JavaScript syntax checks, and `git diff --check` pass for the preview. A local static server returned HTTP 200 for the homepage and new stylesheet; markup checks found the expected no-listings status. The new migration also passed an in-memory SQLite check: unreviewed approvals, unknown statuses, and invalid durations were rejected; reviewed approvals succeeded. Browser interaction and full marketplace transactions remain unverified. No provider or customer records were created; no money moved.
 
-Next: review the product and jurisdiction decisions above. Then build the provider schema and verification queue, exact approved listings, and server-side booking state machine. Add provider payments only after IO-033 benefit map and marketplace payment terms are approved. Keep IO-034 unchecked.
+Next: review the product and jurisdiction decisions above. Then build an authenticated provider submission and verification queue, exact approved listings, and a server-side booking state machine. Add provider payments only after IO-033 benefit map and marketplace payment terms are approved. Keep IO-034 unchecked.
