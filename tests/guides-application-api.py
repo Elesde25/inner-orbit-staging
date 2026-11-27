@@ -76,6 +76,8 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         + (root / "drizzle/0020_late_blue_marvel.sql").read_text()
         + "\n"
         + (root / "drizzle/0021_guide_reservation_transitions.sql").read_text()
+        + "\n"
+        + (root / "drizzle/0022_guide_slot_reservation_guard.sql").read_text()
         + "\nINSERT INTO guide_providers"
         "(id,account_id,display_name,status,reviewer_id,reviewed_at,terms_version,terms_accepted_at,created_at,updated_at)"
         " VALUES ('approved-provider','approved-owner','Approved Guide','approved','moderator',2,'test-v1',2,1,2);\n"
@@ -91,6 +93,9 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         "INSERT INTO guide_availability_slots"
         "(id,provider_id,offering_id,starts_at,ends_at,time_zone,created_at,updated_at)"
         " VALUES ('pause-slot','approved-provider','pause-offering',7200000,9900000,'UTC',1,2);\n"
+        "INSERT INTO guide_reservations"
+        "(id,slot_id,customer_id,customer_terms_version,terms_accepted_at,expires_at,created_at,updated_at)"
+        " VALUES ('test-hold','approved-slot','owner','test-v1',1,600000,1,1);\n"
     )
     prepared = subprocess.run(
         ["node", str(wrangler), "d1", "execute", "site-creator-d1", "--local", "--yes",
@@ -174,6 +179,9 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         assert request(slots_url)[0] == 403
         status, own_slots = request(slots_url, session_cookie=approved_cookie)
         assert status == 200 and own_slots["slots"] == [], (status, own_slots)
+        status, close_hold = request(slots_url, "POST", {"action": "close", "slotId": "approved-slot"},
+                                     f"http://127.0.0.1:{port}", approved_cookie)
+        assert status == 409, (status, close_hold)
         future = int(time.time() * 1000) + 86400000
         new_slot = {"action": "create", "offeringId": "approved-offering", "startsAt": future, "timeZone": "America/Denver"}
         assert request(slots_url, "POST", {**new_slot, "timeZone": "bad/time-zone"}, f"http://127.0.0.1:{port}", approved_cookie)[0] == 400
@@ -282,7 +290,8 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
     )
     assert slots.returncode == 0, slots.stderr or slots.stdout
     rows = json.loads(slots.stdout)[0]["results"]
-    assert all(row["status"] == "closed" for row in rows), rows
+    assert next(row["status"] for row in rows if row["id"] == "approved-slot") == "open", rows
+    assert all(row["status"] == "closed" for row in rows if row["id"] != "approved-slot"), rows
     assert len(rows) == 4, rows
 
 print("Guide application and review Worker flows pass in isolated D1")

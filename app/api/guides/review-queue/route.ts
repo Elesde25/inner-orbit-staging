@@ -69,7 +69,9 @@ async function handle(request: Request) {
       (SELECT 1 FROM guide_providers WHERE id=guide_offerings.provider_id AND status IN ${parent})`)
       .bind(next, access.userId, now, note, now, offeringId, prior);
     const slotUpdate = env.DB.prepare(`UPDATE guide_availability_slots SET status='closed',updated_at=?
-      WHERE offering_id=? AND status='open' AND EXISTS
+      WHERE offering_id=? AND status='open' AND NOT EXISTS
+      (SELECT 1 FROM guide_reservations WHERE slot_id=guide_availability_slots.id
+        AND status IN ('held','confirmed')) AND EXISTS
       (SELECT 1 FROM guide_offerings WHERE id=? AND status=? AND reviewer_id=? AND reviewed_at=?)`)
       .bind(now, offeringId, offeringId, next, access.userId, now);
     const results = await env.DB.batch([offeringUpdate, slotUpdate]);
@@ -99,7 +101,9 @@ async function handle(request: Request) {
       (SELECT 1 FROM guide_providers WHERE id=? AND status='suspended' AND reviewer_id=? AND reviewed_at=?)`)
       .bind(access.userId, now, note, now, providerId, providerId, access.userId, now);
   const slotUpdate = env.DB.prepare(`UPDATE guide_availability_slots SET status='closed',updated_at=?
-    WHERE provider_id=? AND status='open' AND EXISTS
+    WHERE provider_id=? AND status='open' AND NOT EXISTS
+    (SELECT 1 FROM guide_reservations WHERE slot_id=guide_availability_slots.id
+      AND status IN ('held','confirmed')) AND EXISTS
     (SELECT 1 FROM guide_providers WHERE id=? AND status=? AND reviewer_id=? AND reviewed_at=?)`)
     .bind(now, providerId, providerId, nextStatus, access.userId, now);
   const results = await env.DB.batch([providerUpdate, offeringUpdate, slotUpdate]);

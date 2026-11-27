@@ -55,9 +55,17 @@ async function handle(request: Request) {
   if (body.action === 'close') {
     const slotId = typeof body.slotId === 'string' ? body.slotId : '';
     if (!slotId || slotId.length > 100) return json({ error: 'Choose a slot.' }, 400);
-    const updated = await env.DB.prepare(`UPDATE guide_availability_slots SET status='closed',updated_at=?
-      WHERE id=? AND provider_id=? AND status='open' RETURNING id`)
-      .bind(Date.now(), slotId, provider.id).first<{ id: string }>();
+    let updated: { id: string } | null;
+    try {
+      updated = await env.DB.prepare(`UPDATE guide_availability_slots SET status='closed',updated_at=?
+        WHERE id=? AND provider_id=? AND status='open' RETURNING id`)
+        .bind(Date.now(), slotId, provider.id).first<{ id: string }>();
+    } catch (error) {
+      if (String(error).includes('Guide slot has an active reservation')) {
+        return json({ error: 'Release or resolve this reservation before closing its slot.' }, 409);
+      }
+      throw error;
+    }
     if (!updated) return json({ error: 'Slot changed or belongs to another provider.' }, 409);
     return json({ slotId, status: 'closed' });
   }

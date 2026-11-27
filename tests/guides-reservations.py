@@ -11,7 +11,8 @@ db.execute("CREATE TABLE accounts(id TEXT PRIMARY KEY)")
 db.executemany("INSERT INTO accounts VALUES (?)", [("provider",), ("customer1",), ("customer2",)])
 for number, name in ((16, "cool_carlie_cooper"), (17, "lyrical_nemesis"),
                      (18, "ancient_thor_girl"), (19, "tired_grey_gargoyle"),
-                     (20, "late_blue_marvel"), (21, "guide_reservation_transitions")):
+                     (20, "late_blue_marvel"), (21, "guide_reservation_transitions"),
+                     (22, "guide_slot_reservation_guard")):
     migration = (root / f"drizzle/{number:04d}_{name}.sql").read_text()
     db.executescript(migration.replace("--> statement-breakpoint", ""))
 
@@ -33,10 +34,12 @@ def hold(reservation_id, slot_id, customer):
       VALUES (?,?,?,'test-v1',1,600000,1,1)""", (reservation_id, slot_id, customer))
 
 
-def rejects(action):
+def rejects(action, message=None):
     try:
         action()
-    except sqlite3.IntegrityError:
+    except sqlite3.IntegrityError as error:
+        if message:
+            assert message in str(error), error
         return
     raise AssertionError("Unsafe reservation change accepted")
 
@@ -48,8 +51,12 @@ hold("r2", "s1", "customer2")
 rejects(lambda: db.execute("UPDATE guide_reservations SET status='confirmed' WHERE id='r2'"))
 db.execute("""UPDATE guide_reservations SET status='confirmed',payment_provider='test',
   payment_reference='payment-1',confirmed_at=2,updated_at=2 WHERE id='r2'""")
+rejects(lambda: db.execute("UPDATE guide_availability_slots SET status='closed' WHERE id='s1'"), "active reservation")
+rejects(lambda: db.execute("DELETE FROM guide_availability_slots WHERE id='s1'"), "active reservation")
 rejects(lambda: hold("r3", "s1", "customer1"))
 hold("r3", "s2", "customer1")
+rejects(lambda: db.execute("UPDATE guide_availability_slots SET starts_at=8000000 WHERE id='s2'"), "active reservation")
+rejects(lambda: db.execute("UPDATE guide_availability_slots SET status='closed' WHERE id='s2'"), "active reservation")
 rejects(lambda: db.execute("""UPDATE guide_reservations SET status='confirmed',
   payment_provider='test',payment_reference='payment-1',confirmed_at=2 WHERE id='r3'"""))
 rejects(lambda: db.execute("UPDATE guide_reservations SET customer_terms_version='' WHERE id='r3'"))
@@ -63,9 +70,10 @@ rejects(lambda: db.execute("UPDATE guide_reservations SET status='held' WHERE id
 rejects(lambda: db.execute("UPDATE guide_reservations SET payment_reference='changed' WHERE id='r2'"))
 db.execute("UPDATE guide_reservations SET status='completed',updated_at=3 WHERE id='r2'")
 rejects(lambda: db.execute("UPDATE guide_reservations SET status='canceled' WHERE id='r2'"))
+db.execute("UPDATE guide_availability_slots SET status='closed',updated_at=3 WHERE id='s1'")
 db.execute("UPDATE guide_reservations SET status='released',updated_at=3 WHERE id='r3'")
 rejects(lambda: db.execute("UPDATE guide_reservations SET status='held' WHERE id='r3'"))
 db.execute("UPDATE guide_availability_slots SET status='closed',updated_at=3 WHERE id='s2'")
 rejects(lambda: hold("r4", "s2", "customer1"))
 assert db.execute("SELECT count(*) FROM guide_reservations").fetchone()[0] == 3
-print("Guide reservation exclusivity and payment checks pass")
+print("Guide reservation and reserved-slot guards pass")
