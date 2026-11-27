@@ -27,9 +27,10 @@ export async function GET() {
       JOIN guide_providers AS p ON p.id=s.provider_id AND p.status='approved'
       WHERE s.status='open' AND s.starts_at>? AND s.starts_at<=?
         AND NOT EXISTS (SELECT 1 FROM guide_reservations AS r
-          WHERE r.slot_id=s.id AND r.status IN ('held','confirmed','completed'))
+          WHERE r.slot_id=s.id AND (r.status IN ('confirmed','completed')
+            OR (r.status='held' AND r.expires_at>?)))
       ORDER BY s.starts_at ASC,s.id ASC LIMIT 300`)
-      .bind(now, now + horizon * 86400000).all<Slot>();
+      .bind(now, now + horizon * 86400000, now).all<Slot>();
     return json({
       slots: rows.results.map(slot => ({
         id: slot.id,

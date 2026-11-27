@@ -104,6 +104,12 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         "INSERT INTO guide_reservations"
         "(id,slot_id,customer_id,customer_terms_version,terms_accepted_at,expires_at,created_at,updated_at)"
         f" VALUES ('future-hold','reserved-future','owner','test-v1',{seed_now},{seed_now + 600000},{seed_now},{seed_now});\n"
+        "INSERT INTO guide_availability_slots"
+        "(id,provider_id,offering_id,starts_at,ends_at,time_zone,created_at,updated_at)"
+        f" VALUES ('stale-hold-slot','approved-provider','approved-offering',{reserved_start + 7 * 86400000},{reserved_start + 7 * 86400000 + 3600000},'UTC',{seed_now},{seed_now});\n"
+        "INSERT INTO guide_reservations"
+        "(id,slot_id,customer_id,customer_terms_version,terms_accepted_at,expires_at,created_at,updated_at)"
+        f" VALUES ('stale-hold','stale-hold-slot','owner','test-v1',{seed_now - 1200000},{seed_now - 600000},{seed_now - 1200000},{seed_now - 1200000});\n"
     )
     prepared = subprocess.run(
         ["node", str(wrangler), "d1", "execute", "site-creator-d1", "--local", "--yes",
@@ -181,7 +187,7 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         assert status == 200 and len(catalog["guides"]) == 2, (status, catalog)
         availability_url = f"http://127.0.0.1:{port}/api/guides/availability"
         status, availability = request(availability_url)
-        assert status == 200 and availability["slots"] == [], (status, availability)
+        assert status == 200 and [slot["id"] for slot in availability["slots"]] == ["stale-hold-slot"], (status, availability)
         page = browser_dom(f"http://127.0.0.1:{port}/#guides")
         if page is not None:
             assert 'class="guide-listings"' in page and "Approved Guide" in page
@@ -189,11 +195,15 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         slots_url = f"http://127.0.0.1:{port}/api/guides/slots"
         assert request(slots_url)[0] == 403
         status, own_slots = request(slots_url, session_cookie=approved_cookie)
-        assert status == 200 and len(own_slots["slots"]) == 1, (status, own_slots)
-        assert own_slots["slots"][0]["reservation_status"] == "held", own_slots
-        status, close_hold = request(slots_url, "POST", {"action": "close", "slotId": "approved-slot"},
+        assert status == 200 and len(own_slots["slots"]) == 2, (status, own_slots)
+        assert next(slot for slot in own_slots["slots"] if slot["id"] == "reserved-future")["reservation_status"] == "held", own_slots
+        assert next(slot for slot in own_slots["slots"] if slot["id"] == "stale-hold-slot")["reservation_status"] is None, own_slots
+        status, close_hold = request(slots_url, "POST", {"action": "close", "slotId": "reserved-future"},
                                      f"http://127.0.0.1:{port}", approved_cookie)
         assert status == 409, (status, close_hold)
+        status, stale_close = request(slots_url, "POST", {"action": "close", "slotId": "stale-hold-slot"},
+                                      f"http://127.0.0.1:{port}", approved_cookie)
+        assert (status, stale_close.get("status")) == (200, "closed"), (status, stale_close)
         future = reserved_start + 3600000
         new_slot = {"action": "create", "offeringId": "approved-offering", "startsAt": future, "timeZone": "America/Denver"}
         assert request(slots_url, "POST", {**new_slot, "timeZone": "bad/time-zone"}, f"http://127.0.0.1:{port}", approved_cookie)[0] == 400
@@ -326,6 +336,15 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
                if row["id"] in ("approved-slot", "reserved-future")), rows
     assert all(row["status"] == "closed" for row in rows
                if row["id"] not in ("approved-slot", "reserved-future")), rows
-    assert len(rows) == 6, rows
+    assert len(rows) == 7, rows
+    assert next(row for row in rows if row["id"] == "stale-hold-slot")["status"] == "closed", rows
+    stale = subprocess.run(
+        ["node", str(wrangler), "d1", "execute", "site-creator-d1", "--local", "--yes", "--json",
+         "--config", str(config), "--persist-to", directory,
+         "--command", "SELECT status FROM guide_reservations WHERE id='stale-hold'"],
+        cwd=root, capture_output=True, text=True, timeout=30,
+    )
+    assert stale.returncode == 0, stale.stderr or stale.stdout
+    assert json.loads(stale.stdout)[0]["results"] == [{"status": "expired"}], stale.stdout
 
 print("Guide application and review Worker flows pass in isolated D1")

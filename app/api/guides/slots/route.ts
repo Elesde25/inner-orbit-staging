@@ -43,9 +43,9 @@ async function handle(request: Request) {
     const result = await env.DB.prepare(`SELECT s.id,s.offering_id,s.starts_at,s.ends_at,s.time_zone,s.status,
       r.status AS reservation_status FROM guide_availability_slots AS s
       LEFT JOIN guide_reservations AS r ON r.slot_id=s.id
-        AND r.status IN ('held','confirmed','completed')
+        AND (r.status IN ('confirmed','completed') OR (r.status='held' AND r.expires_at>?))
       WHERE s.provider_id=? AND s.ends_at>? ORDER BY s.starts_at ASC LIMIT 100`)
-      .bind(provider.id, Date.now()).all();
+      .bind(Date.now(), provider.id, Date.now()).all();
     return json({ slots: result.results });
   }
   if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
@@ -58,11 +58,19 @@ async function handle(request: Request) {
   if (body.action === 'close') {
     const slotId = typeof body.slotId === 'string' ? body.slotId : '';
     if (!slotId || slotId.length > 100) return json({ error: 'Choose a slot.' }, 400);
-    let updated: { id: string } | null;
+    let updated: { id: string } | undefined;
     try {
-      updated = await env.DB.prepare(`UPDATE guide_availability_slots SET status='closed',updated_at=?
-        WHERE id=? AND provider_id=? AND status='open' RETURNING id`)
-        .bind(Date.now(), slotId, provider.id).first<{ id: string }>();
+      const now = Date.now();
+      const results = await env.DB.batch([
+        env.DB.prepare(`UPDATE guide_reservations SET status='expired',updated_at=?
+          WHERE slot_id=? AND status='held' AND expires_at<=? AND EXISTS
+          (SELECT 1 FROM guide_availability_slots WHERE id=? AND provider_id=? AND status='open')`)
+          .bind(now, slotId, now, slotId, provider.id),
+        env.DB.prepare(`UPDATE guide_availability_slots SET status='closed',updated_at=?
+          WHERE id=? AND provider_id=? AND status='open' RETURNING id`)
+          .bind(now, slotId, provider.id),
+      ]);
+      updated = results[1].results[0] as { id: string } | undefined;
     } catch (error) {
       if (String(error).includes('Guide slot has an active reservation')) {
         return json({ error: 'Release or resolve this reservation before closing its slot.' }, 409);
