@@ -4,7 +4,7 @@ Cinematic, responsive astrology, numerology and personal-growth frontend prototy
 
 ## Source repository
 
-Private handoff: [Elesde25/inner-orbit-integrated-source](https://github.com/Elesde25/inner-orbit-integrated-source/tree/main), branch `main`. The existing public `inner-orbit-site` repository is unchanged.
+Private handoff: [latest integrated source](https://github.com/Elesde25/inner-orbit-integrated-source/tree/codex/library-integration-qa), branch `codex/library-integration-qa`. Branch `main` holds the earlier integration baseline. The existing public `inner-orbit-site` repository is unchanged.
 
 ## Run
 
