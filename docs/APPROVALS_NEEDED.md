@@ -162,6 +162,14 @@ These requests do not block work on other checklist items. Keep each milestone u
 - Evidence: [IO-034 implementation report](io-034-spirit-guide-marketplace.md). The local preview has no listings, applications, bookings, payments or data collection.
 
 
+## IO-035 — Sponsorship and Advertising
+
+- Approve eligible and excluded sponsor categories, each sponsor, contract terms, and any sponsor-funded access scope.
+- Approve placement locations and exact paid-disclosure wording in Journal, Library, and any linked sponsor page.
+- Confirm sponsor contracts cannot influence astrology calculations, interpretations, editorial ordering, search results, or moderation.
+- Approve first-party aggregate analytics, retention, consent requirements, recognized-revenue accounting, and visitor/session denominators.
+- Evidence: [IO-035 proposal](io-035-sponsorship-advertising.md). No live sponsor, placement, tracking, or revenue exists.
+
 ## IO-019 — Threads of Unity
 
 - Review the comparative framing of Vedānta schools, Lurianic Kabbalah, Rastafari, and Neoplatonism. Confirm the distinctions and primary-text references are suitable.
