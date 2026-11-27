@@ -71,7 +71,7 @@ async function handle(request: Request) {
   if (offeringId) {
     if (offeringId.length > 100) return json({ error: 'Invalid offering ID.' }, 400);
     const updated = await env.DB.prepare(`UPDATE guide_offerings SET title=?,description=?,category=?,
-      duration_minutes=?,status=?,reviewer_id=NULL,reviewed_at=NULL,updated_at=?
+      duration_minutes=?,status=?,reviewer_id=NULL,reviewed_at=NULL,review_note=NULL,updated_at=?
       WHERE id=? AND provider_id=? AND status IN ('draft','rejected')
       AND EXISTS (SELECT 1 FROM guide_providers WHERE id=? AND status IN ${eligibleStatuses}
         AND terms_version=? AND terms_accepted_at IS NOT NULL) RETURNING id`)

@@ -68,12 +68,17 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         + (root / "drizzle/0016_cool_carlie_cooper.sql").read_text()
         + "\n"
         + (root / "drizzle/0017_lyrical_nemesis.sql").read_text()
+        + "\n"
+        + (root / "drizzle/0018_ancient_thor_girl.sql").read_text()
         + "\nINSERT INTO guide_providers"
         "(id,account_id,display_name,status,reviewer_id,reviewed_at,created_at,updated_at)"
         " VALUES ('approved-provider','approved-owner','Approved Guide','approved','moderator',2,1,2);\n"
         "INSERT INTO guide_offerings"
         "(id,provider_id,title,category,duration_minutes,status,reviewer_id,reviewed_at,created_at,updated_at)"
         " VALUES ('approved-offering','approved-provider','Sample Session','reflection',60,'approved','moderator',2,1,2);\n"
+        "INSERT INTO guide_offerings"
+        "(id,provider_id,title,category,duration_minutes,status,reviewer_id,reviewed_at,created_at,updated_at)"
+        " VALUES ('pause-offering','approved-provider','Another Session','reflection',45,'approved','moderator',2,1,2);\n"
     )
     prepared = subprocess.run(
         ["node", str(wrangler), "d1", "execute", "site-creator-d1", "--local", "--yes",
@@ -146,7 +151,7 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
 
         catalog_url = f"http://127.0.0.1:{port}/api/guides"
         status, catalog = request(catalog_url)
-        assert status == 200 and len(catalog["guides"]) == 1, (status, catalog)
+        assert status == 200 and len(catalog["guides"]) == 2, (status, catalog)
         page = browser_dom(f"http://127.0.0.1:{port}/#guides")
         if page is not None:
             assert 'class="guide-listings"' in page and "Approved Guide" in page
@@ -154,7 +159,18 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         review_url = f"http://127.0.0.1:{port}/api/guides/review-queue"
         assert request(review_url)[0] == 403
         status, queue = request(review_url, session_cookie=moderator_cookie)
-        assert status == 200 and len(queue["providers"]) == 1, (status, queue)
+        assert status == 200 and len(queue["providers"]) == 1 and len(queue["offerings"]) == 1, (status, queue)
+        offering_decision = {"offeringId": saved_offering["offeringId"], "decision": "rejectOffering", "note": "Service description needs clearer scope."}
+        status, result = request(review_url, "POST", offering_decision, f"http://127.0.0.1:{port}", moderator_cookie)
+        if status == 503 and "worker restarted mid-request" in result.get("raw", ""):
+            _, current = request(offerings_url)
+            if current["offerings"][0]["status"] == "submitted":
+                status, result = request(review_url, "POST", offering_decision, f"http://127.0.0.1:{port}", moderator_cookie)
+            else:
+                status, result = 200, {"status": current["offerings"][0]["status"]}
+        assert (status, result.get("status")) == (200, "rejected"), (status, result)
+        status, result = request(offerings_url, "POST", {**offering, "offeringId": saved_offering["offeringId"]}, f"http://127.0.0.1:{port}")
+        assert (status, result.get("status")) == (200, "submitted"), (status, result)
         provider_id = queue["providers"][0]["id"]
         decision = {"providerId": provider_id, "decision": "reject", "note": "Qualification details need clarification."}
         assert request(review_url, "POST", decision, "http://invalid.example", moderator_cookie)[0] == 403
@@ -175,6 +191,19 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         assert (status, body["status"]) == (200, "submitted"), (status, body)
         status, own_offerings = request(offerings_url)
         assert status == 200 and own_offerings["offerings"][0]["status"] == "rejected", (status, own_offerings)
+
+        pause_decision = {"offeringId": "pause-offering", "decision": "pauseOffering", "note": "Service detail needs additional review."}
+        status, result = request(review_url, "POST", pause_decision, f"http://127.0.0.1:{port}", moderator_cookie)
+        if status == 503 and "worker restarted mid-request" in result.get("raw", ""):
+            _, current = request(offerings_url, session_cookie=approved_cookie)
+            current_status = next(row["status"] for row in current["offerings"] if row["id"] == "pause-offering")
+            if current_status == "approved":
+                status, result = request(review_url, "POST", pause_decision, f"http://127.0.0.1:{port}", moderator_cookie)
+            else:
+                status, result = 200, {"status": current_status}
+        assert (status, result.get("status")) == (200, "paused"), (status, result)
+        status, catalog = request(catalog_url)
+        assert status == 200 and len(catalog["guides"]) == 1, (status, catalog)
 
         suspension = {"providerId": "approved-provider", "decision": "suspend", "note": "Provider listing requires further review."}
         status, result = request(review_url, "POST", suspension, f"http://127.0.0.1:{port}", moderator_cookie)

@@ -52,14 +52,31 @@ async function handle(request: Request) {
   let body: Record<string, unknown>;
   try { body = JSON.parse(raw); } catch { return json({ error: 'Invalid review data.' }, 400); }
   if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'Invalid review data.' }, 400);
-  const providerId = typeof body.providerId === 'string' ? body.providerId : '';
   const note = typeof body.note === 'string' ? body.note.trim() : '';
-  if (providerId.length < 1 || providerId.length > 100 || note.length < 10 || note.length > 1000) {
-    return json({ error: 'Choose a provider and explain the decision.' }, 400);
+  if (note.length < 10 || note.length > 1000) {
+    return json({ error: 'Explain the review decision.' }, 400);
   }
   const decision = body.decision;
+  if (decision === 'rejectOffering' || decision === 'pauseOffering') {
+    const offeringId = typeof body.offeringId === 'string' ? body.offeringId : '';
+    if (!offeringId || offeringId.length > 100) return json({ error: 'Choose an offering.' }, 400);
+    const next = decision === 'rejectOffering' ? 'rejected' : 'paused';
+    const prior = decision === 'rejectOffering' ? 'submitted' : 'approved';
+    const parent = decision === 'rejectOffering' ? "('submitted','approved')" : "('approved')";
+    const now = Date.now();
+    const updated = await env.DB.prepare(`UPDATE guide_offerings SET status=?,reviewer_id=?,
+      reviewed_at=?,review_note=?,updated_at=? WHERE id=? AND status=? AND EXISTS
+      (SELECT 1 FROM guide_providers WHERE id=guide_offerings.provider_id AND status IN ${parent}) RETURNING id`)
+      .bind(next, access.userId, now, note, now, offeringId, prior).first<{ id: string }>();
+    if (!updated) return json({ error: 'This offering changed or is unavailable.' }, 409);
+    return json({ offeringId, status: next });
+  }
+  const providerId = typeof body.providerId === 'string' ? body.providerId : '';
+  if (providerId.length < 1 || providerId.length > 100) {
+    return json({ error: 'Choose a provider.' }, 400);
+  }
   if (decision !== 'reject' && decision !== 'suspend') {
-    return json({ error: 'Only rejection or suspension is available.' }, 400);
+    return json({ error: 'Only protective review decisions are available.' }, 400);
   }
   const priorStatus = decision === 'reject' ? 'submitted' : 'approved';
   const nextStatus = decision === 'reject' ? 'rejected' : 'suspended';
@@ -68,14 +85,14 @@ async function handle(request: Request) {
     reviewed_at=?,review_note=?,updated_at=? WHERE id=? AND status=?`)
     .bind(nextStatus, access.userId, now, note, now, providerId, priorStatus);
   const offeringUpdate = decision === 'reject'
-    ? env.DB.prepare(`UPDATE guide_offerings SET status='rejected',reviewer_id=?,reviewed_at=?,updated_at=?
+    ? env.DB.prepare(`UPDATE guide_offerings SET status='rejected',reviewer_id=?,reviewed_at=?,review_note=?,updated_at=?
       WHERE provider_id=? AND status='submitted' AND EXISTS
       (SELECT 1 FROM guide_providers WHERE id=? AND status='rejected' AND reviewer_id=? AND reviewed_at=?)`)
-      .bind(access.userId, now, now, providerId, providerId, access.userId, now)
-    : env.DB.prepare(`UPDATE guide_offerings SET status='paused',updated_at=?
+      .bind(access.userId, now, note, now, providerId, providerId, access.userId, now)
+    : env.DB.prepare(`UPDATE guide_offerings SET status='paused',reviewer_id=?,reviewed_at=?,review_note=?,updated_at=?
       WHERE provider_id=? AND status='approved' AND EXISTS
       (SELECT 1 FROM guide_providers WHERE id=? AND status='suspended' AND reviewer_id=? AND reviewed_at=?)`)
-      .bind(now, providerId, providerId, access.userId, now);
+      .bind(access.userId, now, note, now, providerId, providerId, access.userId, now);
   const results = await env.DB.batch([providerUpdate, offeringUpdate]);
   if (results[0].meta.changes !== 1) return json({ error: 'This provider changed or is unavailable.' }, 409);
   return json({ providerId, status: nextStatus });

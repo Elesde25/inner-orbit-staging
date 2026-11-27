@@ -51,6 +51,7 @@ export const guideOfferings = sqliteTable('guide_offerings',{
   status:text('status').notNull().default('draft'),
   reviewerId:text('reviewer_id'),
   reviewedAt:integer('reviewed_at'),
+  reviewNote:text('review_note'),
   createdAt:integer('created_at').notNull(),
   updatedAt:integer('updated_at').notNull(),
 },table=>[
