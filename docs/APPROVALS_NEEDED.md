@@ -151,6 +151,7 @@ These requests do not block work on other checklist items. Keep each milestone u
 - Choose booking, cancellation, refund, dispute, platform-fee, commission and provider-payout rules. Select a marketplace-capable payment provider after IO-033 provider and business-location decisions.
 - Approve per-booking consent fields, privacy/retention rules, review eligibility, review moderation, appeals and reporting workflow.
 - Review final marketplace terms before any provider application or customer booking opens.
+- Approve provider intake, age/jurisdiction checks, and a versioned terms text before setting `GUIDES_APPLICATIONS_ENABLED=true` and `GUIDES_TERMS_VERSION`.
 - Approve internal reviewer access before setting `GUIDES_REVIEW_ENABLED=true` and configuring `IO_MODERATOR_ACCOUNT_IDS`.
 - Approve a separate catalogue release before setting `GUIDES_MARKETPLACE_ENABLED=true`; the route remains closed by default.
 - Evidence: [IO-034 implementation report](io-034-spirit-guide-marketplace.md). The local preview has no listings, applications, bookings, payments or data collection.

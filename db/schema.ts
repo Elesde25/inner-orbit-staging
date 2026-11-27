@@ -25,6 +25,8 @@ export const guideProviders = sqliteTable('guide_providers',{
   bio:text('bio').notNull().default(''),
   credentialDisclosure:text('credential_disclosure').notNull().default(''),
   verificationReference:text('verification_reference'),
+  termsVersion:text('terms_version'),
+  termsAcceptedAt:integer('terms_accepted_at'),
   status:text('status').notNull().default('draft'),
   reviewerId:text('reviewer_id'),
   reviewedAt:integer('reviewed_at'),

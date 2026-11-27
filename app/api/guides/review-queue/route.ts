@@ -25,7 +25,7 @@ export async function GET(request: Request) {
 
     const [providers, offerings] = await Promise.all([
       env.DB.prepare(`SELECT id,account_id,display_name,bio,credential_disclosure,
-        verification_reference,created_at,updated_at
+        verification_reference,terms_version,terms_accepted_at,created_at,updated_at
         FROM guide_providers WHERE status='submitted' ORDER BY updated_at ASC LIMIT 100`).all(),
       env.DB.prepare(`SELECT id,provider_id,title,description,category,duration_minutes,created_at,updated_at
         FROM guide_offerings WHERE status='submitted' ORDER BY updated_at ASC LIMIT 100`).all(),

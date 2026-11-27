@@ -16,6 +16,8 @@ db.execute("CREATE TABLE accounts(id TEXT PRIMARY KEY)")
 db.executemany("INSERT INTO accounts VALUES (?)", [("owner1",), ("owner2",)])
 migration = (root / "drizzle/0016_cool_carlie_cooper.sql").read_text()
 db.executescript(migration.replace("--> statement-breakpoint", ""))
+terms_migration = (root / "drizzle/0017_lyrical_nemesis.sql").read_text()
+db.executescript(terms_migration.replace("--> statement-breakpoint", ""))
 
 
 def provider(provider_id, owner, status, reviewed):
