@@ -152,6 +152,7 @@ These requests do not block work on other checklist items. Keep each milestone u
 - Set slot lead time, booking buffer, time-zone display, hold expiry, and cancellation cutoff before opening scheduling.
 - The first slot API supports only a zero-minute booking buffer. Keep `GUIDES_SCHEDULING_ENABLED` unset if a nonzero buffer is required.
 - Approve per-booking consent fields, privacy/retention rules, review eligibility, review moderation, appeals and reporting workflow.
+- Choose customer terms version, hold lifetime, and reservation retention and account-deletion rules before opening holds.
 - Review final marketplace terms before any provider application or customer booking opens.
 - Approve provider intake, age/jurisdiction checks, and a versioned terms text before setting `GUIDES_APPLICATIONS_ENABLED=true` and `GUIDES_TERMS_VERSION`.
 - Approve exact eligible service categories before setting `GUIDES_ALLOWED_CATEGORIES`; offerings cannot be submitted without it.

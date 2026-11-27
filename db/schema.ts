@@ -80,3 +80,31 @@ export const guideAvailabilitySlots = sqliteTable('guide_availability_slots',{
   check('guide_slots_timezone_check',sql`length(trim(${table.timeZone})) BETWEEN 1 AND 64`),
   check('guide_slots_time_check',sql`${table.createdAt} >= 0 AND ${table.updatedAt} >= ${table.createdAt}`),
 ]);
+
+export const guideReservations = sqliteTable('guide_reservations',{
+  id:text('id').primaryKey(),
+  slotId:text('slot_id').notNull().references(()=>guideAvailabilitySlots.id,{onDelete:'cascade'}),
+  customerId:text('customer_id').notNull().references(()=>accounts.id,{onDelete:'cascade'}),
+  status:text('status').notNull().default('held'),
+  customerTermsVersion:text('customer_terms_version').notNull(),
+  termsAcceptedAt:integer('terms_accepted_at').notNull(),
+  expiresAt:integer('expires_at').notNull(),
+  paymentProvider:text('payment_provider'),
+  paymentReference:text('payment_reference'),
+  confirmedAt:integer('confirmed_at'),
+  createdAt:integer('created_at').notNull(),
+  updatedAt:integer('updated_at').notNull(),
+},table=>[
+  uniqueIndex('guide_reservations_active_slot_unique').on(table.slotId).where(sql`status IN ('held','confirmed','completed')`),
+  uniqueIndex('guide_reservations_payment_unique').on(table.paymentProvider,table.paymentReference),
+  index('guide_reservations_customer_idx').on(table.customerId,table.createdAt),
+  index('guide_reservations_expiry_idx').on(table.status,table.expiresAt),
+  check('guide_reservations_status_check',sql`${table.status} IN ('held','confirmed','completed','released','expired','canceled')`),
+  check('guide_reservations_terms_check',sql`length(trim(${table.customerTermsVersion})) BETWEEN 1 AND 80 AND ${table.termsAcceptedAt} >= 0`),
+  check('guide_reservations_expiry_check',sql`${table.expiresAt} > ${table.createdAt}`),
+  check('guide_reservations_payment_check',sql`${table.status} NOT IN ('confirmed','completed') OR (${table.paymentProvider} IS NOT NULL AND ${table.paymentReference} IS NOT NULL AND ${table.confirmedAt} IS NOT NULL)`),
+  check('guide_reservations_payment_ref_check',sql`(${table.paymentProvider} IS NULL AND ${table.paymentReference} IS NULL) OR (${table.paymentProvider} IS NOT NULL AND ${table.paymentReference} IS NOT NULL AND length(${table.paymentProvider}) BETWEEN 1 AND 40 AND length(${table.paymentReference}) BETWEEN 1 AND 200)`),
+  check('guide_reservations_confirmed_time_check',sql`${table.confirmedAt} IS NULL OR ${table.confirmedAt} >= ${table.createdAt}`),
+  check('guide_reservations_hold_check',sql`${table.status} <> 'held' OR (${table.paymentProvider} IS NULL AND ${table.paymentReference} IS NULL AND ${table.confirmedAt} IS NULL)`),
+  check('guide_reservations_time_check',sql`${table.createdAt} >= 0 AND ${table.updatedAt} >= ${table.createdAt}`),
+]);

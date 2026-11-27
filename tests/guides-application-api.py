@@ -72,6 +72,8 @@ with tempfile.TemporaryDirectory(prefix="io-guide-api-") as directory:
         + (root / "drizzle/0018_ancient_thor_girl.sql").read_text()
         + "\n"
         + (root / "drizzle/0019_tired_grey_gargoyle.sql").read_text()
+        + "\n"
+        + (root / "drizzle/0020_late_blue_marvel.sql").read_text()
         + "\nINSERT INTO guide_providers"
         "(id,account_id,display_name,status,reviewer_id,reviewed_at,terms_version,terms_accepted_at,created_at,updated_at)"
         " VALUES ('approved-provider','approved-owner','Approved Guide','approved','moderator',2,'test-v1',2,1,2);\n"

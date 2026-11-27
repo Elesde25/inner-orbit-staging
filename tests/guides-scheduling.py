@@ -10,7 +10,8 @@ db.execute("PRAGMA foreign_keys=ON")
 db.execute("CREATE TABLE accounts(id TEXT PRIMARY KEY)")
 db.executemany("INSERT INTO accounts VALUES (?)", [("owner1",), ("owner2",), ("owner3",)])
 for number, name in ((16, "cool_carlie_cooper"), (17, "lyrical_nemesis"),
-                     (18, "ancient_thor_girl"), (19, "tired_grey_gargoyle")):
+                     (18, "ancient_thor_girl"), (19, "tired_grey_gargoyle"),
+                     (20, "late_blue_marvel")):
     migration = (root / f"drizzle/{number:04d}_{name}.sql").read_text()
     db.executescript(migration.replace("--> statement-breakpoint", ""))
 
