@@ -82,6 +82,7 @@ try {
   assert.equal(exported.schema, 'inner-orbit.observatory-chart');
   assert.equal(exported.version, 1);
   assert.equal(exported.demo, true);
+  assert.equal(exported.sourceInput.date, '1994-06-21');
   assert.equal(typeof exported.chart.name, 'string');
   assert.equal(typeof exported.chart.dateLabel, 'string');
   assert.equal(typeof exported.chart.timeLabel, 'string');
@@ -120,10 +121,37 @@ try {
   assert(reopened, 'Saved chart did not reopen.');
   await evaluate('([...document.querySelectorAll("button")].find(item => item.textContent.includes("Forget current birth inputs"))).click()');
   assert.equal(await evaluate('[...document.querySelectorAll("[role=status]")].some(item => item.textContent.includes("Saved charts remain"))'), true);
+  const upload = content => evaluate(`(() => { const input = document.querySelector('input[aria-label="Choose chart JSON"]'); const files = new DataTransfer(); files.items.add(new File([${JSON.stringify(content)}], 'chart.json', {type:'application/json'})); input.files = files.files; input.dispatchEvent(new Event('change', {bubbles:true})); return true })()`);
+  await upload(JSON.stringify({ ...exported, chart: { ...exported.chart, utcMs: exported.chart.utcMs + 1 } }));
+  let rejected = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    rejected = await evaluate('[...document.querySelectorAll("[role=alert]")].some(item => item.textContent.includes("does not match"))');
+    if (rejected) break;
+    await pause(100);
+  }
+  assert(rejected, 'Tampered chart export was accepted.');
+  await upload(JSON.stringify(exported));
+  let importReady = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    importReady = await evaluate('[...document.querySelectorAll("button")].some(item => item.textContent === "Open imported chart")');
+    if (importReady) break;
+    await pause(100);
+  }
+  assert(importReady, 'Valid chart export did not reach review.');
+  assert.equal(await evaluate('[...Object.keys(localStorage)].filter(key => key.startsWith("inner-orbit:chart:v1:")).length'), 1);
+  await evaluate('([...document.querySelectorAll("button")].find(item => item.textContent === "Open imported chart")).click()');
+  let imported = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    imported = await evaluate('[...document.querySelectorAll("button")].some(item => item.textContent === "Download chart data")');
+    if (imported) break;
+    await pause(100);
+  }
+  assert(imported, 'Reviewed chart import did not open.');
+  await evaluate('([...document.querySelectorAll("button")].find(item => item.textContent.includes("Forget current birth inputs"))).click()');
   await evaluate(`window.confirm = () => true; document.querySelector('[aria-label="Saved charts on this browser"] li button:last-child').click()`);
   assert.equal(await evaluate(`document.querySelector('[aria-label="Saved charts on this browser"]')`), null);
   socket.close();
-  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove passed' }) + '\n');
+  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove passed', import: 'tamper-reject-review-open passed' }) + '\n');
 } finally {
   chrome.kill();
   server.close();

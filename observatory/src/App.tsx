@@ -26,6 +26,7 @@ import {
 } from "./lib/model";
 import { loadSamples } from "./lib/samples";
 import { loadSavedCharts, removeChart, saveChart, type SavedChart } from "./lib/collections";
+import { CHART_TRANSFER_MAX_BYTES, createChartTransfer, parseChartTransfer } from "./lib/chart-transfer";
 import { cn } from "./utils/cn";
 
 type Stage = "form" | "casting" | "chart";
@@ -205,14 +206,25 @@ function PlaceField({ city, onPick }: { city: City | null; onPick: (c: City | nu
   );
 }
 
-function FormStage({ onCast, onDemo, saved, onOpenSaved, onRemoveSaved, collectionMessage }: {
+function FormStage({ onCast, onDemo, saved, onOpenSaved, onRemoveSaved, onImport, collectionMessage }: {
   onCast: (input: ChartInput) => void;
   onDemo: (id: string) => void;
   saved: SavedChart[];
   onOpenSaved: (item: SavedChart) => void;
   onRemoveSaved: (item: SavedChart) => void;
+  onImport: (item: ReturnType<typeof parseChartTransfer>) => void;
   collectionMessage: string;
 }) {
+  const [pendingImport, setPendingImport] = useState<ReturnType<typeof parseChartTransfer> | null>(null);
+  const [importError, setImportError] = useState("");
+  const chooseImport = async (file?: File) => {
+    setPendingImport(null);
+    setImportError("");
+    if (!file) return;
+    if (file.size > CHART_TRANSFER_MAX_BYTES) { setImportError("Chart file is too large."); return; }
+    try { setPendingImport(parseChartTransfer(await file.text(), computeChart)); }
+    catch (error) { setImportError(error instanceof Error ? error.message : "Chart file could not be opened."); }
+  };
   const [f, setF] = useState<FormState>({
     name: "", date: "1994-06-21", time: "14:32", timeKnown: true,
     lat: "", lon: "", tzOffset: "0",
@@ -336,6 +348,16 @@ function FormStage({ onCast, onDemo, saved, onOpenSaved, onRemoveSaved, collecti
               <span className="flex gap-2"><button className="btn-ghost" onClick={() => onOpenSaved(item)}>Open</button><button className="btn-ghost" onClick={() => onRemoveSaved(item)}>Remove</button></span>
             </li>)}</ul>
           </section>}
+          <section className="hair-t mt-6 pt-5" aria-label="Import a chart file">
+            <h3 className="font-display text-[19px] text-ink-100">Import a chart</h3>
+            <p className="mt-1 text-[11px] font-light text-ink-500">Choose an Inner Orbit JSON export. Birth inputs are checked and recalculated on this device. Nothing saves until you choose to save the opened chart.</p>
+            <input type="file" accept=".json,application/json" aria-label="Choose chart JSON" className="field mt-3" onChange={(event) => { void chooseImport(event.target.files?.[0]); event.target.value = ""; }} />
+            {importError && <p className="mt-2 text-[12px] text-square" role="alert">{importError}</p>}
+            {pendingImport && <div className="mt-3 rounded border border-gold-700/30 p-3">
+              <p className="text-[12px] text-ink-300">Review: {pendingImport.chart.name} · {pendingImport.chart.dateLabel} · {pendingImport.chart.placeLabel}{pendingImport.demo ? " · Demo" : ""}</p>
+              <div className="mt-2 flex flex-wrap gap-2"><button className="btn-ghost" onClick={() => onImport(pendingImport)}>Open imported chart</button><button className="btn-ghost" onClick={() => setPendingImport(null)}>Cancel import</button></div>
+            </div>}
+          </section>
           {collectionMessage && <p className="mt-3 text-[11px] text-gold-300" role="status">{collectionMessage}</p>}
         </div>
       </div>
@@ -758,14 +780,8 @@ export default function App() {
   }, []);
 
   const downloadChart = useCallback(() => {
-    if (!chart) return;
-    const data = {
-      schema: "inner-orbit.observatory-chart",
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      demo: isDemo,
-      chart,
-    };
+    if (!chart || !currentInput) return;
+    const data = createChartTransfer(chart, currentInput, isDemo);
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
     const link = document.createElement("a");
     link.href = url;
@@ -774,7 +790,7 @@ export default function App() {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }, [chart, isDemo]);
+  }, [chart, currentInput, isDemo]);
 
   /* ------- Cosmic Portrait: expanded reading mode ------- */
 
@@ -849,7 +865,7 @@ export default function App() {
       <div className="pointer-events-none absolute inset-0"
         style={{ background: "radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(4,5,10,0.55) 100%)" }} />
 
-      {stage === "form" && <FormStage onCast={cast} onDemo={castDemo} saved={savedCharts} onOpenSaved={openSavedChart} onRemoveSaved={removeSavedChart} collectionMessage={collectionMessage} />}
+      {stage === "form" && <FormStage onCast={cast} onDemo={castDemo} saved={savedCharts} onOpenSaved={openSavedChart} onRemoveSaved={removeSavedChart} onImport={(item) => runCast(item.chart, item.demo, undefined, item.input)} collectionMessage={collectionMessage} />}
       {stage === "casting" && chart && <CastingOverlay chart={chart} progress={progress} />}
 
       {stage === "chart" && chart && (
@@ -870,7 +886,7 @@ export default function App() {
                 {!tourDone || tourStep >= 0 ? null : null}
                 <button className="btn-ghost active" onClick={openPortrait}>✦ Cosmic Portrait</button>
                 <button className="btn-ghost" onClick={startTour}>{I.play} {tourDone ? "Replay tour" : "Guided tour"}</button>
-                <button className="btn-ghost" onClick={downloadChart}>Download chart data</button>
+                <button className="btn-ghost" onClick={downloadChart} disabled={!currentInput}>Download chart data</button>
                 <button className="btn-ghost" onClick={saveCurrentChart}>Save to this browser</button>
                 <button className="btn-ghost" onClick={reset}>{I.refresh} New chart</button><button className="btn-ghost" onClick={() => { try { localStorage.removeItem("inner-orbit:imported-birth:v1"); localStorage.removeItem("inner-orbit-natal-input"); } catch {} reset(); if (savedCharts.length) setCollectionMessage("Saved charts remain below. Remove them separately to erase those birth inputs."); }}>Forget current birth inputs</button>
               </div>

@@ -174,7 +174,7 @@ These requests do not block work on other checklist items. Keep each milestone u
 
 - Approve the advanced method set and presentation priorities before exposing more calculated chart types.
 - Arrange independent astrology and astronomical calculation review for new house systems, timing techniques, and reference fixtures.
-- Confirm acceptable high-latitude behavior, unknown-time limitations, export format, and professional-use claims.
+- Confirm acceptable high-latitude behavior, unknown-time limitations, export/import format and privacy, and professional-use claims.
 - Evidence: [IO-036 checkpoint](io-036-expert-astrology.md). The chart export is a local data snapshot; professional verification remains open.
 
 ## IO-019 — Threads of Unity
