@@ -228,6 +228,7 @@ export interface ChartData {
   aspects: AspectLine[];
   /** which house system actually produced the cusps */
   houseSystem: "placidus" | "equal" | "whole-sign";
+  aspectOrbPercent: number;
   /** why a fallback was used (high latitude etc.), if it was */
   houseNote?: string;
   /** DST / timezone observations made while converting local time to UTC */
@@ -249,6 +250,7 @@ export interface ChartInput {
   tz: string | null;
   tzOffset: number;
   houseSystem?: "placidus" | "equal" | "whole-sign";
+  aspectOrbPercent?: number;
 }
 
 const BODY_OF: Record<string, Astro.Body> = {
@@ -290,6 +292,7 @@ export function validateChartInput(input: ChartInput): string | null {
   if (!Number.isFinite(input.lon) || Math.abs(input.lon) > 180) return "Longitude must be between −180° and 180°.";
   if (!Number.isFinite(input.tzOffset) || Math.abs(input.tzOffset) > 14) return "UTC offset must be between −14 and +14 hours.";
   if (input.houseSystem !== undefined && !["placidus", "equal", "whole-sign"].includes(input.houseSystem)) return "Choose a supported house system.";
+  if (input.aspectOrbPercent !== undefined && ![50, 75, 100, 125, 150].includes(input.aspectOrbPercent)) return "Choose a supported aspect orb width.";
   return null;
 }
 
@@ -425,7 +428,7 @@ export function computeChart(input: ChartInput): ChartData {
       let bestOrb = Infinity;
       for (const def of ASPECTS) {
         const orb = Math.abs(d - def.angle);
-        if (orb <= def.orb && orb < bestOrb) { best = def; bestOrb = orb; }
+        if (orb <= def.orb * (input.aspectOrbPercent ?? 100) / 100 && orb < bestOrb) { best = def; bestOrb = orb; }
       }
       if (best) {
         aspects.push({ a: i, b: j, type: best.type, orb: bestOrb });
@@ -459,6 +462,7 @@ export function computeChart(input: ChartInput): ChartData {
     cuspSky,
     aspects,
     houseSystem,
+    aspectOrbPercent: input.aspectOrbPercent ?? 100,
     houseNote,
     timeNotes,
     latitude: input.lat,

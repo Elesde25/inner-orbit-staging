@@ -116,6 +116,7 @@ interface FormState {
   name: string; date: string; time: string; timeKnown: boolean;
   lat: string; lon: string; tzOffset: string;
   houseSystem: "placidus" | "equal" | "whole-sign";
+  aspectOrbPercent: string;
 }
 
 /* Type-ahead birthplace search over the offline gazetteer. Coordinates and
@@ -228,7 +229,7 @@ function FormStage({ onCast, onDemo, saved, onOpenSaved, onRemoveSaved, onImport
   };
   const [f, setF] = useState<FormState>({
     name: "", date: "1994-06-21", time: "14:32", timeKnown: true,
-    lat: "", lon: "", tzOffset: "0", houseSystem: "placidus",
+    lat: "", lon: "", tzOffset: "0", houseSystem: "placidus", aspectOrbPercent: "100",
   });
   const set = (k: keyof FormState, v: string | boolean) => setF((p) => ({ ...p, [k]: v }));
   const [city, setCity] = useState<City | null>(() => searchCities("london")[0] ?? null);
@@ -242,6 +243,7 @@ function FormStage({ onCast, onDemo, saved, onOpenSaved, onRemoveSaved, onImport
     tz: manual ? null : city?.tz ?? null,
     tzOffset: manual ? parseFloat(f.tzOffset || "0") : 0,
     houseSystem: f.houseSystem,
+    aspectOrbPercent: Number(f.aspectOrbPercent),
   });
   const ready = f.date.length === 10 && (!f.timeKnown || f.time.length === 5) && (manual ? coordsOk : city !== null);
   const problem = ready ? validateChartInput(buildInput()) : null;
@@ -319,6 +321,17 @@ function FormStage({ onCast, onDemo, saved, onOpenSaved, onRemoveSaved, onImport
               <option value="whole-sign">Whole Sign</option>
             </select>
             <p className="mt-1 text-[11px] font-light text-ink-500">Placidus uses Equal houses at high latitudes. Planet signs stay the same across house systems.</p>
+          </div>
+          <div className="mt-4">
+            <label htmlFor="birth-aspect-orb" className="label-caps mb-1.5 block">Natal aspect orb width</label>
+            <select id="birth-aspect-orb" className="field" value={f.aspectOrbPercent} onChange={(event) => set("aspectOrbPercent", event.target.value)}>
+              <option value="50">50% · narrow</option>
+              <option value="75">75%</option>
+              <option value="100">100% · standard</option>
+              <option value="125">125%</option>
+              <option value="150">150% · broad</option>
+            </select>
+            <p className="mt-1 text-[11px] font-light text-ink-500">Scales each natal aspect's default orb. Wider settings can show more connections; planetary positions stay the same.</p>
           </div>
           <label className="group mt-4 flex cursor-pointer select-none items-center gap-2.5">
             <span className={cn("relative h-[18px] w-[32px] rounded-full border transition-colors",
@@ -1109,7 +1122,7 @@ export default function App() {
             <div className="shrink-0 border-t border-gold-700/20 px-3.5 py-2.5">
               <DepthToggle depth={prefs.depth} onChange={(d) => setPrefs((p) => ({ ...p, depth: d }))} />
               <p className="mt-1.5 text-[10px] font-light leading-snug text-ink-500">
-                Houses · {chart.houseSystem === "whole-sign" ? "Whole Sign" : chart.houseSystem === "equal" ? "Equal" : "Placidus"} <G term="House cusp" /> · Discover keeps it plain, Depth adds the traditional terms.
+                Houses · {chart.houseSystem === "whole-sign" ? "Whole Sign" : chart.houseSystem === "equal" ? "Equal" : "Placidus"} <G term="House cusp" /> · Natal aspect orbs {chart.aspectOrbPercent}% · Discover keeps it plain, Depth adds the traditional terms.
               </p>
             </div>
           </aside>

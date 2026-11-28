@@ -27,7 +27,8 @@ function isSavedChart(value: unknown): value is SavedChart {
     && typeof input.lon === "number" && Number.isFinite(input.lon)
     && (input.tz === null || typeof input.tz === "string")
     && typeof input.tzOffset === "number" && Number.isFinite(input.tzOffset)
-    && (input.houseSystem === undefined || ["placidus", "equal", "whole-sign"].includes(input.houseSystem));
+    && (input.houseSystem === undefined || ["placidus", "equal", "whole-sign"].includes(input.houseSystem))
+    && (input.aspectOrbPercent === undefined || [50, 75, 100, 125, 150].includes(input.aspectOrbPercent));
 }
 
 export function loadSavedCharts(storage: Storage): SavedChart[] {

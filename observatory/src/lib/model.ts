@@ -251,7 +251,7 @@ export function validateChart(chart: ChartData): string[] {
       const other = chart.planets[a.otherIndex];
       const sep = separation(p.lon, other.lon);
       const def = ASPECT_MAP[a.type];
-      if (Math.abs(sep - def.angle) > def.orb + 0.05) issues.push(`${p.name}–${other.name}: orb mismatch`);
+      if (Math.abs(sep - def.angle) > def.orb * (chart.aspectOrbPercent ?? 100) / 100 + 0.05) issues.push(`${p.name}–${other.name}: orb mismatch`);
     });
   });
   return issues;

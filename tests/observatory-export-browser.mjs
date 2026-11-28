@@ -216,6 +216,7 @@ try {
   await evaluate(`([...document.querySelectorAll('#birthplace-list [role="option"]')].find(item => item.textContent.includes('Timbuktu'))).click()`);
   assert.equal(await evaluate(`document.querySelector('input[aria-label="Place of birth"]').value.includes('Timbuktu')`), true);
   await evaluate(`(() => { const field = document.querySelector('#birth-house-system'); field.value = 'whole-sign'; field.dispatchEvent(new Event('change', { bubbles: true })); return true })()`);
+  await evaluate(`(() => { const field = document.querySelector('#birth-aspect-orb'); field.value = '50'; field.dispatchEvent(new Event('change', { bubbles: true })); return true })()`);
   await evaluate(`(() => { const field = document.querySelector('#birth-name'); const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; setter.call(field, 'Maya'); field.dispatchEvent(new Event('input', { bubbles: true })); return true })()`);
   await evaluate(`([...document.querySelectorAll('button')].find(item => item.textContent === 'Begin the casting')).click()`);
   let liveChartReady = false;
@@ -239,6 +240,8 @@ try {
   assert(liveExport.chart.placeLabel.includes('Timbuktu'));
   assert.equal(liveExport.sourceInput.houseSystem, 'whole-sign');
   assert.equal(liveExport.chart.houseSystem, 'whole-sign');
+  assert.equal(liveExport.sourceInput.aspectOrbPercent, 50);
+  assert.equal(liveExport.chart.aspectOrbPercent, 50);
   assert.equal(liveExport.sourceInput.name, 'Maya');
   await evaluate(`([...document.querySelectorAll('label')].find(item => item.textContent.includes('Omit name from downloaded file')).querySelector('input')).click()`);
   await rm(join(downloadDir, liveFile));
@@ -267,7 +270,7 @@ try {
   await evaluate(`([...document.querySelectorAll('button')].find(item => item.textContent === 'Open imported chart')).click()`);
   let wholeSignOpened = false;
   for (let attempt = 0; attempt < 100; attempt++) {
-    wholeSignOpened = await evaluate(`document.body.textContent.includes('Houses · Whole Sign')`);
+    wholeSignOpened = await evaluate(`document.body.textContent.includes('Houses · Whole Sign') && document.body.textContent.includes('Natal aspect orbs 50%')`);
     if (wholeSignOpened) break;
     await pause(100);
   }

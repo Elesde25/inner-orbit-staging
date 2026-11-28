@@ -35,7 +35,8 @@ export function parseChartTransfer(raw: string, calculate: (input: ChartInput) =
       || typeof input.lon !== "number" || !Number.isFinite(input.lon)
       || (input.tz !== null && (typeof input.tz !== "string" || input.tz.length > 64))
       || typeof input.tzOffset !== "number" || !Number.isFinite(input.tzOffset)
-      || (input.houseSystem !== undefined && !["placidus", "equal", "whole-sign"].includes(input.houseSystem))) {
+      || (input.houseSystem !== undefined && !["placidus", "equal", "whole-sign"].includes(input.houseSystem))
+      || (input.aspectOrbPercent !== undefined && ![50, 75, 100, 125, 150].includes(input.aspectOrbPercent))) {
     throw new Error("Chart birth inputs are incomplete or invalid.");
   }
   const source = parsed.chart as Partial<ChartData> | undefined;
@@ -51,6 +52,7 @@ export function parseChartTransfer(raw: string, calculate: (input: ChartInput) =
   try { chart = calculate(input as ChartInput); }
   catch { throw new Error("Chart birth inputs could not be recalculated."); }
   if (chart.utcMs !== source.utcMs || chart.houseSystem !== source.houseSystem
+      || chart.aspectOrbPercent !== (source.aspectOrbPercent ?? 100)
       || typeof source.ascLon !== "number" || Math.abs(chart.ascLon - source.ascLon) > 0.01
       || typeof source.mcLon !== "number" || Math.abs(chart.mcLon - source.mcLon) > 0.01
       || chart.cusps.some((cusp, index) => typeof source.cusps?.[index] !== "number" || Math.abs(cusp - source.cusps[index]) > 0.01)
