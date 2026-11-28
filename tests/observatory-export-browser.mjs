@@ -215,6 +215,7 @@ try {
   assert(cityOption, 'Live city lookup did not offer Timbuktu.');
   await evaluate(`([...document.querySelectorAll('#birthplace-list [role="option"]')].find(item => item.textContent.includes('Timbuktu'))).click()`);
   assert.equal(await evaluate(`document.querySelector('input[aria-label="Place of birth"]').value.includes('Timbuktu')`), true);
+  await evaluate(`(() => { const field = document.querySelector('#birth-name'); const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; setter.call(field, 'Maya'); field.dispatchEvent(new Event('input', { bubbles: true })); return true })()`);
   await evaluate(`([...document.querySelectorAll('button')].find(item => item.textContent === 'Begin the casting')).click()`);
   let liveChartReady = false;
   for (let attempt = 0; attempt < 100; attempt++) {
@@ -235,8 +236,24 @@ try {
   const liveExport = JSON.parse(await readFile(join(downloadDir, liveFile), 'utf8'));
   assert(liveExport.sourceInput.placeId.startsWith('geonames-'), `Unexpected city ID: ${liveExport.sourceInput.placeId}`);
   assert(liveExport.chart.placeLabel.includes('Timbuktu'));
+  assert.equal(liveExport.sourceInput.name, 'Maya');
+  await evaluate(`([...document.querySelectorAll('label')].find(item => item.textContent.includes('Omit name from downloaded file')).querySelector('input')).click()`);
+  await rm(join(downloadDir, liveFile));
+  await click();
+  let namelessFile;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    namelessFile = (await readdir(downloadDir)).find(name => name.endsWith('.json'));
+    if (namelessFile) break;
+    await pause(100);
+  }
+  assert(namelessFile, 'Name-omitted chart export did not download.');
+  const namelessExport = JSON.parse(await readFile(join(downloadDir, namelessFile), 'utf8'));
+  assert.equal(namelessExport.sourceInput.name, '');
+  assert.equal(namelessExport.chart.name, '');
+  assert.equal(JSON.stringify(namelessExport).includes('Maya'), false);
+  assert.equal(namelessExport.sourceInput.placeId, liveExport.sourceInput.placeId);
   socket.close();
-  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove-reload passed', import: 'tamper-reject-review-open and dynamic-place passed', cityLookup: 'offline GeoNames selection and export passed' }) + '\n');
+  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove-reload passed', import: 'tamper-reject-review-open and dynamic-place passed', cityLookup: 'offline GeoNames selection and export passed', nameOmission: 'download passed' }) + '\n');
 } finally {
   chrome.kill();
   server.close();

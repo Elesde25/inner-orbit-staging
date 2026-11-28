@@ -4,14 +4,14 @@ export const CHART_TRANSFER_SCHEMA = "inner-orbit.observatory-chart";
 export const CHART_TRANSFER_VERSION = 1;
 export const CHART_TRANSFER_MAX_BYTES = 250000;
 
-export function createChartTransfer(chart: ChartData, sourceInput: ChartInput, demo: boolean) {
+export function createChartTransfer(chart: ChartData, sourceInput: ChartInput, demo: boolean, omitName = false) {
   return {
     schema: CHART_TRANSFER_SCHEMA,
     version: CHART_TRANSFER_VERSION,
     exportedAt: new Date().toISOString(),
     demo,
-    sourceInput,
-    chart,
+    sourceInput: omitName ? { ...sourceInput, name: "" } : sourceInput,
+    chart: omitName ? { ...chart, name: "" } : chart,
   };
 }
 

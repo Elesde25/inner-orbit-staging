@@ -410,6 +410,7 @@ export default function App() {
     try { return loadSavedCharts(localStorage); } catch { return []; }
   });
   const [collectionMessage, setCollectionMessage] = useState("");
+  const [omitExportName, setOmitExportName] = useState(false);
   const [isDemo, setIsDemo] = useState(false);
   const [demoNote, setDemoNote] = useState<string | undefined>(undefined);
   const [progress, setProgress] = useState(0);
@@ -781,7 +782,7 @@ export default function App() {
 
   const downloadChart = useCallback(() => {
     if (!chart || !currentInput) return;
-    const data = createChartTransfer(chart, currentInput, isDemo);
+    const data = createChartTransfer(chart, currentInput, isDemo, omitExportName);
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
     const link = document.createElement("a");
     link.href = url;
@@ -790,7 +791,7 @@ export default function App() {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }, [chart, currentInput, isDemo]);
+  }, [chart, currentInput, isDemo, omitExportName]);
 
   /* ------- Cosmic Portrait: expanded reading mode ------- */
 
@@ -890,7 +891,8 @@ export default function App() {
                 <button className="btn-ghost" onClick={saveCurrentChart}>Save to this browser</button>
                 <button className="btn-ghost" onClick={reset}>{I.refresh} New chart</button><button className="btn-ghost" onClick={() => { try { localStorage.removeItem("inner-orbit:imported-birth:v1"); localStorage.removeItem("inner-orbit-natal-input"); } catch {} reset(); if (savedCharts.length) setCollectionMessage("Saved charts remain below. Remove them separately to erase those birth inputs."); }}>Forget current birth inputs</button>
               </div>
-              <p className="mt-1.5 text-[10px] font-light text-ink-500">Download includes birth details and stays on your device.</p>
+              <label className="mt-1.5 flex items-center justify-end gap-2 text-[11px] font-light text-ink-300"><input type="checkbox" checked={omitExportName} onChange={(event) => setOmitExportName(event.target.checked)} /> Omit name from downloaded file</label>
+              <p className="mt-1.5 text-[10px] font-light text-ink-500">Download stays on your device. Date, time, and place remain in the file even when you omit the name.</p>
               {collectionMessage && <p className="mt-1 text-[10px] text-gold-300" role="status">{collectionMessage}</p>}
             </div>
           </div>

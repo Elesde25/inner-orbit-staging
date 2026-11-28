@@ -7,6 +7,13 @@ const chart = { name: 'Maya', utcMs: 772210320000, placeLabel: 'London, United K
   planets: Array.from({ length: 10 }, (_, index) => ({ name: `Planet ${index}`, lon: index * 30 })) };
 const calculate = () => ({ ...chart, placeLabel: 'recalculated place' });
 const exported = createChartTransfer(chart, input, true);
+const nameless = createChartTransfer(chart, input, false, true);
+assert.equal(nameless.sourceInput.name, '');
+assert.equal(nameless.chart.name, '');
+assert.equal(nameless.demo, false);
+assert.equal(input.name, 'Maya');
+assert.equal(chart.name, 'Maya');
+assert.deepEqual(parseChartTransfer(JSON.stringify(nameless), () => ({ ...chart, name: '' })).input.name, '');
 const opened = parseChartTransfer(JSON.stringify(exported), calculate);
 assert.deepEqual(opened.input, input);
 assert.equal(opened.demo, true);
