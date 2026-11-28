@@ -275,8 +275,17 @@ try {
     await pause(100);
   }
   assert(wholeSignOpened, 'Whole Sign import did not reopen its house method.');
+  await evaluate(`(() => { const field = document.querySelector('#saved-comparison-choice'); field.value = field.options[1].value; field.dispatchEvent(new Event('change', { bubbles: true })); return true })()`);
+  let localComparisonReady = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    localComparisonReady = await evaluate(`document.querySelector('#saved-comparison-heading')?.parentElement.textContent.includes('Composite planetary midpoints')`);
+    if (localComparisonReady) break;
+    await pause(100);
+  }
+  assert(localComparisonReady, 'Saved-chart synastry and composite comparison did not render.');
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), true);
   socket.close();
-  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove-reload passed', import: 'tamper-reject-review-open and dynamic-place passed', cityLookup: 'offline GeoNames selection and export passed', nameOmission: 'download passed', houseSystem: 'Whole Sign cast-export-import passed' }) + '\n');
+  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove-reload passed', import: 'tamper-reject-review-open and dynamic-place passed', cityLookup: 'offline GeoNames selection and export passed', nameOmission: 'download passed', houseSystem: 'Whole Sign cast-export-import passed', comparison: 'saved-chart synastry and composite rendered' }) + '\n');
 } finally {
   chrome.kill();
   server.close();
