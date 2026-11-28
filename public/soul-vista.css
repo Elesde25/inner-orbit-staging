@@ -1,17 +1,13 @@
 /* A distinct region of the universe: sky navigation from a foreground soul seat. */
 body[data-world=hub]{background:#070b1d}body[data-world=hub] .space,body[data-world=hub] #celestial-world .galaxy-environment{opacity:0!important}body[data-world=hub] .header{background:linear-gradient(#080a1ee0,#080a1e66);border-color:#cba87524}
 .soul-hub.soul-vista{height:max(960px,100svh);min-height:960px;isolation:isolate;overflow:hidden;background:#070b1d}
-.soul-vista:before{content:'';position:absolute;inset:0;background:url('assets/soul-vista.webp') center/cover;z-index:-2}
+.soul-vista:before{content:none}
 .soul-vista:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#060b1b8c,transparent 33%,transparent 72%,#060817dd);z-index:0}
-.soul-vista .sf-hub-effects{inset:0;opacity:1;mask-image:none;z-index:-1}
-.soul-vista .sf-nebula{background-image:url('assets/soul-vista.webp');inset:-1%;opacity:1;filter:brightness(calc(.65 + var(--sf-light)*.55))}
-.soul-vista .sf-environment[data-palette=indigo] .sf-nebula{filter:hue-rotate(-14deg) brightness(calc(.65 + var(--sf-light)*.55))}
-.soul-vista .sf-environment[data-palette=rose] .sf-nebula{filter:hue-rotate(24deg) brightness(calc(.65 + var(--sf-light)*.55))}
-.soul-vista .sf-atmosphere{background-image:url('assets/soul-vista.webp');mask-image:linear-gradient(transparent 50%,#000);opacity:.1}
-.soul-vista .sf-environment[data-atmosphere=radiant] .sf-atmosphere{opacity:.28}
-.soul-vista .sf-stars{opacity:.45;mask-image:linear-gradient(transparent 15%,#000 30%,#000 80%,transparent)}
+.soul-hub.soul-vista .sf-hub-effects{inset:0;opacity:1;mask-image:none;z-index:-1}
+/* The Forge environment owns the complete sky, including palette and atmosphere. */
+.soul-vista .sf-nebula{inset:-4%}
 .soul-vista .sf-companion{top:24%;right:7%;width:55px;height:55px;opacity:.7}
-.soul-vista .sf-geometry{top:auto;bottom:72px;height:100px;opacity:.13;mask-image:linear-gradient(transparent,#000 50%,transparent)}
+.soul-vista .sf-geometry{inset:0;width:100%;height:100%}
 .soul-vista .galaxy-orbits,.soul-vista .hub-nebula,.soul-vista .soul-identity{display:none!important}
 .soul-vista .hub-intro{top:116px;left:4%;right:auto;text-align:left;max-width:580px;z-index:4}
 .soul-vista .hub-intro>.world-kicker{font-size:10px;letter-spacing:.24em;color:#e4c698}
@@ -55,3 +51,4 @@ body[data-world=hub]{background:#070b1d}body[data-world=hub] .space,body[data-wo
 @media(max-width:600px){.soul-hub.soul-vista{height:max(1150px,100svh);min-height:1150px}.soul-vista .u-hub-story{top:217px;gap:0 18px}.soul-vista .u-hub-story>span{width:100%;min-height:28px;text-align:left}.soul-vista:not(.list-mode) .galaxy-map,.soul-vista:not(.list-mode):has(.realm-detail.open) .galaxy-map{inset:350px 0 335px}}
 @media(min-width:601px) and (max-width:1000px){.soul-hub.soul-vista{height:max(1040px,100svh);min-height:1040px}.soul-vista:not(.list-mode) .galaxy-map,.soul-vista:not(.list-mode):has(.realm-detail.open) .galaxy-map{inset:290px 4% 330px}.soul-vista .u-hub-story{top:125px;max-width:220px;gap:0 14px}.soul-vista .u-hub-story small{display:none}}
 @media(min-width:1800px){.soul-vista:not(.list-mode) .realm-journey{--y:42%!important}}
+

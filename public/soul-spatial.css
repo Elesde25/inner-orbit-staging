@@ -1,14 +1,11 @@
 /* The Sanctuary: 2.5D planes, bounded camera and real destination controls. */
 .soul-hub.soul-vista{height:max(1060px,100svh);min-height:1060px;--look-x:0px;--look-y:0px;background:#120924}
-.soul-vista:before{inset:-3%;background-image:url('assets/soul-sanctuary.webp');transform:translate3d(calc(var(--look-x)*.2),calc(var(--look-y)*.18),0);transition:transform .85s cubic-bezier(.2,.7,.2,1)}
 .soul-vista:after{background:linear-gradient(#08071a88,transparent 29%,transparent 70%,#0b071bd9)}
-.soul-vista .sf-nebula{background-image:url('assets/soul-sanctuary.webp');filter:brightness(calc(.95 + var(--sf-light)*.22));transform:translate3d(calc(var(--look-x)*.32),calc(var(--look-y)*.25),0) scale(1.04);transition:transform .85s cubic-bezier(.2,.7,.2,1)}
-.soul-vista .sf-environment[data-palette=indigo] .sf-nebula{filter:hue-rotate(-16deg) brightness(1.1)}
-.soul-vista .sf-environment[data-palette=rose] .sf-nebula{filter:hue-rotate(23deg) brightness(1.1)}
-.soul-vista .sf-atmosphere{background-image:url('assets/soul-sanctuary.webp');opacity:.12}.soul-vista .sf-stars{opacity:.23}.soul-vista .sf-geometry{display:none}
+.soul-vista .sf-nebula{transform:translate3d(calc(var(--look-x)*.32),calc(var(--look-y)*.25),0) scale(1.04);transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.soul-vista .sf-geometry{display:block}
 .soul-depth{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}.depth-haze{position:absolute;inset:0;background:radial-gradient(ellipse at 15% 53%,#a232ef26,transparent 30%),radial-gradient(ellipse at 80% 57%,#6d43d92b,transparent 30%);transform:translate3d(calc(var(--look-x)*.55),calc(var(--look-y)*.4),0);transition:transform .9s}
 .depth-horizon{position:absolute;left:5%;right:5%;bottom:90px;height:250px;background:radial-gradient(ellipse at 50% 60%,#ffcb7833,transparent 65%);transform:translate3d(calc(var(--look-x)*.7),calc(var(--look-y)*.5),0);transition:transform .8s}
-.depth-foreground{position:absolute;inset:70% -6% -8%;background:url('assets/soul-sanctuary.webp') center bottom/100% auto;mask-image:linear-gradient(transparent,#000 65%);transform:translate3d(calc(var(--look-x)*1.15),calc(var(--look-y)*.8),0);transition:transform .7s}
+.depth-foreground{display:none}
 .soul-vista .hub-intro,.soul-vista .u-hub-story{padding:0 10px;text-shadow:0 2px 12px #0b0618}.soul-vista .hub-intro p{color:#e0d5ed}
 .soul-vista:not(.list-mode) .galaxy-map,.soul-vista:not(.list-mode):has(.realm-detail.open) .galaxy-map{inset:265px 5% 410px;cursor:grab;touch-action:pan-y}
 .soul-vista .galaxy-map{perspective:1250px;perspective-origin:center 44%}
@@ -52,3 +49,4 @@
 .soul-vista[data-motion=false] .realm-detail{animation:none!important}
 
 @media(max-width:600px){.soul-camera-controls{top:300px}.soul-look-handle{top:308px}}
+
