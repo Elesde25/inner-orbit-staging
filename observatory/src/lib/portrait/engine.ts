@@ -134,7 +134,7 @@ function whyHouse(c: Ctx, n: number): string {
       { label: "House", value: houseTheme(n) },
       { label: "Cusp", value: `${SIGNS[Math.floor(c.chart.cusps[n - 1] / 30) % 12].glyph} ${SIGNS[Math.floor(c.chart.cusps[n - 1] / 30) % 12].name}` },
       { label: "Bodies inside", value: inHouse.length ? inHouse.join(", ") : "none" },
-      { label: "House system", value: c.chart.houseSystem === "placidus" ? "Placidus" : "Equal houses (high-latitude fallback)" },
+      { label: "House system", value: c.chart.houseSystem === "placidus" ? "Placidus" : c.chart.houseSystem === "whole-sign" ? "Whole Sign" : c.chart.houseNote ? "Equal houses (high-latitude fallback)" : "Equal houses" },
     ],
     tradition: HOUSE_INFO[n - 1].discover,
     caveat: c.housesFirm ? undefined : "House placements are approximate here (unknown time or a high-latitude fallback).",
@@ -183,7 +183,7 @@ function whyRuler(c: Ctx): string | null {
       { label: "Ruler’s placement", value: `${r.signName} ${r.degText}${c.housesFirm ? ` · House ${r.house}` : ""}` },
     ],
     tradition: "The planet that rules the Rising sign is called the chart ruler — traditionally a steward for the whole chart and a thread connecting your outward approach to the rest of your life.",
-    caveat: c.chart.houseSystem === "equal" ? "House placement is approximate (high-latitude fallback)." : undefined,
+    caveat: c.chart.houseNote ? "House placement is approximate (high-latitude fallback)." : undefined,
     firmness: "firm",
     selection: { kind: "planet", index: r.index }, spotlight: { planets: [r.index], aspects: [] },
   };
@@ -317,7 +317,7 @@ function houseSentence(c: Ctx, id: string): { text: string; why: string[] } | nu
     if (!frames) return null;
     t = fmt(frames[h % 2], { ord: ORDINAL[h - 1], arena: HOUSE_ARENA[h - 1] });
   }
-  if (c.chart.houseSystem === "equal") t += " (Houses here use a simplified equal-house fallback because of your birthplace’s latitude, so treat this placement as approximate.)";
+  if (c.chart.houseNote) t += " (Houses here use a simplified equal-house fallback because of your birthplace’s latitude, so treat this placement as approximate.)";
   return { text: t, why: [whyPlanet(c, id), whyHouse(c, h)] };
 }
 
@@ -506,7 +506,7 @@ function chRising(c: Ctx): PortraitChapter {
     const rp = r.placement, wr = whyRuler(c)!;
     const trad = r.traditionalId ? ` (older astrology gave ${SIGNS[si].name} a traditional ruler too: ${cap(r.traditionalId)}, which is worth keeping in the background)` : "";
     let t = `Astrology also gives every sign a ruling planet, and the ruler of your Rising sign is called your chart ruler — a kind of steward for the whole chart. For ${SIGNS[si].name} that is ${rp.name}${trad}, and yours sits in ${rp.signName}`;
-    t += c.housesFirm ? `, in your ${ORDINAL[rp.house - 1]} house. Because the steward lives in the house of ${HOUSE_ARENA[rp.house - 1]}, the story of your life tends to keep returning there: it is where your approach to the world finds something to do.` : `. ${c.chart.houseSystem === "equal" ? "Its house is approximate because of the equal-house fallback at your latitude." : ""}`;
+    t += c.housesFirm ? `, in your ${ORDINAL[rp.house - 1]} house. Because the steward lives in the house of ${HOUSE_ARENA[rp.house - 1]}, the story of your life tends to keep returning there: it is where your approach to the world finds something to do.` : `. ${c.chart.houseNote ? "Its house is approximate because of the equal-house fallback at your latitude." : ""}`;
     t += ` ${rp.name} in ${rp.signName} also colors the style — ${SIGN_MICRO[rp.sign].adj} — in which that approach tends to be carried out.`;
     if (rp.id === "sun") t += " Since your chart ruler is the Sun itself, your identity and your outward approach are unusually closely linked.";
     else if (rp.id === "moon") t += " Since your chart ruler is the Moon, your emotional life is tied closely to how you meet the world: your mood travels with you more visibly than you might think.";
@@ -829,7 +829,7 @@ function chPatterns(c: Ctx): PortraitChapter {
       : h.below >= 7 ? `${h.below} of your ten bodies sit below the horizon (houses 1–6), the half traditionally linked with the personal and private side of life. You may be more self-contained and inwardly driven than you look from the outside.`
       : h.east >= 7 ? `${h.east} of your ten bodies sit in the eastern half of the chart (houses 10–3), which tradition links with self-starting — a sense that you shape events more than you wait for them.`
       : h.west >= 7 ? `${h.west} of your ten bodies sit in the western half of the chart (houses 4–9), which tradition links with a relational orientation: other people’s needs and circumstances play a large part in how things unfold for you.` : "";
-    if (lean) B.push(block("p", lean, [whyPattern(c, "hemisphere", "Hemisphere emphasis", "7+ of 10 bodies in one half of the chart (counted by house).", [], [], "Halves of the chart are read as broad orientation, not fate.", null, c.chart.houseSystem === "equal" ? "Approximate: equal-house fallback." : undefined)]));
+    if (lean) B.push(block("p", lean, [whyPattern(c, "hemisphere", "Hemisphere emphasis", "7+ of 10 bodies in one half of the chart (counted by house).", [], [], "Halves of the chart are read as broad orientation, not fate.", null, c.chart.houseNote ? "Approximate: equal-house fallback." : undefined)]));
   }
   if (m.angular.length) {
     const t = m.angular.map((g) => `${c.p(g.id).name} (${orbText(g.orb)} from your ${g.angle === "ASC" ? "Ascendant" : "Midheaven"})`);
@@ -980,7 +980,7 @@ function buildAccuracy(c: Ctx): PortraitAccuracy {
     unavailable.push("Rising sign (Ascendant)", "House placements", "Chart ruler", "Exact Moon degree and aspects to the Moon");
     if (r.uncertainBodies.length) unavailable.push(`Confirmed sign for ${r.uncertainBodies.map((i) => c.m.placements[i].name).join(", ")} (it changed sign during the birth day)`);
   } else {
-    lines.push(`Houses use the ${r.houseSystem === "placidus" ? "Placidus" : "equal-house"} system.`);
+    lines.push(`Houses use the ${r.houseSystem === "placidus" ? "Placidus" : r.houseSystem === "whole-sign" ? "Whole Sign" : "Equal"} system.`);
   }
   if (r.houseNote) lines.push(r.houseNote);
   r.timeNotes.forEach((n) => lines.push(n));

@@ -49,7 +49,7 @@ export interface PortraitAccuracy {
   timeKnown: boolean;
   ephemerisName: string;
   ephemerisVerified: boolean;
-  houseSystem: "placidus" | "equal";
+  houseSystem: "placidus" | "equal" | "whole-sign";
   /** plain-language statements, most important first */
   lines: string[];
   /** parts of the reading that cannot be reliably determined */

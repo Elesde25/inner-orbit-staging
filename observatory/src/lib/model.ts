@@ -258,7 +258,7 @@ export function validateChart(chart: ChartData): string[] {
 }
 
 export const HOUSE_SYSTEM_NOTE =
-  "Houses use the Placidus system: cusps are derived from the division of diurnal and nocturnal arcs, so house sizes vary with latitude. Near the poles an equal-house fallback keeps the wheel readable.";
+  "Houses follow the selected Placidus, Equal, or Whole Sign method. Placidus uses Equal houses at high latitudes where its cusps cannot be calculated.";
 
 export const EPHEMERIS_NOTE =
   "Demonstration ephemeris: longitudes, separations, and derived geometry come from the bundled calculator and the birth data supplied. Interpretations are traditional symbolic language for reflection — not scientific measurement or prediction.";
@@ -319,7 +319,7 @@ export interface ChartReliability {
   /** Rising sign + houses + chart ruler are confirmed only with a known birth time */
   angles: boolean;
   houses: boolean;
-  houseSystem: "placidus" | "equal";
+  houseSystem: "placidus" | "equal" | "whole-sign";
   houseNote?: string;
   timeNotes: string[];
   uncertainBodies: number[];
@@ -363,7 +363,7 @@ const natureOf = (t: AspectLine["type"]): ModelAspect["nature"] =>
 export function normalizeChart(chart: ChartData): ChartModel {
   const issues: string[] = [];
   const uncertainBodies: number[] = [];
-  const houseFirm = chart.timeKnown && chart.houseSystem === "placidus";
+  const houseFirm = chart.timeKnown && !chart.houseNote;
 
   const placements: Placement[] = chart.planets.map((p: PlanetView) => {
     if (!Number.isFinite(p.lon)) issues.push(`${p.name}: position unavailable`);

@@ -215,6 +215,7 @@ try {
   assert(cityOption, 'Live city lookup did not offer Timbuktu.');
   await evaluate(`([...document.querySelectorAll('#birthplace-list [role="option"]')].find(item => item.textContent.includes('Timbuktu'))).click()`);
   assert.equal(await evaluate(`document.querySelector('input[aria-label="Place of birth"]').value.includes('Timbuktu')`), true);
+  await evaluate(`(() => { const field = document.querySelector('#birth-house-system'); field.value = 'whole-sign'; field.dispatchEvent(new Event('change', { bubbles: true })); return true })()`);
   await evaluate(`(() => { const field = document.querySelector('#birth-name'); const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; setter.call(field, 'Maya'); field.dispatchEvent(new Event('input', { bubbles: true })); return true })()`);
   await evaluate(`([...document.querySelectorAll('button')].find(item => item.textContent === 'Begin the casting')).click()`);
   let liveChartReady = false;
@@ -236,6 +237,8 @@ try {
   const liveExport = JSON.parse(await readFile(join(downloadDir, liveFile), 'utf8'));
   assert(liveExport.sourceInput.placeId.startsWith('geonames-'), `Unexpected city ID: ${liveExport.sourceInput.placeId}`);
   assert(liveExport.chart.placeLabel.includes('Timbuktu'));
+  assert.equal(liveExport.sourceInput.houseSystem, 'whole-sign');
+  assert.equal(liveExport.chart.houseSystem, 'whole-sign');
   assert.equal(liveExport.sourceInput.name, 'Maya');
   await evaluate(`([...document.querySelectorAll('label')].find(item => item.textContent.includes('Omit name from downloaded file')).querySelector('input')).click()`);
   await rm(join(downloadDir, liveFile));
@@ -252,8 +255,25 @@ try {
   assert.equal(namelessExport.chart.name, '');
   assert.equal(JSON.stringify(namelessExport).includes('Maya'), false);
   assert.equal(namelessExport.sourceInput.placeId, liveExport.sourceInput.placeId);
+  await evaluate(`([...document.querySelectorAll('button')].find(item => item.textContent.includes('New chart'))).click()`);
+  await upload(JSON.stringify(namelessExport));
+  let wholeSignReady = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    wholeSignReady = await evaluate(`[...document.querySelectorAll('button')].some(item => item.textContent === 'Open imported chart')`);
+    if (wholeSignReady) break;
+    await pause(100);
+  }
+  assert(wholeSignReady, 'Whole Sign chart import did not reach review.');
+  await evaluate(`([...document.querySelectorAll('button')].find(item => item.textContent === 'Open imported chart')).click()`);
+  let wholeSignOpened = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    wholeSignOpened = await evaluate(`document.body.textContent.includes('Houses · Whole Sign')`);
+    if (wholeSignOpened) break;
+    await pause(100);
+  }
+  assert(wholeSignOpened, 'Whole Sign import did not reopen its house method.');
   socket.close();
-  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove-reload passed', import: 'tamper-reject-review-open and dynamic-place passed', cityLookup: 'offline GeoNames selection and export passed', nameOmission: 'download passed' }) + '\n');
+  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove-reload passed', import: 'tamper-reject-review-open and dynamic-place passed', cityLookup: 'offline GeoNames selection and export passed', nameOmission: 'download passed', houseSystem: 'Whole Sign cast-export-import passed' }) + '\n');
 } finally {
   chrome.kill();
   server.close();

@@ -34,7 +34,8 @@ export function parseChartTransfer(raw: string, calculate: (input: ChartInput) =
       || typeof input.lat !== "number" || !Number.isFinite(input.lat)
       || typeof input.lon !== "number" || !Number.isFinite(input.lon)
       || (input.tz !== null && (typeof input.tz !== "string" || input.tz.length > 64))
-      || typeof input.tzOffset !== "number" || !Number.isFinite(input.tzOffset)) {
+      || typeof input.tzOffset !== "number" || !Number.isFinite(input.tzOffset)
+      || (input.houseSystem !== undefined && !["placidus", "equal", "whole-sign"].includes(input.houseSystem))) {
     throw new Error("Chart birth inputs are incomplete or invalid.");
   }
   const source = parsed.chart as Partial<ChartData> | undefined;

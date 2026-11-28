@@ -26,7 +26,8 @@ function isSavedChart(value: unknown): value is SavedChart {
     && typeof input.lat === "number" && Number.isFinite(input.lat)
     && typeof input.lon === "number" && Number.isFinite(input.lon)
     && (input.tz === null || typeof input.tz === "string")
-    && typeof input.tzOffset === "number" && Number.isFinite(input.tzOffset);
+    && typeof input.tzOffset === "number" && Number.isFinite(input.tzOffset)
+    && (input.houseSystem === undefined || ["placidus", "equal", "whole-sign"].includes(input.houseSystem));
 }
 
 export function loadSavedCharts(storage: Storage): SavedChart[] {

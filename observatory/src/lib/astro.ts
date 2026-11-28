@@ -223,11 +223,11 @@ export interface ChartData {
   mcLon: number;
   /** cusp longitudes in house-number order (index 0 = cusp of house 1) */
   cusps: number[];
-  /** cusp longitudes ordered by sky position (RA increasing); index i opens house skyOrder[i]+1 */
+  /** cusp longitudes ordered by ecliptic longitude; index i opens house i+1 */
   cuspSky: number[];
   aspects: AspectLine[];
   /** which house system actually produced the cusps */
-  houseSystem: "placidus" | "equal";
+  houseSystem: "placidus" | "equal" | "whole-sign";
   /** why a fallback was used (high latitude etc.), if it was */
   houseNote?: string;
   /** DST / timezone observations made while converting local time to UTC */
@@ -248,6 +248,7 @@ export interface ChartInput {
   lon: number;
   tz: string | null;
   tzOffset: number;
+  houseSystem?: "placidus" | "equal" | "whole-sign";
 }
 
 const BODY_OF: Record<string, Astro.Body> = {
@@ -288,6 +289,7 @@ export function validateChartInput(input: ChartInput): string | null {
   if (!Number.isFinite(input.lat) || Math.abs(input.lat) > 89.9) return "Latitude must be between −89.9° and 89.9°.";
   if (!Number.isFinite(input.lon) || Math.abs(input.lon) > 180) return "Longitude must be between −180° and 180°.";
   if (!Number.isFinite(input.tzOffset) || Math.abs(input.tzOffset) > 14) return "UTC offset must be between −14 and +14 hours.";
+  if (input.houseSystem !== undefined && !["placidus", "equal", "whole-sign"].includes(input.houseSystem)) return "Choose a supported house system.";
   return null;
 }
 
@@ -338,15 +340,17 @@ export function computeChart(input: ChartInput): ChartData {
   const mcLon = lonOfRa(ramc, eps);
   const icLon = lonOfRa(ramc + 180, eps);
   const polar = Math.abs(input.lat) > 66.5;
+  const requestedHouseSystem = input.houseSystem ?? "placidus";
+  const houseSystem = requestedHouseSystem === "placidus" && polar ? "equal" : requestedHouseSystem;
 
   const ascLon = ascendantOf(ramc, input.lat, eps);
   const dscLon = norm360(ascLon + 180);
   let houseNote: string | undefined;
-  if (polar) houseNote = `At ${Math.abs(input.lat).toFixed(1)}° latitude Placidus houses cannot be calculated, so equal houses measured from the Ascendant were used instead. Planet signs are unaffected, but house placements are a simplified approximation.`;
+  if (polar && requestedHouseSystem === "placidus") houseNote = `At ${Math.abs(input.lat).toFixed(1)}° latitude Placidus houses cannot be calculated, so equal houses measured from the Ascendant were used instead. Planet signs are unaffected, but house placements are a simplified approximation.`;
 
-  /* cusp longitudes in house-number order; Placidus (equal-houses fallback at the poles) */
-  const cusps: number[] = polar
-    ? Array.from({ length: 12 }, (_, i) => norm360(ascLon + i * 30))
+  /* cusp longitudes in house-number order; Placidus falls back to Equal at high latitudes */
+  const cusps: number[] = houseSystem !== "placidus"
+    ? Array.from({ length: 12 }, (_, i) => norm360((houseSystem === "whole-sign" ? Math.floor(ascLon / 30) * 30 : ascLon) + i * 30))
     : (() => {
         const l11 = lonOfRa(placidusRa(ramc, input.lat, eps, 1 / 3, false), eps);
         const l12 = lonOfRa(placidusRa(ramc, input.lat, eps, 2 / 3, false), eps);
@@ -361,9 +365,8 @@ export function computeChart(input: ChartInput): ChartData {
       })();
 
   /*
-   * Houses are numbered in the order their cusps rise over the eastern horizon,
-   * which is the direction of increasing RA — so cusps in house order 1..12 are
-   * already in sky order. Cusp k → cusp k+1 spans house k.
+   * Cusp longitudes advance around the ecliptic in house order.
+   * Cusp k → cusp k+1 spans house k.
    */
   const cuspSky = cusps;
 
@@ -455,7 +458,7 @@ export function computeChart(input: ChartInput): ChartData {
     cusps,
     cuspSky,
     aspects,
-    houseSystem: polar ? "equal" : "placidus",
+    houseSystem,
     houseNote,
     timeNotes,
     latitude: input.lat,

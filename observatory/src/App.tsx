@@ -39,7 +39,7 @@ function capitalizeNameInitial(value: string) {
 const CAST_STEPS = [
   "Aligning to the local meridian",
   "Computing planetary longitudes",
-  "Casting the twelve houses · Placidus",
+  "Casting the twelve houses",
   "Drawing the aspects",
   "Illuminating the wheel",
 ];
@@ -115,6 +115,7 @@ function Brand() {
 interface FormState {
   name: string; date: string; time: string; timeKnown: boolean;
   lat: string; lon: string; tzOffset: string;
+  houseSystem: "placidus" | "equal" | "whole-sign";
 }
 
 /* Type-ahead birthplace search over the offline gazetteer. Coordinates and
@@ -227,7 +228,7 @@ function FormStage({ onCast, onDemo, saved, onOpenSaved, onRemoveSaved, onImport
   };
   const [f, setF] = useState<FormState>({
     name: "", date: "1994-06-21", time: "14:32", timeKnown: true,
-    lat: "", lon: "", tzOffset: "0",
+    lat: "", lon: "", tzOffset: "0", houseSystem: "placidus",
   });
   const set = (k: keyof FormState, v: string | boolean) => setF((p) => ({ ...p, [k]: v }));
   const [city, setCity] = useState<City | null>(() => searchCities("london")[0] ?? null);
@@ -240,6 +241,7 @@ function FormStage({ onCast, onDemo, saved, onOpenSaved, onRemoveSaved, onImport
     lon: manual ? parseFloat(f.lon) : city?.lon ?? NaN,
     tz: manual ? null : city?.tz ?? null,
     tzOffset: manual ? parseFloat(f.tzOffset || "0") : 0,
+    houseSystem: f.houseSystem,
   });
   const ready = f.date.length === 10 && (!f.timeKnown || f.time.length === 5) && (manual ? coordsOk : city !== null);
   const problem = ready ? validateChartInput(buildInput()) : null;
@@ -309,6 +311,15 @@ function FormStage({ onCast, onDemo, saved, onOpenSaved, onRemoveSaved, onImport
               </>
             )}
           </div>
+          <div className="mt-4">
+            <label htmlFor="birth-house-system" className="label-caps mb-1.5 block">House system</label>
+            <select id="birth-house-system" className="field" value={f.houseSystem} onChange={(event) => set("houseSystem", event.target.value)}>
+              <option value="placidus">Placidus</option>
+              <option value="equal">Equal from Ascendant</option>
+              <option value="whole-sign">Whole Sign</option>
+            </select>
+            <p className="mt-1 text-[11px] font-light text-ink-500">Placidus uses Equal houses at high latitudes. Planet signs stay the same across house systems.</p>
+          </div>
           <label className="group mt-4 flex cursor-pointer select-none items-center gap-2.5">
             <span className={cn("relative h-[18px] w-[32px] rounded-full border transition-colors",
               f.timeKnown ? "border-gold-400 bg-gold-500/80" : "border-gold-700/60 bg-void-700")}>
@@ -338,7 +349,7 @@ function FormStage({ onCast, onDemo, saved, onOpenSaved, onRemoveSaved, onImport
             </div>
           </div>
           <p className="mt-4 text-center text-[11px] font-light leading-relaxed text-ink-500">
-            Astronomy Engine calculations · Placidus houses (Equal at high latitudes) · DST-aware local time. Birth inputs are remembered on this browser.
+            Astronomy Engine calculations · Placidus, Equal, or Whole Sign houses · DST-aware local time. Birth inputs are remembered on this browser.
           </p>
           {saved.length > 0 && <section className="hair-t mt-6 pt-5" aria-label="Saved charts on this browser">
             <h3 className="font-display text-[19px] text-ink-100">Saved charts</h3>
@@ -1098,7 +1109,7 @@ export default function App() {
             <div className="shrink-0 border-t border-gold-700/20 px-3.5 py-2.5">
               <DepthToggle depth={prefs.depth} onChange={(d) => setPrefs((p) => ({ ...p, depth: d }))} />
               <p className="mt-1.5 text-[10px] font-light leading-snug text-ink-500">
-                Houses · Placidus <G term="House cusp" /> · Discover keeps it plain, Depth adds the traditional terms.
+                Houses · {chart.houseSystem === "whole-sign" ? "Whole Sign" : chart.houseSystem === "equal" ? "Equal" : "Placidus"} <G term="House cusp" /> · Discover keeps it plain, Depth adds the traditional terms.
               </p>
             </div>
           </aside>
