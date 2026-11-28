@@ -269,6 +269,11 @@ const BODY_OF: Record<string, Astro.Body> = {
 const geoEcliptic = (id: string, date: Date) =>
   Astro.Ecliptic(Astro.GeoVector(BODY_OF[id], date, false));
 
+export function returnBodyLongitude(body: "sun" | "moon", utcMs: number): number {
+  if (!Number.isFinite(utcMs)) throw new Error("Choose a valid return date.");
+  return norm360(geoEcliptic(body, new Date(utcMs)).elon);
+}
+
 /** Wall-clock parts of a UTC instant in an IANA zone (used to sanity-check DST conversions). */
 function wallParts(utc: number, tz: string) {
   const parts = new Intl.DateTimeFormat("en-GB", {

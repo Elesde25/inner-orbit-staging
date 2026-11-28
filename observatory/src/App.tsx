@@ -4,6 +4,7 @@ import Chart2D from "./components/Chart2D";
 import ConnectionPlacementShare from "./components/ConnectionPlacementShare";
 import SavedChartComparison from "./components/SavedChartComparison";
 import AnnualProfection from "./components/AnnualProfection";
+import ReturnMoments from "./components/ReturnMoments";
 import TransitExplorer from "./components/TransitExplorer";
 import CosmicBackdrop from "./components/CosmicBackdrop";
 import {
@@ -1067,6 +1068,7 @@ export default function App() {
                     onReadPortrait={openPortrait} portraitProgress={portraitPct} />
                   <DataBadge isDemo={isDemo} note={demoNote} />
                   <AnnualProfection chart={chart} input={currentInput} demo={isDemo} />
+                  <ReturnMoments chart={chart} input={currentInput} demo={isDemo} />
                   <SavedChartComparison chart={chart} input={currentInput} saved={savedCharts} />
                   {!isDemo && <ConnectionPlacementShare placements={chart.planets.map((planet) => ({ name: planet.name, longitude: planet.lon }))} />}
                 </div>
