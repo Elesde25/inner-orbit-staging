@@ -170,6 +170,13 @@ These requests do not block work on other checklist items. Keep each milestone u
 - Approve first-party aggregate analytics, retention, consent requirements, recognized-revenue accounting, and visitor/session denominators.
 - Evidence: [IO-035 proposal](io-035-sponsorship-advertising.md). No live sponsor, placement, tracking, or revenue exists.
 
+## IO-036 — Expert Astrology Expansion
+
+- Approve the advanced method set and presentation priorities before exposing more calculated chart types.
+- Arrange independent astrology and astronomical calculation review for new house systems, timing techniques, and reference fixtures.
+- Confirm acceptable high-latitude behavior, unknown-time limitations, export format, and professional-use claims.
+- Evidence: [IO-036 checkpoint](io-036-expert-astrology.md). The chart export is a local data snapshot; professional verification remains open.
+
 ## IO-019 — Threads of Unity
 
 - Review the comparative framing of Vedānta schools, Lurianic Kabbalah, Rastafari, and Neoplatonism. Confirm the distinctions and primary-text references are suitable.

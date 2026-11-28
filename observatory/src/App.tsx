@@ -707,6 +707,25 @@ export default function App() {
     sceneRef.current?.hideChart();
   }, []);
 
+  const downloadChart = useCallback(() => {
+    if (!chart) return;
+    const data = {
+      schema: "inner-orbit.observatory-chart",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      demo: isDemo,
+      chart,
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `inner-orbit-chart-${new Date(chart.utcMs).toISOString().slice(0, 10)}.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }, [chart, isDemo]);
+
   /* ------- Cosmic Portrait: expanded reading mode ------- */
 
   const openPortrait = useCallback(() => {
@@ -801,8 +820,10 @@ export default function App() {
                 {!tourDone || tourStep >= 0 ? null : null}
                 <button className="btn-ghost active" onClick={openPortrait}>✦ Cosmic Portrait</button>
                 <button className="btn-ghost" onClick={startTour}>{I.play} {tourDone ? "Replay tour" : "Guided tour"}</button>
+                <button className="btn-ghost" onClick={downloadChart}>Download chart data</button>
                 <button className="btn-ghost" onClick={reset}>{I.refresh} New chart</button><button className="btn-ghost" onClick={() => { try { localStorage.removeItem("inner-orbit:imported-birth:v1"); localStorage.removeItem("inner-orbit-natal-input"); } catch {} reset(); }}>Forget birth inputs</button>
               </div>
+              <p className="mt-1.5 text-[10px] font-light text-ink-500">Download includes birth details and stays on your device.</p>
             </div>
           </div>
 

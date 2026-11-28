@@ -1,0 +1,21 @@
+# IO-036 — Expert Astrology Expansion
+
+Updated November 27, 2026. Status: in progress; milestone remains unchecked.
+
+## Existing boundary
+
+The active Observatory is the imported app in `observatory/`, served at `/observatory/` and embedded from the Soul Hub. Its chart engine supports Placidus with an Equal House fallback and discloses time and latitude limitations. The older `public/natal.js` chart is not the active Observatory route. Advanced methods need independent reference checks before professional-use claims.
+
+## Chart export checkpoint
+
+The active chart now offers **Download chart data**. A user click creates a local JSON file with a versioned schema, export time, and the currently displayed calculated chart. The file includes name, birth moment, place, planet positions, houses, aspects, and method notes. The filename uses only the UTC birth date, not the person's name. The page states that the download contains birth details and stays on the user's device. No upload or account write occurs.
+
+The JSON is a transparent data snapshot, not a standardized chart interchange format. Import, multiple saved charts, redaction choices, and professional verification remain open. Demo charts can also be downloaded and retain their demo source context in the exported chart data.
+
+## Verification
+
+`npm run chart:build` compiled the active Observatory and updated `public/observatory/index.html`. `npm run build` and `git diff --check` passed. A browser click and downloaded-file inspection remain the next check before treating the export control as verified.
+
+## Next checkpoint
+
+Exercise the download in desktop and mobile browsers and inspect the JSON against the displayed chart. Then add chart collections and a safe import path. Expanded house controls, synastry and composite charts, progressions, returns, profections, astrocartography, minor bodies, fixed stars, harmonics, dignities, aspect/orb controls, and independent professional review remain open. Keep IO-036 unchecked.
