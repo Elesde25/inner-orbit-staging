@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Chart2D from "./components/Chart2D";
 import ConnectionPlacementShare from "./components/ConnectionPlacementShare";
 import SavedChartComparison from "./components/SavedChartComparison";
+import AnnualProfection from "./components/AnnualProfection";
 import TransitExplorer from "./components/TransitExplorer";
 import CosmicBackdrop from "./components/CosmicBackdrop";
 import {
@@ -1065,6 +1066,7 @@ export default function App() {
                   <Blueprint chart={chart} onSelect={(s) => applySelection(s, s.kind === "aspect" ? "aspects" : "reading")} onBegin={startTour}
                     onReadPortrait={openPortrait} portraitProgress={portraitPct} />
                   <DataBadge isDemo={isDemo} note={demoNote} />
+                  <AnnualProfection chart={chart} input={currentInput} demo={isDemo} />
                   <SavedChartComparison chart={chart} input={currentInput} saved={savedCharts} />
                   {!isDemo && <ConnectionPlacementShare placements={chart.planets.map((planet) => ({ name: planet.name, longitude: planet.lon }))} />}
                 </div>

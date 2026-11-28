@@ -283,9 +283,18 @@ try {
     await pause(100);
   }
   assert(localComparisonReady, 'Saved-chart synastry and composite comparison did not render.');
+  await evaluate(`([...document.querySelectorAll('summary')].find(item => item.textContent.includes('Annual profection'))).click()`);
+  await evaluate(`(() => { const field = document.querySelector('#profection-date'); const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; setter.call(field, '2018-06-21'); field.dispatchEvent(new Event('input', { bubbles: true })); field.dispatchEvent(new Event('change', { bubbles: true })); return true })()`);
+  let profectionReady = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    profectionReady = await evaluate(`document.querySelector('#profection-date')?.closest('details').textContent.includes('Age 24 · House 1')`);
+    if (profectionReady) break;
+    await pause(100);
+  }
+  assert(profectionReady, 'Annual profection did not advance to the first house at age 24.');
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), true);
   socket.close();
-  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove-reload passed', import: 'tamper-reject-review-open and dynamic-place passed', cityLookup: 'offline GeoNames selection and export passed', nameOmission: 'download passed', houseSystem: 'Whole Sign cast-export-import passed', comparison: 'saved-chart synastry and composite rendered' }) + '\n');
+  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove-reload passed', import: 'tamper-reject-review-open and dynamic-place passed', cityLookup: 'offline GeoNames selection and export passed', nameOmission: 'download passed', houseSystem: 'Whole Sign cast-export-import passed', comparison: 'saved-chart synastry and composite rendered', profection: 'age-24 cycle rendered' }) + '\n');
 } finally {
   chrome.kill();
   server.close();

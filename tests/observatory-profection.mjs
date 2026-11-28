@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import { annualProfection } from '../observatory/src/lib/profection.ts';
+
+const first = annualProfection('2000-06-21', '2000-06-21', 10);
+assert.deepEqual([first.age, first.house, first.sign, first.ruler], [0, 1, 0, 'Mars']);
+assert.equal(first.starts, '2000-06-21');
+assert.equal(first.ends, '2001-06-21');
+const beforeBirthday = annualProfection('2000-06-21', '2024-06-20', 10);
+assert.deepEqual([beforeBirthday.age, beforeBirthday.house], [23, 12]);
+const birthday = annualProfection('2000-06-21', '2024-06-21', 10);
+assert.deepEqual([birthday.age, birthday.house], [24, 1]);
+const aquarius = annualProfection('2000-06-21', '2010-06-21', 10);
+assert.deepEqual([aquarius.sign, aquarius.ruler], [10, 'Saturn']);
+const unknownTime = annualProfection('2000-06-21', '2010-06-21', null);
+assert.deepEqual([unknownTime.house, unknownTime.sign, unknownTime.ruler], [11, null, null]);
+const leap = annualProfection('2000-02-29', '2001-02-28', 10);
+assert.deepEqual([leap.age, leap.ends], [0, '2001-03-01']);
+assert.equal(annualProfection('2000-02-29', '2001-03-01', 10).age, 1);
+assert.throws(() => annualProfection('2000-06-21', '2000-06-20', 10), /on or after birth/);
+assert.throws(() => annualProfection('2000-06-21', '2026-02-30', 10), /existing calendar date/);
+console.log('Observatory annual profection birthdays, 12-year cycles, traditional rulers, and leap-day handling passed.');
