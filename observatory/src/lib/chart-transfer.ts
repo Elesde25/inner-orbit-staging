@@ -41,16 +41,29 @@ export function parseChartTransfer(raw: string, calculate: (input: ChartInput) =
   if (!source || typeof source !== "object" || Array.isArray(source)
       || typeof source.utcMs !== "number" || !Number.isFinite(source.utcMs)
       || typeof source.placeLabel !== "string" || source.placeLabel.length > 100
-      || !Array.isArray(source.planets) || source.planets.length !== 10) {
+      || !Array.isArray(source.planets) || source.planets.length !== 10
+      || !Array.isArray(source.cusps) || source.cusps.length !== 12
+      || !Array.isArray(source.aspects)) {
     throw new Error("Chart calculation data is incomplete.");
   }
   let chart: ChartData;
   try { chart = calculate(input as ChartInput); }
   catch { throw new Error("Chart birth inputs could not be recalculated."); }
-  if (chart.utcMs !== source.utcMs || chart.planets.some((planet, index) => {
+  if (chart.utcMs !== source.utcMs || chart.houseSystem !== source.houseSystem
+      || typeof source.ascLon !== "number" || Math.abs(chart.ascLon - source.ascLon) > 0.01
+      || typeof source.mcLon !== "number" || Math.abs(chart.mcLon - source.mcLon) > 0.01
+      || chart.cusps.some((cusp, index) => typeof source.cusps?.[index] !== "number" || Math.abs(cusp - source.cusps[index]) > 0.01)
+      || chart.aspects.length !== source.aspects.length
+      || chart.aspects.some((aspect, index) => {
+        const original = source.aspects?.[index];
+        return !original || original.a !== aspect.a || original.b !== aspect.b || original.type !== aspect.type
+          || typeof original.orb !== "number" || Math.abs(original.orb - aspect.orb) > 0.01;
+      })
+      || chart.planets.some((planet, index) => {
     const original = source.planets?.[index];
-    return !original || original.name !== planet.name || typeof original.lon !== "number"
-      || !Number.isFinite(original.lon) || Math.abs(original.lon - planet.lon) > 0.01;
+    return !original || original.name !== planet.name || original.house !== planet.house
+      || typeof original.lon !== "number" || !Number.isFinite(original.lon)
+      || Math.abs(original.lon - planet.lon) > 0.01;
   })) throw new Error("Chart data does not match its birth inputs.");
   chart.placeLabel = source.placeLabel;
   return { chart, input: input as ChartInput, demo: parsed.demo === true };

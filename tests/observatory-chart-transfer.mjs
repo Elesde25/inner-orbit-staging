@@ -4,7 +4,10 @@ import { CHART_TRANSFER_MAX_BYTES, createChartTransfer, parseChartTransfer } fro
 const input = { name: 'Maya', date: '1994-06-21', time: '14:32', timeKnown: true,
   placeId: 'london', lat: 51.5074, lon: -0.1278, tz: 'Europe/London', tzOffset: 0 };
 const chart = { name: 'Maya', utcMs: 772210320000, placeLabel: 'London, United Kingdom',
-  planets: Array.from({ length: 10 }, (_, index) => ({ name: `Planet ${index}`, lon: index * 30 })) };
+  houseSystem: 'placidus', ascLon: 12, mcLon: 280,
+  cusps: Array.from({ length: 12 }, (_, index) => index * 30 + 12),
+  aspects: [{ a: 0, b: 1, type: 'sextile', orb: 1.2 }],
+  planets: Array.from({ length: 10 }, (_, index) => ({ name: `Planet ${index}`, lon: index * 30, house: index + 1 })) };
 const calculate = () => ({ ...chart, placeLabel: 'recalculated place' });
 const exported = createChartTransfer(chart, input, true);
 const nameless = createChartTransfer(chart, input, false, true);
@@ -24,4 +27,7 @@ assert.throws(() => parseChartTransfer(JSON.stringify({ ...exported, schema: 'ot
 assert.throws(() => parseChartTransfer(JSON.stringify({ ...exported, sourceInput: undefined }), calculate), /birth inputs/);
 assert.throws(() => parseChartTransfer(JSON.stringify({ ...exported, chart: { ...chart, utcMs: chart.utcMs + 1 } }), calculate), /does not match/);
 assert.throws(() => parseChartTransfer(JSON.stringify({ ...exported, chart: { ...chart, planets: chart.planets.map((planet, index) => index ? planet : { ...planet, lon: 2 }) } }), calculate), /does not match/);
+assert.throws(() => parseChartTransfer(JSON.stringify({ ...exported, chart: { ...chart, cusps: chart.cusps.map((cusp, index) => index ? cusp : cusp + 2) } }), calculate), /does not match/);
+assert.throws(() => parseChartTransfer(JSON.stringify({ ...exported, chart: { ...chart, houseSystem: 'equal' } }), calculate), /does not match/);
+assert.throws(() => parseChartTransfer(JSON.stringify({ ...exported, chart: { ...chart, aspects: [{ ...chart.aspects[0], orb: 3 }] } }), calculate), /does not match/);
 console.log('Observatory chart transfer rejects malformed and inconsistent files.');
