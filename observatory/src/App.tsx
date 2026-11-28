@@ -344,7 +344,7 @@ function FormStage({ onCast, onDemo, saved, onOpenSaved, onRemoveSaved, onImport
             <h3 className="font-display text-[19px] text-ink-100">Saved charts</h3>
             <p className="mt-1 text-[11px] font-light text-ink-500">Private to this browser. Open or remove a saved birth input.</p>
             <ul className="mt-3 space-y-2">{saved.map((item) => <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-gold-700/25 p-2">
-              <span className="text-[12px] text-ink-300">{item.input.name || "Unnamed chart"} · {item.input.date}{item.demo ? " · Demo" : ""}</span>
+              <span className="text-[12px] text-ink-300">{item.input.name || "Unnamed chart"} · {item.input.date}{item.placeLabel ? ` · ${item.placeLabel}` : ""}{item.demo ? " · Demo" : ""}</span>
               <span className="flex gap-2"><button className="btn-ghost" onClick={() => onOpenSaved(item)}>Open</button><button className="btn-ghost" onClick={() => onRemoveSaved(item)}>Remove</button></span>
             </li>)}</ul>
           </section>}

@@ -150,8 +150,61 @@ try {
   await evaluate('([...document.querySelectorAll("button")].find(item => item.textContent.includes("Forget current birth inputs"))).click()');
   await evaluate(`window.confirm = () => true; document.querySelector('[aria-label="Saved charts on this browser"] li button:last-child').click()`);
   assert.equal(await evaluate(`document.querySelector('[aria-label="Saved charts on this browser"]')`), null);
+  await evaluate('([...document.querySelectorAll("button")].find(item => item.textContent === "Begin the casting")).click()');
+  let personalReady = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    personalReady = await evaluate('[...document.querySelectorAll("button")].some(item => item.textContent === "Download chart data")');
+    if (personalReady) break;
+    await pause(100);
+  }
+  assert(personalReady, 'Personal chart did not render.');
+  await rm(join(downloadDir, mobileFile));
+  await click();
+  let personalFile;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    personalFile = (await readdir(downloadDir)).find(name => name.endsWith('.json'));
+    if (personalFile) break;
+    await pause(100);
+  }
+  assert(personalFile, 'Personal chart JSON did not download.');
+  const personalExport = JSON.parse(await readFile(join(downloadDir, personalFile), 'utf8'));
+  assert.equal(personalExport.demo, false);
+  assert.equal(personalExport.sourceInput.placeId, 'london');
+  await evaluate('([...document.querySelectorAll("button")].find(item => item.textContent === "Save to this browser")).click()');
+  await command('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/observatory/?reload=1` });
+  let restored = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    restored = await evaluate('[...document.querySelectorAll("button")].some(item => item.textContent === "Download chart data")');
+    if (restored) break;
+    await pause(100);
+  }
+  assert(restored, 'Personal chart did not restore after reload.');
+  await evaluate('([...document.querySelectorAll("button")].find(item => item.textContent.includes("New chart"))).click()');
+  assert.equal(await evaluate(`!!document.querySelector('[aria-label="Saved charts on this browser"]')`), true);
+  const dynamicExport = { ...personalExport, sourceInput: { ...personalExport.sourceInput, placeId: 'geonames-test' }, chart: { ...personalExport.chart, placeLabel: 'Test City, Test Country' } };
+  await upload(JSON.stringify(dynamicExport));
+  let personalImportReady = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    personalImportReady = await evaluate('[...document.querySelectorAll("button")].some(item => item.textContent === "Open imported chart")');
+    if (personalImportReady) break;
+    await pause(100);
+  }
+  assert(personalImportReady, 'Personal chart import did not reach review.');
+  assert.equal(await evaluate(`document.querySelector('[aria-label="Import a chart file"]').textContent.includes('Test City, Test Country')`), true);
+  await evaluate('([...document.querySelectorAll("button")].find(item => item.textContent === "Open imported chart")).click()');
+  let personalImported = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    personalImported = await evaluate('[...document.querySelectorAll("button")].some(item => item.textContent === "Download chart data")');
+    if (personalImported) break;
+    await pause(100);
+  }
+  assert(personalImported, 'Personal chart did not open after import review.');
+  await evaluate('([...document.querySelectorAll("button")].find(item => item.textContent === "Save to this browser")).click()');
+  await evaluate('([...document.querySelectorAll("button")].find(item => item.textContent.includes("New chart"))).click()');
+  assert.equal(await evaluate(`document.querySelector('[aria-label="Saved charts on this browser"]').textContent.includes('Test City, Test Country')`), true);
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), true);
   socket.close();
-  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove passed', import: 'tamper-reject-review-open passed' }) + '\n');
+  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove-reload passed', import: 'tamper-reject-review-open and dynamic-place passed' }) + '\n');
 } finally {
   chrome.kill();
   server.close();
