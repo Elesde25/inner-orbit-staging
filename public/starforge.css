@@ -19,3 +19,30 @@
 .sf-geometry .sacred-golden-spiral{fill:none;stroke:#f1d29a;stroke-width:1.5;stroke-dasharray:3 6;opacity:.76}.sf-geometry .sacred-vesica circle,.sf-geometry .sacred-vesica path{stroke:#f1d29a;stroke-width:1.4;opacity:.68}
 
 .sf-geometry .sacred-golden-spiral{fill:none;stroke:#f1d29a;stroke-width:1.5;stroke-dasharray:3 6;opacity:.76}.sf-geometry .sacred-vesica circle,.sf-geometry .sacred-vesica path{stroke:#f1d29a;stroke-width:1.4;opacity:.68}
+
+
+/* One shared full-scene backdrop for the Galaxy Forge and Soul Hub. */
+.sf-galaxy-stage .sf-nebula,.sf-hub-environment .sf-nebula{background-image:url('assets/soul-sanctuary.webp')}
+
+/* Keep the result visible while mobile and tablet controls scroll beneath it. */
+@media(max-width:1000px){
+ .sf-workbench{display:block}
+ .sf-preview-column{position:sticky;top:76px;z-index:10;background:#130b22;border-radius:18px;margin-bottom:14px;box-shadow:0 12px 30px #090413aa}
+ .sf-preview-column .sf-stage{height:clamp(150px,30svh,280px);min-height:0;border-radius:18px}
+ .sf-preview-meta{padding:8px 10px;font-size:10px}
+ .sf-preview-meta>span:last-child{display:none}
+ .sf-stage-inscription{display:none}
+ .sf-character-stage{inset:8px 12% 42px}
+ .sf-stage-caption{bottom:8px}
+ .sf-stage-caption>span,.sf-stage-caption small{display:none}
+ .sf-stage-caption>strong{font-size:20px;margin:0}
+ .sf-galaxy-center{height:65%;top:46%}
+ .sf-destination-map{display:none}
+ .sf-pedestal{bottom:40px;height:14px}
+ .sf-controls{scroll-margin-top:calc(30svh + 120px)}
+}
+@media(max-width:1000px) and (max-height:500px){
+ .sf-preview-column{top:60px}
+ .sf-preview-column .sf-stage{height:120px}
+ .sf-preview-meta{display:none}
+}
