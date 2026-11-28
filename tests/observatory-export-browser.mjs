@@ -47,7 +47,7 @@ try {
     socket.send(JSON.stringify({ id, method, params }));
   });
   const evaluate = async expression => {
-    const result = await command('Runtime.evaluate', { expression, returnByValue: true });
+    const result = await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
     if (result.exceptionDetails) throw new Error(result.exceptionDetails.text);
     return result.result?.value;
   };
@@ -203,8 +203,40 @@ try {
   await evaluate('([...document.querySelectorAll("button")].find(item => item.textContent.includes("New chart"))).click()');
   assert.equal(await evaluate(`document.querySelector('[aria-label="Saved charts on this browser"]').textContent.includes('Test City, Test Country')`), true);
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), true);
+  const liveCities = await evaluate(`window.searchBirthCities('Timbuktu')`);
+  assert(liveCities.some(city => city.label.includes('Timbuktu')), 'Offline GeoNames search did not find Timbuktu.');
+  await evaluate(`(() => { const field = document.querySelector('input[aria-label="Place of birth"]'); const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; setter.call(field, 'Timbuktu'); field.dispatchEvent(new Event('input', { bubbles: true })); return true })()`);
+  let cityOption = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    cityOption = await evaluate(`[...document.querySelectorAll('#birthplace-list [role="option"]')].some(item => item.textContent.includes('Timbuktu'))`);
+    if (cityOption) break;
+    await pause(100);
+  }
+  assert(cityOption, 'Live city lookup did not offer Timbuktu.');
+  await evaluate(`([...document.querySelectorAll('#birthplace-list [role="option"]')].find(item => item.textContent.includes('Timbuktu'))).click()`);
+  assert.equal(await evaluate(`document.querySelector('input[aria-label="Place of birth"]').value.includes('Timbuktu')`), true);
+  await evaluate(`([...document.querySelectorAll('button')].find(item => item.textContent === 'Begin the casting')).click()`);
+  let liveChartReady = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    liveChartReady = await evaluate(`[...document.querySelectorAll('button')].some(item => item.textContent === 'Download chart data')`);
+    if (liveChartReady) break;
+    await pause(100);
+  }
+  assert(liveChartReady, 'Live GeoNames city did not produce a chart.');
+  await rm(join(downloadDir, personalFile));
+  await click();
+  let liveFile;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    liveFile = (await readdir(downloadDir)).find(name => name.endsWith('.json'));
+    if (liveFile) break;
+    await pause(100);
+  }
+  assert(liveFile, 'GeoNames chart export did not download.');
+  const liveExport = JSON.parse(await readFile(join(downloadDir, liveFile), 'utf8'));
+  assert(liveExport.sourceInput.placeId.startsWith('geonames-'), `Unexpected city ID: ${liveExport.sourceInput.placeId}`);
+  assert(liveExport.chart.placeLabel.includes('Timbuktu'));
   socket.close();
-  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove-reload passed', import: 'tamper-reject-review-open and dynamic-place passed' }) + '\n');
+  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove-reload passed', import: 'tamper-reject-review-open and dynamic-place passed', cityLookup: 'offline GeoNames selection and export passed' }) + '\n');
 } finally {
   chrome.kill();
   server.close();
