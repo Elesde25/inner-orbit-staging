@@ -25,6 +25,7 @@ import {
   MAJOR_FIVE, pushHistory, type Selection,
 } from "./lib/model";
 import { loadSamples } from "./lib/samples";
+import { loadSavedCharts, removeChart, saveChart, type SavedChart } from "./lib/collections";
 import { cn } from "./utils/cn";
 
 type Stage = "form" | "casting" | "chart";
@@ -204,7 +205,14 @@ function PlaceField({ city, onPick }: { city: City | null; onPick: (c: City | nu
   );
 }
 
-function FormStage({ onCast, onDemo }: { onCast: (input: ChartInput) => void; onDemo: (id: string) => void }) {
+function FormStage({ onCast, onDemo, saved, onOpenSaved, onRemoveSaved, collectionMessage }: {
+  onCast: (input: ChartInput) => void;
+  onDemo: (id: string) => void;
+  saved: SavedChart[];
+  onOpenSaved: (item: SavedChart) => void;
+  onRemoveSaved: (item: SavedChart) => void;
+  collectionMessage: string;
+}) {
   const [f, setF] = useState<FormState>({
     name: "", date: "1994-06-21", time: "14:32", timeKnown: true,
     lat: "", lon: "", tzOffset: "0",
@@ -320,6 +328,15 @@ function FormStage({ onCast, onDemo }: { onCast: (input: ChartInput) => void; on
           <p className="mt-4 text-center text-[11px] font-light leading-relaxed text-ink-500">
             Astronomy Engine calculations · Placidus houses (Equal at high latitudes) · DST-aware local time. Birth inputs are remembered on this browser.
           </p>
+          {saved.length > 0 && <section className="hair-t mt-6 pt-5" aria-label="Saved charts on this browser">
+            <h3 className="font-display text-[19px] text-ink-100">Saved charts</h3>
+            <p className="mt-1 text-[11px] font-light text-ink-500">Private to this browser. Open or remove a saved birth input.</p>
+            <ul className="mt-3 space-y-2">{saved.map((item) => <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-gold-700/25 p-2">
+              <span className="text-[12px] text-ink-300">{item.input.name || "Unnamed chart"} · {item.input.date}{item.demo ? " · Demo" : ""}</span>
+              <span className="flex gap-2"><button className="btn-ghost" onClick={() => onOpenSaved(item)}>Open</button><button className="btn-ghost" onClick={() => onRemoveSaved(item)}>Remove</button></span>
+            </li>)}</ul>
+          </section>}
+          {collectionMessage && <p className="mt-3 text-[11px] text-gold-300" role="status">{collectionMessage}</p>}
         </div>
       </div>
     </div>
@@ -366,6 +383,11 @@ export default function App() {
   const chartHeaderRef = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState<Stage>("form");
   const [chart, setChart] = useState<ChartData | null>(null);
+  const [currentInput, setCurrentInput] = useState<ChartInput | null>(null);
+  const [savedCharts, setSavedCharts] = useState<SavedChart[]>(() => {
+    try { return loadSavedCharts(localStorage); } catch { return []; }
+  });
+  const [collectionMessage, setCollectionMessage] = useState("");
   const [isDemo, setIsDemo] = useState(false);
   const [demoNote, setDemoNote] = useState<string | undefined>(undefined);
   const [progress, setProgress] = useState(0);
@@ -627,7 +649,7 @@ export default function App() {
 
   /* ------- casting ------- */
 
-  const runCast = useCallback((data: ChartData, demo: boolean, note?: string) => {
+  const runCast = useCallback((data: ChartData, demo: boolean, note?: string, input?: ChartInput) => {
     chartRef.current = data;
     /* a new person: drop every trace of the previous reading, progress and highlight */
     progressRef.current = null;
@@ -639,6 +661,8 @@ export default function App() {
     if(data.placeLabel.endsWith(", ")) data={...data,placeLabel:data.placeLabel.slice(0,-2)};
     setJournalChartSource(data,demo);
     setChart(data);
+    setCurrentInput(input ?? null);
+    setCollectionMessage("");
     if (!demo && window.parent !== window) window.parent.postMessage({type:"inner-orbit-chart",chart:data}, location.origin);
     setIsDemo(demo);
     setDemoNote(note);
@@ -668,13 +692,13 @@ export default function App() {
       const savedInput = {...input, resolvedCity:CITIES.find(c=>c.id===input.placeId)};
       try { localStorage.setItem("inner-orbit:imported-birth:v1", JSON.stringify(savedInput)); } catch {}
       if (window.parent !== window) window.parent.postMessage({type:"inner-orbit-birth-input",input:savedInput}, location.origin);
-      runCast(computed, false, undefined);
+      runCast(computed, false, undefined, input);
     }
     catch (e) { window.alert(e instanceof Error ? e.message : "That birth data could not be used."); }
   }, [runCast]);
 
   useEffect(() => {
-    try { const saved = localStorage.getItem("inner-orbit:imported-birth:v1"); const prior = JSON.parse(localStorage.getItem("inner-orbit-natal-input") || "null"); if (saved || (prior && prior.occurrence !== "later")) { const input = saved ? JSON.parse(saved) : {name:prior.name || "You",date:prior.date,time:prior.time || "12:00",timeKnown:!prior.unknown,placeId:"custom",lat:Number(prior.lat),lon:Number(prior.lon),tz:prior.zone,tzOffset:0}; if (input.resolvedCity && !CITIES.some(c=>c.id===input.resolvedCity.id)) CITIES.push(input.resolvedCity); if (!validateChartInput(input)) runCast(computeChart(input), false, undefined); } } catch { /* Keep form available if saved input is invalid. */ }
+    try { const saved = localStorage.getItem("inner-orbit:imported-birth:v1"); const prior = JSON.parse(localStorage.getItem("inner-orbit-natal-input") || "null"); if (saved || (prior && prior.occurrence !== "later")) { const input = saved ? JSON.parse(saved) : {name:prior.name || "You",date:prior.date,time:prior.time || "12:00",timeKnown:!prior.unknown,placeId:"custom",lat:Number(prior.lat),lon:Number(prior.lon),tz:prior.zone,tzOffset:0}; if (input.resolvedCity && !CITIES.some(c=>c.id===input.resolvedCity.id)) CITIES.push(input.resolvedCity); if (!validateChartInput(input)) runCast(computeChart(input), false, undefined, input); } } catch { /* Keep form available if saved input is invalid. */ }
   }, []);
 
   useEffect(() => {
@@ -687,7 +711,7 @@ export default function App() {
 
   const castDemo = useCallback((id: string) => {
     const found = loadSamples().find((s) => s.meta.id === id);
-    if (found) runCast(found.chart, true, found.meta.note);
+    if (found) runCast(found.chart, true, found.meta.note, found.meta.input);
   }, [runCast]);
 
   const reset = useCallback(() => {
@@ -699,12 +723,38 @@ export default function App() {
     sceneRef.current?.setSuspended(false);
     setStage("form");
     setChart(null);
+    setCurrentInput(null);
+    setCollectionMessage("");
     chartRef.current = null;
     setSel({ kind: "none" });
     setTrail([]);
     setTourStep(-1);
     setView2d(!sceneRef.current);
     sceneRef.current?.hideChart();
+  }, []);
+
+  const saveCurrentChart = useCallback(() => {
+    if (!currentInput || !chart) return;
+    try {
+      const result = saveChart(localStorage, currentInput, isDemo, chart.placeLabel);
+      setSavedCharts(loadSavedCharts(localStorage));
+      setCollectionMessage(result === "saved" ? "Chart saved on this browser." : result === "duplicate" ? "This chart is already saved." : "Collection is full (12 charts). Remove one before saving.");
+    } catch { setCollectionMessage("Chart could not be saved on this browser."); }
+  }, [currentInput, isDemo, chart]);
+
+  const openSavedChart = useCallback((item: SavedChart) => {
+    try {
+      const computed = computeChart(item.input);
+      if (item.placeLabel) computed.placeLabel = item.placeLabel;
+      runCast(computed, item.demo, item.demo ? "Saved demonstration chart." : undefined, item.input);
+    }
+    catch { setCollectionMessage("Saved chart could not be opened. Its record remains on this browser."); }
+  }, [runCast]);
+
+  const removeSavedChart = useCallback((item: SavedChart) => {
+    if (!window.confirm(`Remove ${item.input.name || "this chart"} from this browser?`)) return;
+    try { removeChart(localStorage, item.id); setSavedCharts(loadSavedCharts(localStorage)); setCollectionMessage("Saved chart removed."); }
+    catch { setCollectionMessage("Saved chart could not be removed."); }
   }, []);
 
   const downloadChart = useCallback(() => {
@@ -799,7 +849,7 @@ export default function App() {
       <div className="pointer-events-none absolute inset-0"
         style={{ background: "radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(4,5,10,0.55) 100%)" }} />
 
-      {stage === "form" && <FormStage onCast={cast} onDemo={castDemo} />}
+      {stage === "form" && <FormStage onCast={cast} onDemo={castDemo} saved={savedCharts} onOpenSaved={openSavedChart} onRemoveSaved={removeSavedChart} collectionMessage={collectionMessage} />}
       {stage === "casting" && chart && <CastingOverlay chart={chart} progress={progress} />}
 
       {stage === "chart" && chart && (
@@ -821,9 +871,11 @@ export default function App() {
                 <button className="btn-ghost active" onClick={openPortrait}>✦ Cosmic Portrait</button>
                 <button className="btn-ghost" onClick={startTour}>{I.play} {tourDone ? "Replay tour" : "Guided tour"}</button>
                 <button className="btn-ghost" onClick={downloadChart}>Download chart data</button>
-                <button className="btn-ghost" onClick={reset}>{I.refresh} New chart</button><button className="btn-ghost" onClick={() => { try { localStorage.removeItem("inner-orbit:imported-birth:v1"); localStorage.removeItem("inner-orbit-natal-input"); } catch {} reset(); }}>Forget birth inputs</button>
+                <button className="btn-ghost" onClick={saveCurrentChart}>Save to this browser</button>
+                <button className="btn-ghost" onClick={reset}>{I.refresh} New chart</button><button className="btn-ghost" onClick={() => { try { localStorage.removeItem("inner-orbit:imported-birth:v1"); localStorage.removeItem("inner-orbit-natal-input"); } catch {} reset(); if (savedCharts.length) setCollectionMessage("Saved charts remain below. Remove them separately to erase those birth inputs."); }}>Forget current birth inputs</button>
               </div>
               <p className="mt-1.5 text-[10px] font-light text-ink-500">Download includes birth details and stays on your device.</p>
+              {collectionMessage && <p className="mt-1 text-[10px] text-gold-300" role="status">{collectionMessage}</p>}
             </div>
           </div>
 

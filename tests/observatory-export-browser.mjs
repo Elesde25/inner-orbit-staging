@@ -105,8 +105,25 @@ try {
   assert.equal(mobileFile, file, 'Mobile chart JSON did not download.');
   const mobileExport = JSON.parse(await readFile(join(downloadDir, mobileFile), 'utf8'));
   assert.deepEqual(mobileExport.chart, exported.chart);
+  await evaluate('([...document.querySelectorAll("button")].find(item => item.textContent === "Save to this browser")).click()');
+  assert.equal(await evaluate('[...document.querySelectorAll("[role=status]")].some(item => item.textContent.includes("Chart saved"))'), true);
+  await evaluate('([...document.querySelectorAll("button")].find(item => item.textContent.includes("New chart"))).click()');
+  assert.equal(await evaluate(`!!document.querySelector('[aria-label="Saved charts on this browser"]')`), true);
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), true);
+  await evaluate(`document.querySelector('[aria-label="Saved charts on this browser"] button').click()`);
+  let reopened = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    reopened = await evaluate('[...document.querySelectorAll("button")].some(item => item.textContent === "Download chart data")');
+    if (reopened) break;
+    await pause(100);
+  }
+  assert(reopened, 'Saved chart did not reopen.');
+  await evaluate('([...document.querySelectorAll("button")].find(item => item.textContent.includes("Forget current birth inputs"))).click()');
+  assert.equal(await evaluate('[...document.querySelectorAll("[role=status]")].some(item => item.textContent.includes("Saved charts remain"))'), true);
+  await evaluate(`window.confirm = () => true; document.querySelector('[aria-label="Saved charts on this browser"] li button:last-child').click()`);
+  assert.equal(await evaluate(`document.querySelector('[aria-label="Saved charts on this browser"]')`), null);
   socket.close();
-  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true } }) + '\n');
+  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true }, collection: 'save-open-remove passed' }) + '\n');
 } finally {
   chrome.kill();
   server.close();
