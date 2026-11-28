@@ -14,8 +14,8 @@ The JSON is a transparent data snapshot, not a standardized chart interchange fo
 
 ## Verification
 
-`npm run chart:build` compiled the active Observatory and updated `public/observatory/index.html`. `npm run build` and `git diff --check` passed. A browser click and downloaded-file inspection remain the next check before treating the export control as verified.
+`npm run chart:build` compiled the active Observatory and updated `public/observatory/index.html`. `npm run build` and `git diff --check` passed. `node tests/observatory-export-browser.mjs` used headless Chrome to open a demonstration chart, download JSON at 1280 and 390 CSS pixels, and compare both files. It verified the versioned schema, demo flag, birth-detail fields, ephemeris label, 10 planets, 15 aspects, date-only filename, and no mobile horizontal overflow. The test uses an isolated temporary download directory and removes its files.
 
 ## Next checkpoint
 
-Exercise the download in desktop and mobile browsers and inspect the JSON against the displayed chart. Then add chart collections and a safe import path. Expanded house controls, synastry and composite charts, progressions, returns, profections, astrocartography, minor bodies, fixed stars, harmonics, dignities, aspect/orb controls, and independent professional review remain open. Keep IO-036 unchecked.
+Add chart collections and a safe import path, including duplicate handling, deletion, and privacy review. Expanded house controls, synastry and composite charts, progressions, returns, profections, astrocartography, minor bodies, fixed stars, harmonics, dignities, aspect/orb controls, and independent professional review remain open. Keep IO-036 unchecked.

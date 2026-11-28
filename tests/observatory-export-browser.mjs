@@ -1,0 +1,120 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { extname, join, resolve } from 'node:path';
+
+const publicDir = resolve('public');
+const server = createServer(async (request, response) => {
+  const path = resolve(publicDir, '.' + (new URL(request.url, 'http://localhost').pathname === '/observatory/' ? '/observatory/index.html' : new URL(request.url, 'http://localhost').pathname));
+  if (!path.startsWith(publicDir + '/')) { response.writeHead(403).end(); return; }
+  try {
+    const data = await readFile(path);
+    response.setHeader('Content-Type', { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' }[extname(path)] || 'application/octet-stream');
+    response.end(data);
+  } catch { response.writeHead(404).end(); }
+});
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+const profile = await mkdtemp(join(tmpdir(), 'io-chart-export-'));
+const downloadDir = await mkdtemp(join(tmpdir(), 'io-chart-download-'));
+const chrome = spawn('google-chrome', ['--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--remote-debugging-port=0', '--remote-allow-origins=*', '--window-size=1280,900', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+try {
+  let port;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    try { port = Number((await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0]); break; }
+    catch { if (chrome.exitCode !== null) throw new Error('Chrome exited.'); await pause(50); }
+  }
+  if (!port) throw new Error('Chrome debugging did not start.');
+  const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+  const page = targets.find(target => target.type === 'page');
+  assert(page);
+  const socket = new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
+  let nextId = 0;
+  const pending = new Map();
+  socket.onmessage = event => {
+    const result = JSON.parse(event.data);
+    if (!pending.has(result.id)) return;
+    const [resolve, reject] = pending.get(result.id);
+    pending.delete(result.id);
+    result.error ? reject(new Error(result.error.message)) : resolve(result.result);
+  };
+  const command = (method, params = {}) => new Promise((resolve, reject) => {
+    const id = ++nextId;
+    pending.set(id, [resolve, reject]);
+    socket.send(JSON.stringify({ id, method, params }));
+  });
+  const evaluate = async expression => {
+    const result = await command('Runtime.evaluate', { expression, returnByValue: true });
+    if (result.exceptionDetails) throw new Error(result.exceptionDetails.text);
+    return result.result?.value;
+  };
+  await command('Page.enable');
+  await command('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir });
+  await command('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/observatory/` });
+  let demo = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    demo = await evaluate('!!document.querySelector(".hair-t button")');
+    if (demo) break;
+    await pause(100);
+  }
+  assert(demo, 'Demonstration chart was not available.');
+  await evaluate('document.querySelector(".hair-t button").click()');
+  let ready = false;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    ready = await evaluate('[...document.querySelectorAll("button")].some(button => button.textContent === "Download chart data")');
+    if (ready) break;
+    await pause(100);
+  }
+  assert(ready, 'Chart download control did not render.');
+  const click = () => evaluate('(() => { const button = [...document.querySelectorAll("button")].find(item => item.textContent === "Download chart data"); button.click(); return button.getBoundingClientRect().width })()');
+  assert((await click()) > 0);
+  let file;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    file = (await readdir(downloadDir)).find(name => name.endsWith('.json'));
+    if (file) break;
+    await pause(100);
+  }
+  assert(file, 'Chart JSON did not download.');
+  const exported = JSON.parse(await readFile(join(downloadDir, file), 'utf8'));
+  assert.equal(exported.schema, 'inner-orbit.observatory-chart');
+  assert.equal(exported.version, 1);
+  assert.equal(exported.demo, true);
+  assert.equal(typeof exported.chart.name, 'string');
+  assert.equal(typeof exported.chart.dateLabel, 'string');
+  assert.equal(typeof exported.chart.timeLabel, 'string');
+  assert.equal(typeof exported.chart.placeLabel, 'string');
+  assert.equal(typeof exported.chart.ephemeris.name, 'string');
+  assert.equal(exported.chart.planets.length, 10);
+  assert.equal(exported.chart.aspects.length > 0, true);
+  assert.equal(file, `inner-orbit-chart-${new Date(exported.chart.utcMs).toISOString().slice(0, 10)}.json`);
+  assert.equal(file.includes(exported.chart.name), false);
+  await command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  const mobile = await evaluate('(() => { const button = [...document.querySelectorAll("button")].find(item => item.textContent === "Download chart data"); const rect = button.getBoundingClientRect(); return { width: rect.width, viewport: innerWidth, page: document.documentElement.scrollWidth } })()');
+  assert(mobile.width > 0 && mobile.page <= mobile.viewport + 1, 'Mobile chart export control is clipped.');
+  await rm(join(downloadDir, file));
+  await click();
+  let mobileFile;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    mobileFile = (await readdir(downloadDir)).find(name => name.endsWith('.json'));
+    if (mobileFile) break;
+    await pause(100);
+  }
+  assert.equal(mobileFile, file, 'Mobile chart JSON did not download.');
+  const mobileExport = JSON.parse(await readFile(join(downloadDir, mobileFile), 'utf8'));
+  assert.deepEqual(mobileExport.chart, exported.chart);
+  socket.close();
+  process.stdout.write(JSON.stringify({ file, planets: exported.chart.planets.length, aspects: exported.chart.aspects.length, mobile: { ...mobile, downloaded: true } }) + '\n');
+} finally {
+  chrome.kill();
+  server.close();
+  if (chrome.exitCode === null) await new Promise(resolve => { chrome.once('exit', resolve); setTimeout(resolve, 2000); });
+  for (const directory of [profile, downloadDir]) {
+    for (let attempt = 0; attempt < 5; attempt++) {
+      try { await rm(directory, { recursive: true, force: true }); break; }
+      catch (error) { if (error.code !== 'ENOTEMPTY' || attempt === 4) throw error; await pause(100); }
+    }
+  }
+}
