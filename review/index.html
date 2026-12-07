@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Inner Orbit · Local Review Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#110b20;--panel:#21152f;--ink:#f4edf2;--muted:#c4b8cf;--gold:#ecc78d;--line:#c3a0cc3d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#352044,var(--bg) 58%);color:var(--ink);font:15px/1.6 system-ui,sans-serif}.wrap{width:min(1040px,92%);margin:auto;padding:40px 0 64px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.18em;text-transform:uppercase}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(38px,7vw,68px);line-height:1.05;margin:12px 0}h2{font-size:26px;margin:0 0 6px}p{color:var(--muted);margin:.4em 0}.notice{border-left:3px solid var(--gold);background:#ecc78d0c;padding:14px 18px;margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:22px 0}.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#21152fbd}.card a{display:inline-flex;margin-top:12px;padding:9px 13px;border:1px solid #c3a0cc66;border-radius:7px;color:var(--ink);text-decoration:none}.card a:hover{border-color:var(--gold);color:var(--gold)}.tag{font-size:10px;letter-spacing:.12em;color:#c6a5df}.sub{font-size:13px}.commands{background:#0c0813;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;color:#f2dfbf}code{font-family:ui-monospace,monospace;font-size:.92em}.footer{border-top:1px solid var(--line);padding-top:20px;font-size:13px}a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body><main class="wrap">
+<span class="eyebrow">Local-only review hub · fictional/synthetic material</span>
+<h1>Review the features<br>in one place.</h1>
+<p>This index is a convenience page outside <code>public/</code> and the production route tree. The standalone artifacts below are fictional local demos; they do not connect to production services.</p>
+<div class="notice"><strong>Local-only review launcher.</strong><p>From the repository root, run:</p><pre class="commands"><code>python3 review/serve-local-review.py</code></pre><p>Open <code>http://127.0.0.1:4170/review/</code>. This launcher binds only to loopback, serves the hub and standalone preview assets, and enables the Commons nonproduction preview flag only in its local HTML response. Stop with Ctrl+C. Guide previews are development-only app routes; in another terminal run:</p><pre class="commands"><code>npm run dev -- --host 127.0.0.1</code></pre><p>Then open the guide links below at <code>http://127.0.0.1:5173</code>. Stop both processes when finished. No server should bind to a public interface.</p></div>
+<section aria-labelledby="combined-title"><h2 id="combined-title">Combined site</h2><div class="grid"><article class="card"><h2>Tarot Chamber</h2><p>Review six decks, the reading table, and the new links from Discover and the Soul Hub. Start the combined server with <code>bash review/start-combined.sh 4181</code>.</p><a href="http://127.0.0.1:4181/tarot">Open Tarot Chamber</a></article></div></section>
+<section aria-labelledby="local-title"><h2 id="local-title">Standalone local previews</h2><p class="sub">Served by the loopback-only static server on port 4170. Synthetic examples; no real users, sponsors, uploads, or publishing.</p><div class="grid">
+<article class="card"><span class="tag">IO-032 · SYNTHETIC DEMO</span><h2>Commons forum</h2><p>Fictional forum and moderation-queue exercise. Drafts and demo moderation state persist in this browser only; not signed-in identity, server storage, or a live moderation system.</p><a href="/preview/io-commons-forum.html">Open Commons preview</a></article>
+<article class="card"><span class="tag">IO-002/033 · DESIGN PREVIEW</span><h2>Collectible avatar picker</h2><p>Standalone picker for form, color, and cosmetic-tier review. No entitlement or account integration.</p><a href="../preview/io-002-033-collectible-avatar-picker.html">Open avatar picker</a></article>
+<article class="card"><span class="tag">IO-035 · FICTIONAL ONLY</span><h2>Sponsor placement study</h2><p>Standalone fictional premium and standard placement layout. No real sponsor, sale, or payment.</p><a href="../preview/io-035-sponsor-placement.html">Open sponsor preview</a></article>
+</div></section>
+<section aria-labelledby="app-title"><h2 id="app-title">Development-only guide previews</h2><p class="sub">Requires the app dev server at 127.0.0.1:5173. The routes hide in production builds and use synthetic draft content.</p><div class="grid">
+<article class="card"><span class="tag">IO-034 · FICTIONAL PROFILE DRAFT</span><h2>Guide profile draft</h2><p>Local editor preview with placeholders; not wired to signed-in guide APIs, uploads, or publishing.</p><a href="http://127.0.0.1:5173/guides-profile-draft-preview">Open profile draft route</a></article>
+<article class="card"><span class="tag">IO-034 · FEATURED SLOT</span><h2>Featured guide preview</h2><p>Separate synthetic featured-placement review, not a live provider listing or booking.</p><a href="http://127.0.0.1:5173/guides-featured-preview">Open featured guide route</a></article>
+</div></section>
+<section class="notice"><strong>Review boundaries</strong><p>These local demos do not verify live identity/authorization, shared server storage, provider or payment integrations, production configuration, or browser/device/accessibility acceptance. Keep product decisions and open approvals in the existing <a href="../docs/APPROVALS_NEEDED.md">approval list</a>; this hub is not a sign-off record. All milestone checklists remain open.</p></section>
+<footer class="footer">Run only on loopback. No external network or production data is needed for this review hub.</footer>
+</main></body></html>

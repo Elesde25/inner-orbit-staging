@@ -1,0 +1,2 @@
+ALTER TABLE `profile_connections` ADD `requester_chart_consent` integer DEFAULT 0 NOT NULL;--> statement-breakpoint
+ALTER TABLE `profile_connections` ADD `recipient_chart_consent` integer DEFAULT 0 NOT NULL;

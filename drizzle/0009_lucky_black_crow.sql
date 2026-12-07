@@ -1,0 +1,1 @@
+ALTER TABLE `public_profiles` ADD `discoverable` integer DEFAULT 0 NOT NULL;

@@ -1,0 +1,7 @@
+.business-feature-review{min-height:80vh;padding:5rem max(1rem,calc((100% - 68rem)/2));background:linear-gradient(#1b0d33b0,#140b26),url('/assets/celestial-panorama.webp') center/cover;color:#f8eaff}
+.business-feature-review h1{margin:0;color:#ffe2aa;font:400 clamp(2.65rem,7vw,4.75rem)/1.05 Georgia,serif}
+.business-feature-review>p{max-width:42rem;margin-block:1rem 1.75rem}
+.business-feature-review>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.business-feature-review article{min-width:0;padding:1rem;border:1px solid #c5a2bb;border-radius:.8rem;background:#211432e8}
+.business-feature-review article h2{margin:0;color:#ffe2ab;font:400 1.55rem Georgia,serif}
+.business-feature-review article a{color:#ffdfa1;text-decoration:underline;text-underline-offset:.2em;display:inline-flex;align-items:center;min-height:44px}

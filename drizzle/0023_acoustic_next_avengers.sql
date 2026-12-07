@@ -1,0 +1,1 @@
+ALTER TABLE `public_profiles` ADD `galaxy_theme` text;

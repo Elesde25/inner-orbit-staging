@@ -1,0 +1,1880 @@
+{
+  "classic": [
+    {
+      "index": 0,
+      "file": "File:RWS Tarot 00 Fool.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_00_Fool.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg",
+      "original_sha1": "a707c0123b59fd2420b05645e9d3d16b74235b42"
+    },
+    {
+      "index": 1,
+      "file": "File:RWS Tarot 01 Magician.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_01_Magician.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/d/de/RWS_Tarot_01_Magician.jpg",
+      "original_sha1": "d24df085c3c22da8cd7f88c0f2a4256c6ae50fda"
+    },
+    {
+      "index": 2,
+      "file": "File:RWS Tarot 02 High Priestess.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_02_High_Priestess.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/8/88/RWS_Tarot_02_High_Priestess.jpg",
+      "original_sha1": "bb96b30d13035c34a06006ea4aca8ab9a5a98506"
+    },
+    {
+      "index": 3,
+      "file": "File:RWS Tarot 03 Empress.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_03_Empress.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/d/d2/RWS_Tarot_03_Empress.jpg",
+      "original_sha1": "0c04891e42d51937390049994de8ac8867b201a1"
+    },
+    {
+      "index": 4,
+      "file": "File:RWS Tarot 04 Emperor.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_04_Emperor.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/c/c3/RWS_Tarot_04_Emperor.jpg",
+      "original_sha1": "3fc0742d9a9199a226641a86b099df9540cfc3a3"
+    },
+    {
+      "index": 5,
+      "file": "File:RWS Tarot 05 Hierophant.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_05_Hierophant.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/8/8d/RWS_Tarot_05_Hierophant.jpg",
+      "original_sha1": "1e7b864bcaf4c672d8fdf17e2abf7379326949c4"
+    },
+    {
+      "index": 6,
+      "file": "File:RWS Tarot 06 Lovers.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_06_Lovers.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_06_Lovers.jpg",
+      "original_sha1": "1c18b372fc4658948f2d1e9770b2aa87a2e4ac02"
+    },
+    {
+      "index": 7,
+      "file": "File:RWS Tarot 07 Chariot.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_07_Chariot.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/9/9b/RWS_Tarot_07_Chariot.jpg",
+      "original_sha1": "8a93a2130017d32a7e8f9612d0874b5b1b41f83d"
+    },
+    {
+      "index": 8,
+      "file": "File:RWS Tarot 08 Strength.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_08_Strength.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/f/f5/RWS_Tarot_08_Strength.jpg",
+      "original_sha1": "16baefeee43cee6b285838d27af690a0cf7e9db6"
+    },
+    {
+      "index": 9,
+      "file": "File:RWS Tarot 09 Hermit.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_09_Hermit.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/4/4d/RWS_Tarot_09_Hermit.jpg",
+      "original_sha1": "106bf91c47522063c78d60ab412c53064541f617"
+    },
+    {
+      "index": 10,
+      "file": "File:RWS Tarot 10 Wheel of Fortune.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_10_Wheel_of_Fortune.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/3/3c/RWS_Tarot_10_Wheel_of_Fortune.jpg",
+      "original_sha1": "0758555fa3b5960fb631cba01879f3be0260a278"
+    },
+    {
+      "index": 11,
+      "file": "File:RWS Tarot 11 Justice.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_11_Justice.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/RWS_Tarot_11_Justice.jpg",
+      "original_sha1": "16404e646dac8b8f5de4841b9259065059a04f71"
+    },
+    {
+      "index": 12,
+      "file": "File:RWS Tarot 12 Hanged Man.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_12_Hanged_Man.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/2/2b/RWS_Tarot_12_Hanged_Man.jpg",
+      "original_sha1": "41d2398a09087cc2936fcc70fcde7d92552331fd"
+    },
+    {
+      "index": 13,
+      "file": "File:RWS Tarot 13 Death.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_13_Death.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/d/d7/RWS_Tarot_13_Death.jpg",
+      "original_sha1": "a49bfe7b626af084f33a67dbb22c001718f80a80"
+    },
+    {
+      "index": 14,
+      "file": "File:RWS Tarot 14 Temperance.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_14_Temperance.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/f/f8/RWS_Tarot_14_Temperance.jpg",
+      "original_sha1": "2d9eb7320f00cbf6d9e7ae334853ff7185a6b769"
+    },
+    {
+      "index": 15,
+      "file": "File:RWS Tarot 15 Devil.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_15_Devil.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/5/55/RWS_Tarot_15_Devil.jpg",
+      "original_sha1": "fc1d9242a524d82317fc45b27ef9e93af550b082"
+    },
+    {
+      "index": 16,
+      "file": "File:RWS Tarot 16 Tower.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_16_Tower.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/5/53/RWS_Tarot_16_Tower.jpg",
+      "original_sha1": "c9da59cdde2b85b49c9e0ce67a6a08c7893ca926"
+    },
+    {
+      "index": 17,
+      "file": "File:RWS Tarot 17 Star.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_17_Star.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_17_Star.jpg",
+      "original_sha1": "e220037a9310a12abd5733711810b4497a23ef77"
+    },
+    {
+      "index": 18,
+      "file": "File:RWS Tarot 18 Moon.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_18_Moon.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/7/7f/RWS_Tarot_18_Moon.jpg",
+      "original_sha1": "e85cd51cdb95ef3b46284c0c317f72414b4ef30e"
+    },
+    {
+      "index": 19,
+      "file": "File:RWS Tarot 19 Sun.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_19_Sun.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/1/17/RWS_Tarot_19_Sun.jpg",
+      "original_sha1": "c12879caebe972e194e81743e5925c5b8c5607d8"
+    },
+    {
+      "index": 20,
+      "file": "File:RWS Tarot 20 Judgement.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_20_Judgement.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/d/dd/RWS_Tarot_20_Judgement.jpg",
+      "original_sha1": "19f6e9aae7c8169c75946e3eeb2b517cb295eb53"
+    },
+    {
+      "index": 21,
+      "file": "File:RWS Tarot 21 World.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_21_World.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/RWS_Tarot_21_World.jpg",
+      "original_sha1": "5b41b2ebeffac2fea5348b2607479a4ee0fd99b8"
+    },
+    {
+      "index": 22,
+      "file": "File:Wands01.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wands01.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Wands01.jpg",
+      "original_sha1": "87dcc6561605687ecd2bcd672f3157ad6b1eaaae"
+    },
+    {
+      "index": 23,
+      "file": "File:Wands02.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wands02.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Wands02.jpg",
+      "original_sha1": "224cd7b4b1512574f77dfbeca6f64ec30eb779e1"
+    },
+    {
+      "index": 24,
+      "file": "File:Wands03.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wands03.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Wands03.jpg",
+      "original_sha1": "8b18d992a00b65f783f1ce95930ea7a6d7771eab"
+    },
+    {
+      "index": 25,
+      "file": "File:Wands04.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wands04.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Wands04.jpg",
+      "original_sha1": "d938100eabd3e515789eac05dcebb2d7749d57df"
+    },
+    {
+      "index": 26,
+      "file": "File:Wands05.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wands05.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Wands05.jpg",
+      "original_sha1": "480db3a9788df55659a554252e6f305e55f35720"
+    },
+    {
+      "index": 27,
+      "file": "File:Wands06.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wands06.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Wands06.jpg",
+      "original_sha1": "a06a540821876a1693ac1856cbf017bc8b011dbf"
+    },
+    {
+      "index": 28,
+      "file": "File:Wands07.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wands07.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Wands07.jpg",
+      "original_sha1": "d63a45b166eda1dc993268f78a760a86f7c52209"
+    },
+    {
+      "index": 29,
+      "file": "File:Wands08.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wands08.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Wands08.jpg",
+      "original_sha1": "ee83d049b8fa4f4fd378f0f69b58fc4c25b4ab8b"
+    },
+    {
+      "index": 30,
+      "file": "File:Wands09.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wands09.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Wands09.jpg",
+      "original_sha1": "3715a212b70ecc95737b6b1ea5ee360332624218"
+    },
+    {
+      "index": 31,
+      "file": "File:Wands10.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wands10.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Wands10.jpg",
+      "original_sha1": "7931b8e703b4fe520ffd4bda5da49d8087c1e3ca"
+    },
+    {
+      "index": 32,
+      "file": "File:Wands11.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wands11.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Wands11.jpg",
+      "original_sha1": "0b898179e4d32aed7a57f583083fe9c699c9481e"
+    },
+    {
+      "index": 33,
+      "file": "File:Wands12.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wands12.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/1/16/Wands12.jpg",
+      "original_sha1": "0260e923a92c43ed4943ce475a05eb03f0086cf4"
+    },
+    {
+      "index": 34,
+      "file": "File:Wands13.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wands13.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Wands13.jpg",
+      "original_sha1": "011c387bbdebeca12b308bda5555a7c024705e75"
+    },
+    {
+      "index": 35,
+      "file": "File:Wands14.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wands14.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Wands14.jpg",
+      "original_sha1": "d181026328ff20bd53162d74806a97a138925822"
+    },
+    {
+      "index": 36,
+      "file": "File:Cups01.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cups01.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/3/36/Cups01.jpg",
+      "original_sha1": "d9aaeedc3e15d2983cabcf1a63135039070864e7"
+    },
+    {
+      "index": 37,
+      "file": "File:Cups02.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cups02.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Cups02.jpg",
+      "original_sha1": "31ff6179cff02fcdb6a292ec4d15e66e4727bd55"
+    },
+    {
+      "index": 38,
+      "file": "File:Cups03.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cups03.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Cups03.jpg",
+      "original_sha1": "8644f8f839d1e7c785ce4cd28c0a7553b40f29ca"
+    },
+    {
+      "index": 39,
+      "file": "File:Cups04.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cups04.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/3/35/Cups04.jpg",
+      "original_sha1": "aced20aeeb9b69215ea5df106bb3ccc9710b2f8a"
+    },
+    {
+      "index": 40,
+      "file": "File:Cups05.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cups05.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Cups05.jpg",
+      "original_sha1": "28d89b259fcfccce0336557e2f691244304475ae"
+    },
+    {
+      "index": 41,
+      "file": "File:Cups06.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cups06.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/1/17/Cups06.jpg",
+      "original_sha1": "0c98185dbc9c36f1383b576e20b154e254e02a83"
+    },
+    {
+      "index": 42,
+      "file": "File:Cups07.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cups07.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Cups07.jpg",
+      "original_sha1": "46cddf039c6cdbb73062ec02d9b46305a1c68c7e"
+    },
+    {
+      "index": 43,
+      "file": "File:Cups08.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cups08.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/6/60/Cups08.jpg",
+      "original_sha1": "89419f820aa82cb855cd705c97741f439a2ef757"
+    },
+    {
+      "index": 44,
+      "file": "File:Cups09.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cups09.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/2/24/Cups09.jpg",
+      "original_sha1": "d06b79c496232ae7a12e8c1bd034b37b5580202e"
+    },
+    {
+      "index": 45,
+      "file": "File:Cups10.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cups10.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Cups10.jpg",
+      "original_sha1": "29c49649940bac0a8c0dff6e1cb651f60e1b47af"
+    },
+    {
+      "index": 46,
+      "file": "File:Cups11.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cups11.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Cups11.jpg",
+      "original_sha1": "ef5138a1d6bea70661665547298e79364754ee90"
+    },
+    {
+      "index": 47,
+      "file": "File:Cups12.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cups12.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Cups12.jpg",
+      "original_sha1": "bfcbc0b7014f2041b38eb76cb7b7e253d21ad3aa"
+    },
+    {
+      "index": 48,
+      "file": "File:Cups13.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cups13.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/6/62/Cups13.jpg",
+      "original_sha1": "69b68cee5e7e09e624a53169aed26035ab04143e"
+    },
+    {
+      "index": 49,
+      "file": "File:Cups14.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cups14.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/0/04/Cups14.jpg",
+      "original_sha1": "a78389417bbcbc09e8fdeddec49332938cf48a86"
+    },
+    {
+      "index": 50,
+      "file": "File:Swords01.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Swords01.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Swords01.jpg",
+      "original_sha1": "8ec8b145cc670007aeb8020ce7940d9ba0ab40fe"
+    },
+    {
+      "index": 51,
+      "file": "File:Swords02.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Swords02.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Swords02.jpg",
+      "original_sha1": "303a13183017cca280fe5a79ddc513b00277a8b5"
+    },
+    {
+      "index": 52,
+      "file": "File:Swords03.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Swords03.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/0/02/Swords03.jpg",
+      "original_sha1": "a4490aa4f6e1751adc47a40b2860a41c1fb4c810"
+    },
+    {
+      "index": 53,
+      "file": "File:Swords04.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Swords04.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Swords04.jpg",
+      "original_sha1": "0f50aad1a018ab09ea2d3223c5175ff988688128"
+    },
+    {
+      "index": 54,
+      "file": "File:Swords05.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Swords05.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Swords05.jpg",
+      "original_sha1": "b92b4bdb92b8b8262979440366c4d7c37b9ed152"
+    },
+    {
+      "index": 55,
+      "file": "File:Swords06.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Swords06.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/2/29/Swords06.jpg",
+      "original_sha1": "295ec146bc425729ec5c7be675fd6ce3bd94c628"
+    },
+    {
+      "index": 56,
+      "file": "File:Swords07.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Swords07.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/3/34/Swords07.jpg",
+      "original_sha1": "4bb5e8567295b28c2d4956b33a0d26a83d52a2f8"
+    },
+    {
+      "index": 57,
+      "file": "File:Swords08.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Swords08.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Swords08.jpg",
+      "original_sha1": "668676cf4f43fb66c4d13641dc1cbd9bcf692bf0"
+    },
+    {
+      "index": 58,
+      "file": "File:Swords09.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Swords09.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Swords09.jpg",
+      "original_sha1": "eb3289e1366812310982a0d865910599d94154b1"
+    },
+    {
+      "index": 59,
+      "file": "File:Swords10.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Swords10.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Swords10.jpg",
+      "original_sha1": "589beb4b5e987e11b3e298b7a02a27de9bc424b6"
+    },
+    {
+      "index": 60,
+      "file": "File:Swords11.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Swords11.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Swords11.jpg",
+      "original_sha1": "a4aabf1894b6fc513a0e115b63e0b762be391b73"
+    },
+    {
+      "index": 61,
+      "file": "File:Swords12.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Swords12.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Swords12.jpg",
+      "original_sha1": "4c0d208cc07285f28587db0d3f89a6a1af62ac5b"
+    },
+    {
+      "index": 62,
+      "file": "File:Swords13.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Swords13.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Swords13.jpg",
+      "original_sha1": "e4b59f06e66bc3643d5b1a2876638af8b046e4f0"
+    },
+    {
+      "index": 63,
+      "file": "File:Swords14.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Swords14.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/3/33/Swords14.jpg",
+      "original_sha1": "69a4d993f44ecef40a8b4c4bfb5452770290130d"
+    },
+    {
+      "index": 64,
+      "file": "File:Pents01.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pents01.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Pents01.jpg",
+      "original_sha1": "3d4f8dc21e8892cd5fadbd3c748358c8984856c6"
+    },
+    {
+      "index": 65,
+      "file": "File:Pents02.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pents02.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Pents02.jpg",
+      "original_sha1": "4924c94b5553a2aff65a932f066391b47e7db517"
+    },
+    {
+      "index": 66,
+      "file": "File:Pents03.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pents03.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/4/42/Pents03.jpg",
+      "original_sha1": "ca857869e950b28e912b0a585f597d7f68112fae"
+    },
+    {
+      "index": 67,
+      "file": "File:Pents04.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pents04.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/3/35/Pents04.jpg",
+      "original_sha1": "4d9da9f40f497226ae0777923c9a38796adbe0c1"
+    },
+    {
+      "index": 68,
+      "file": "File:Pents05.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pents05.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/9/96/Pents05.jpg",
+      "original_sha1": "cbe62be71c1a110125dd55887843ce04c3827976"
+    },
+    {
+      "index": 69,
+      "file": "File:Pents06.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pents06.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Pents06.jpg",
+      "original_sha1": "cdbc8cabea9dbe863673891f6c19cd9a8310b258"
+    },
+    {
+      "index": 70,
+      "file": "File:Pents07.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pents07.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Pents07.jpg",
+      "original_sha1": "c9caaba37d822b79b329f31e7db4f13d8fd2fd9b"
+    },
+    {
+      "index": 71,
+      "file": "File:Pents08.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pents08.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/4/49/Pents08.jpg",
+      "original_sha1": "7ee1f241af3bb05d2bd81c07f2a4cd2291cc60ba"
+    },
+    {
+      "index": 72,
+      "file": "File:Pents09.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pents09.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Pents09.jpg",
+      "original_sha1": "2fd48ca167699b1e51985338711e191e23613827"
+    },
+    {
+      "index": 73,
+      "file": "File:Pents10.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pents10.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/4/42/Pents10.jpg",
+      "original_sha1": "af975248f5a406aef38a97bc58348468b3292de6"
+    },
+    {
+      "index": 74,
+      "file": "File:Pents11.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pents11.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Pents11.jpg",
+      "original_sha1": "1f8c81e2972b400c31558dfccfb13c88a0a54dc4"
+    },
+    {
+      "index": 75,
+      "file": "File:Pents12.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pents12.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Pents12.jpg",
+      "original_sha1": "4b71c7b41acda1e05bb507de542e58da16c5b41c"
+    },
+    {
+      "index": 76,
+      "file": "File:Pents13.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pents13.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/8/88/Pents13.jpg",
+      "original_sha1": "0788c5de3edff7cfb9c94795e7ef96368a636f48"
+    },
+    {
+      "index": 77,
+      "file": "File:Pents14.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pents14.jpg",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Pents14.jpg",
+      "original_sha1": "084fe9710bbd671f793ace7f11fb4c9ec5661900"
+    }
+  ],
+  "besancon": [
+    {
+      "index": 0,
+      "file": "File:TT Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:TT_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/5/54/TT_Tarot.png",
+      "original_sha1": "5c51a5425ba11a73dcbc0b1276e503a2661f1f6b"
+    },
+    {
+      "index": 1,
+      "file": "File:T1 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T1_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/9/97/T1_Tarot.png",
+      "original_sha1": "0627f9e9293f6c9324d895fadcd211870ec6c371"
+    },
+    {
+      "index": 2,
+      "file": "File:T2 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T2_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/a/ac/T2_Tarot.png",
+      "original_sha1": "4ddcb9fa803b6e113f0a9fb3f7bf2fcdc9220e37"
+    },
+    {
+      "index": 3,
+      "file": "File:T3 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T3_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/f/fd/T3_Tarot.png",
+      "original_sha1": "458e374160ee58d5a4c0d4d299f1d05518f15e26"
+    },
+    {
+      "index": 4,
+      "file": "File:T4 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T4_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/0/00/T4_Tarot.png",
+      "original_sha1": "195b84417fa36f36826cad3413ac5837b2fe86e9"
+    },
+    {
+      "index": 5,
+      "file": "File:T5 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T5_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/7/72/T5_Tarot.png",
+      "original_sha1": "271555f21274ae2e8634fe479d176e8669266a1e"
+    },
+    {
+      "index": 6,
+      "file": "File:T6 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T6_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/c/ce/T6_Tarot.png",
+      "original_sha1": "b70c7ba7041fdc613c333d76a7e7753e1a6ad2a8"
+    },
+    {
+      "index": 7,
+      "file": "File:T7 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T7_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/e/e6/T7_Tarot.png",
+      "original_sha1": "74e325777ab208b04897e5408f1b025df91182ea"
+    },
+    {
+      "index": 8,
+      "file": "File:T11 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T11_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/8/80/T11_Tarot.png",
+      "original_sha1": "aa54ea932ab38531678606a94ba7ec5963b3a0da"
+    },
+    {
+      "index": 9,
+      "file": "File:T9 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T9_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/0/06/T9_Tarot.png",
+      "original_sha1": "3d2ef3f7360ef6ca273cf53531421918b1b1b6d5"
+    },
+    {
+      "index": 10,
+      "file": "File:T10 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T10_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/e/ec/T10_Tarot.png",
+      "original_sha1": "9a36a746e957097ee71a520244e0fb17e4b94c40"
+    },
+    {
+      "index": 11,
+      "file": "File:T8 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T8_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/7/78/T8_Tarot.png",
+      "original_sha1": "c5f19150b9d179e47976ab6a0030ecd1acb625a1"
+    },
+    {
+      "index": 12,
+      "file": "File:T12 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T12_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/4/45/T12_Tarot.png",
+      "original_sha1": "2998ef240dac7389186589b81a596029b9ac5acc"
+    },
+    {
+      "index": 13,
+      "file": "File:T13 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T13_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/7/7d/T13_Tarot.png",
+      "original_sha1": "4a00d39e23206480e775c0dd4ade60dba589106c"
+    },
+    {
+      "index": 14,
+      "file": "File:T14 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T14_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/8/8f/T14_Tarot.png",
+      "original_sha1": "1e02db0192c1585a6e6c02ce4eaa5ce55fe7cc90"
+    },
+    {
+      "index": 15,
+      "file": "File:T15 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T15_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/5/57/T15_Tarot.png",
+      "original_sha1": "ad8858cc15ac8ce9938985c039bf7193ea37ba38"
+    },
+    {
+      "index": 16,
+      "file": "File:T16 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T16_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/2/26/T16_Tarot.png",
+      "original_sha1": "75824897d55cf6dc3e5a380b09b22a60cbe808d6"
+    },
+    {
+      "index": 17,
+      "file": "File:T17 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T17_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/3/38/T17_Tarot.png",
+      "original_sha1": "9c5fd98aa604fd4f4aca31218ccee9b3f1bcd3c1"
+    },
+    {
+      "index": 18,
+      "file": "File:T18 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T18_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/3/37/T18_Tarot.png",
+      "original_sha1": "3fb94092976821b9c9240bf3102a3da5d82b1873"
+    },
+    {
+      "index": 19,
+      "file": "File:T19 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T19_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/T19_Tarot.png",
+      "original_sha1": "f99ba5a6713bb3e5f75f526fdeac6751d8f10d0f"
+    },
+    {
+      "index": 20,
+      "file": "File:T20 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T20_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/T20_Tarot.png",
+      "original_sha1": "56fabbdbf8c3a9b65be60797160e2d10c14cabb2"
+    },
+    {
+      "index": 21,
+      "file": "File:T21 Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:T21_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/c/ca/T21_Tarot.png",
+      "original_sha1": "60a20d699cf69834160fa51ed190e6a2cb35b156"
+    },
+    {
+      "index": 22,
+      "file": "File:1B Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:1B_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/8/86/1B_Tarot.png",
+      "original_sha1": "86c756acd3b9067666fcd68aaae751213318d3d0"
+    },
+    {
+      "index": 23,
+      "file": "File:2B Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:2B_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/6/69/2B_Tarot.png",
+      "original_sha1": "768f95ba6a3628b5e3219c091de740e71e6b4215"
+    },
+    {
+      "index": 24,
+      "file": "File:3B Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:3B_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/6/60/3B_Tarot.png",
+      "original_sha1": "dc0af0816c95c35a62bd4b76bb0e0f3eb3c6de8f"
+    },
+    {
+      "index": 25,
+      "file": "File:4B Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:4B_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/8/86/4B_Tarot.png",
+      "original_sha1": "266711eca68ee377f131da1d0dfd700b545f81cf"
+    },
+    {
+      "index": 26,
+      "file": "File:5B Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:5B_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/3/35/5B_Tarot.png",
+      "original_sha1": "df69698090e57c829d0120f5cf3d0a645ad06e02"
+    },
+    {
+      "index": 27,
+      "file": "File:6B Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:6B_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/4/40/6B_Tarot.png",
+      "original_sha1": "7b1a7e493c7b93ffadd6a26bba39fc069ecdc976"
+    },
+    {
+      "index": 28,
+      "file": "File:7B Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:7B_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/1/13/7B_Tarot.png",
+      "original_sha1": "38e33c1b591f1a7607ede41c0fbb66a2c4bba6d3"
+    },
+    {
+      "index": 29,
+      "file": "File:8B Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:8B_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/7/70/8B_Tarot.png",
+      "original_sha1": "f0ff9a1821b30a0ebbf036105d2ef175cd519fe2"
+    },
+    {
+      "index": 30,
+      "file": "File:9B Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:9B_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/6/6f/9B_Tarot.png",
+      "original_sha1": "76b23329b776e48033f3909aa8e8a41576b50c9c"
+    },
+    {
+      "index": 31,
+      "file": "File:10B Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:10B_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/0/03/10B_Tarot.png",
+      "original_sha1": "8d1158f18c93316a334b2632ca349403eb1f44d1"
+    },
+    {
+      "index": 32,
+      "file": "File:JB Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:JB_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/JB_Tarot.png",
+      "original_sha1": "ce870044156b4813b5305419df31db643fe125ef"
+    },
+    {
+      "index": 33,
+      "file": "File:HB Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:HB_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/4/4d/HB_Tarot.png",
+      "original_sha1": "ce9563381fdec89328b907d624c7482eafa943bd"
+    },
+    {
+      "index": 34,
+      "file": "File:QB Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:QB_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/7/75/QB_Tarot.png",
+      "original_sha1": "ac61d2c7421edbc75cae849ab789fcacce6a66fd"
+    },
+    {
+      "index": 35,
+      "file": "File:KB Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:KB_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/KB_Tarot.png",
+      "original_sha1": "a1158de5cb4661cea3bad91ef31088c126edea06"
+    },
+    {
+      "index": 36,
+      "file": "File:1C Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:1C_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/7/7f/1C_Tarot.png",
+      "original_sha1": "2f4752f8de2ca62289603e583e6ce63efbc73d05"
+    },
+    {
+      "index": 37,
+      "file": "File:2C Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:2C_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/c/ca/2C_Tarot.png",
+      "original_sha1": "e8bd81d5a8e1e2d5c58351fdc7604576d383f788"
+    },
+    {
+      "index": 38,
+      "file": "File:3C Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:3C_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/f/f0/3C_Tarot.png",
+      "original_sha1": "3940bd6b4c050c9cc2a1adc14bff6e4745772e55"
+    },
+    {
+      "index": 39,
+      "file": "File:4C Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:4C_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/3/3d/4C_Tarot.png",
+      "original_sha1": "52e2e3f53e3bbffffaeec854f88f2ae7e25febc0"
+    },
+    {
+      "index": 40,
+      "file": "File:5C Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:5C_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/1/16/5C_Tarot.png",
+      "original_sha1": "ddebc096eee5ef560b05ad1d732e7265b24bbc88"
+    },
+    {
+      "index": 41,
+      "file": "File:6C Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:6C_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/b/b9/6C_Tarot.png",
+      "original_sha1": "7956f4b3c88a2fb3ab7855d947053325e40cd9f0"
+    },
+    {
+      "index": 42,
+      "file": "File:7C Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:7C_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/1/14/7C_Tarot.png",
+      "original_sha1": "bf0e06b0b43d77bbf8c778cb4d8a26c2125810f7"
+    },
+    {
+      "index": 43,
+      "file": "File:8C Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:8C_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/0/02/8C_Tarot.png",
+      "original_sha1": "1dc01748f390574564c8c173a947641462abf925"
+    },
+    {
+      "index": 44,
+      "file": "File:9C Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:9C_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/7/72/9C_Tarot.png",
+      "original_sha1": "e3a87b0dd18b416c6754d5378757e756539e7c45"
+    },
+    {
+      "index": 45,
+      "file": "File:10C Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:10C_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/5/5d/10C_Tarot.png",
+      "original_sha1": "e5e6a1872df840d86a08d358094bde7258a4cc0e"
+    },
+    {
+      "index": 46,
+      "file": "File:JC Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:JC_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/a/a9/JC_Tarot.png",
+      "original_sha1": "ca07a2834dfaa46c214c47a5731f08529c19bd8d"
+    },
+    {
+      "index": 47,
+      "file": "File:HC Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:HC_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/0/0c/HC_Tarot.png",
+      "original_sha1": "b2fe9633ada75e4cc29a44bc12140afbf846f9f4"
+    },
+    {
+      "index": 48,
+      "file": "File:QC Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:QC_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/9/9d/QC_Tarot.png",
+      "original_sha1": "867f71dc6652fe85927c5bc422803c6df7cc6133"
+    },
+    {
+      "index": 49,
+      "file": "File:KC Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:KC_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/a/aa/KC_Tarot.png",
+      "original_sha1": "93df39b0be2523254bbcbc806db4a771cf2bb899"
+    },
+    {
+      "index": 50,
+      "file": "File:1S Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:1S_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/a/ab/1S_Tarot.png",
+      "original_sha1": "fbfc8721c2281ef081e7dfe3a712b5c31c6d8b76"
+    },
+    {
+      "index": 51,
+      "file": "File:2S Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:2S_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/c/c1/2S_Tarot.png",
+      "original_sha1": "81732f33cf293cdcb99bb48a269a51786da93544"
+    },
+    {
+      "index": 52,
+      "file": "File:3S Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:3S_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/2/24/3S_Tarot.png",
+      "original_sha1": "2dbdb064b6f08a7482f8960e879274cf6ac22a29"
+    },
+    {
+      "index": 53,
+      "file": "File:4S Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:4S_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/e/e9/4S_Tarot.png",
+      "original_sha1": "ce29ca37803ca8237c7847bc647c7b642e5321a8"
+    },
+    {
+      "index": 54,
+      "file": "File:5S Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:5S_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/2/2a/5S_Tarot.png",
+      "original_sha1": "dc9a88584ef1bcbcefbaf3d93af8b9c4143afb07"
+    },
+    {
+      "index": 55,
+      "file": "File:6S Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:6S_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/e/e9/6S_Tarot.png",
+      "original_sha1": "76596b9eb4b825623f9b0b7c998b1f9197ef9a2c"
+    },
+    {
+      "index": 56,
+      "file": "File:7S Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:7S_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/4/4a/7S_Tarot.png",
+      "original_sha1": "c8999822ca0fa40f954ab4935a93d678c47e0844"
+    },
+    {
+      "index": 57,
+      "file": "File:8S Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:8S_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/1/13/8S_Tarot.png",
+      "original_sha1": "6c96c9ed75e64c129411bf5f2872b9f4a5f2af34"
+    },
+    {
+      "index": 58,
+      "file": "File:9S Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:9S_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/1/16/9S_Tarot.png",
+      "original_sha1": "0743468877d08579e9b6f547957f143af21bab69"
+    },
+    {
+      "index": 59,
+      "file": "File:10S Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:10S_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/3/3d/10S_Tarot.png",
+      "original_sha1": "3d4e05dfc1664ff83c96677569968e5baec7d62d"
+    },
+    {
+      "index": 60,
+      "file": "File:JS Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:JS_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/f/fa/JS_Tarot.png",
+      "original_sha1": "4245612ba598d0b65e354c259109a98ef491a4ed"
+    },
+    {
+      "index": 61,
+      "file": "File:HS Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:HS_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/c/c5/HS_Tarot.png",
+      "original_sha1": "8508b9c567dc26fabf853a96c7213a97ed1da66c"
+    },
+    {
+      "index": 62,
+      "file": "File:QS Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:QS_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/QS_Tarot.png",
+      "original_sha1": "8f6958c1f6ed4a10f280d8c6babc5ed2a46e3332"
+    },
+    {
+      "index": 63,
+      "file": "File:KS Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:KS_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/9/9f/KS_Tarot.png",
+      "original_sha1": "9beb6df5711f96a221f171adf5b322f3b8599f1d"
+    },
+    {
+      "index": 64,
+      "file": "File:1P Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:1P_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/6/62/1P_Tarot.png",
+      "original_sha1": "54f505d2aec3089adc8745de73f9cc3f14e1defe"
+    },
+    {
+      "index": 65,
+      "file": "File:2P Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:2P_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/9/98/2P_Tarot.png",
+      "original_sha1": "894c3113dcf157d62adfe56244fe9122d679c91e"
+    },
+    {
+      "index": 66,
+      "file": "File:3P Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:3P_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/3P_Tarot.png",
+      "original_sha1": "68ac5f72f1f5f894931d02cd8640ef2c30dd4b01"
+    },
+    {
+      "index": 67,
+      "file": "File:4P Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:4P_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/3/3a/4P_Tarot.png",
+      "original_sha1": "f6b9501c65625770e54e0295e5221ba814a6c037"
+    },
+    {
+      "index": 68,
+      "file": "File:5P Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:5P_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/e/e6/5P_Tarot.png",
+      "original_sha1": "38ed6529ae1119aafb991ad0a09d89e2e4f3df36"
+    },
+    {
+      "index": 69,
+      "file": "File:6P Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:6P_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/5/56/6P_Tarot.png",
+      "original_sha1": "119f64ac97968311e3af76cb4ac9d05fb00c1757"
+    },
+    {
+      "index": 70,
+      "file": "File:7P Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:7P_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/0/03/7P_Tarot.png",
+      "original_sha1": "454d3bf8d20e98ebccf4b41436d9679da85cda2e"
+    },
+    {
+      "index": 71,
+      "file": "File:8P Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:8P_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/3/37/8P_Tarot.png",
+      "original_sha1": "9a70fff8aca2d1aa6b57edd804645cf077a7c3f9"
+    },
+    {
+      "index": 72,
+      "file": "File:9P Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:9P_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/5/57/9P_Tarot.png",
+      "original_sha1": "f3aafdf7bf2a7aa699223944ef6c525895dd96fb"
+    },
+    {
+      "index": 73,
+      "file": "File:10P Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:10P_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/4/46/10P_Tarot.png",
+      "original_sha1": "b3ea8543d0737193fb00b4cd10dae81977698b47"
+    },
+    {
+      "index": 74,
+      "file": "File:JP Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:JP_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/JP_Tarot.png",
+      "original_sha1": "49066397aebb6f31aa7257e501f3940950d78ea3"
+    },
+    {
+      "index": 75,
+      "file": "File:HP Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:HP_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/f/f8/HP_Tarot.png",
+      "original_sha1": "64638eae229658ad0e9619d87163326f943efda4"
+    },
+    {
+      "index": 76,
+      "file": "File:QP Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:QP_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/c/ce/QP_Tarot.png",
+      "original_sha1": "60f84e527d2ab07b4a57a334e0261dd5e3efb51a"
+    },
+    {
+      "index": 77,
+      "file": "File:KP Tarot.png",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:KP_Tarot.png",
+      "catalog_image": "https://upload.wikimedia.org/wikipedia/commons/9/97/KP_Tarot.png",
+      "original_sha1": "cdbd3c90d5df81cf8ef2d936e851c124c3cce01c"
+    }
+  ],
+  "vieville": [
+    {
+      "index": 0,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (101 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(101_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/00_Le_Mat.jpg",
+      "source_sha256": "14e79f59e673f38a8aa40fbe97f00118a9726b3ed9e395f4711800e152fd93fb"
+    },
+    {
+      "index": 1,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (001 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(001_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/01_Le_Bateleur.jpg",
+      "source_sha256": "d64130896966b6e9cc86f20ef44102ff00c9a7e9e6262ede804a6642ebf4c88c"
+    },
+    {
+      "index": 2,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (003 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(003_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/02_La_Papesse.jpg",
+      "source_sha256": "3e761bc49a8ea5444098b511c791a9f38b29aad9d0ac2509aae91dbe9087eb11"
+    },
+    {
+      "index": 3,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (005 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(005_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/03_L_Imperatrice.jpg",
+      "source_sha256": "34b5246464691d87209135878d283bae901b3611577c2fd1fe9f38391dd665f8"
+    },
+    {
+      "index": 4,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (007 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(007_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/04_L_Empereur.jpg",
+      "source_sha256": "ceb4612055f8920ecbadd4329968e0de7b225aa34f0457a62d0010ed128af052"
+    },
+    {
+      "index": 5,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (009 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(009_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/05_Le_Pape.jpg",
+      "source_sha256": "e24daec3eb4acb67b9b2e7e30b1f7d73b5ab39b1e27c2b68e886da731f5b7f89"
+    },
+    {
+      "index": 6,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (011 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(011_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/06_L_Amoureux.jpg",
+      "source_sha256": "7cb11c38f32d76247bf78190d2b0cab0ec40599ebd4072163b9d279bc1a2cb2e"
+    },
+    {
+      "index": 7,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (015 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(015_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/08_Le_Chariot.jpg",
+      "source_sha256": "9b9381726b59f9b9284c0851daf0ebf5d80f55bacea92da761c2a6bcbc7bfb67"
+    },
+    {
+      "index": 8,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (017 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(017_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/09_La_Force.jpg",
+      "source_sha256": "77ae1f3c1764dabc624d8d9ebe46778c86983fb2e35d6634250ff959f50ba817"
+    },
+    {
+      "index": 9,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (021 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(021_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/11_L_Ermite.jpg",
+      "source_sha256": "69169509afb09f386da7ba8e5d2e19fa49aec028c88211a9fc2054dd52d5dd5b"
+    },
+    {
+      "index": 10,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (019 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(019_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/10_La_Roue_de_Fortune.jpg",
+      "source_sha256": "5b51e80a3e78b879f8bb06c4f6d5147aca723bb60703370dd003f06aa0237106"
+    },
+    {
+      "index": 11,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (013 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(013_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/07_La_Justice.jpg",
+      "source_sha256": "ca2b82cfdfad91c17e561ced094b84702006004756fb57a05529a67d81d3b97c"
+    },
+    {
+      "index": 12,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (023 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(023_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/12_Le_Pendu.jpg",
+      "source_sha256": "325233e3f58735de0901016881908064be5439be9a1ae01bfb8ab0f7ed289fea"
+    },
+    {
+      "index": 13,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (025 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(025_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/13_La_Mort.jpg",
+      "source_sha256": "f1c5551fb446c639f19baeb56ddaa2f1440df39a5ec6de7017323e493b09271d"
+    },
+    {
+      "index": 14,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (027 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(027_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/14_Temperance.jpg",
+      "source_sha256": "4d5611d8f830bddf000203a45675ea32c258f6997202b167f1a32c700a188314"
+    },
+    {
+      "index": 15,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (029 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(029_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/15_Le_Diable.jpg",
+      "source_sha256": "d20f4905610a4130a3c0136c6c6831f7f01dac371bf2a4f0cd4840105a451179"
+    },
+    {
+      "index": 16,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (031 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(031_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/16_La_Maison_Dieu.jpg",
+      "source_sha256": "316beaf3e49bfb27364c8dfb271cfd577ebaa441570996abab26875a138535b3"
+    },
+    {
+      "index": 17,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (033 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(033_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/17_L_Etoile.jpg",
+      "source_sha256": "efbbe63d01c22520a054c67363f09c79513e634ba2e6585a493b8ab758eb9b63"
+    },
+    {
+      "index": 18,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (035 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(035_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/18_La_Lune.jpg",
+      "source_sha256": "69a9aa851b37270a91cf2721e7da070f3e26a0ca3bb21138af940d5096972e1c"
+    },
+    {
+      "index": 19,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (037 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(037_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/19_Le_Soleil.jpg",
+      "source_sha256": "e7434993dff5b3913ed6f14b881d0db3c9c3d2aefe8a108e26023789b34e2891"
+    },
+    {
+      "index": 20,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (039 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(039_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/20_Le_Jugement.jpg",
+      "source_sha256": "9ca08316601582e9ddad7580eac5a97729b979cd8caf946ca962a7f0239ec0d6"
+    },
+    {
+      "index": 21,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (041 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(041_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/21_Le_Monde.jpg",
+      "source_sha256": "5044e58b7c4223310910dc94a212cc624c62e0a8d732915a80152e002b680bc6"
+    },
+    {
+      "index": 22,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (051 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(051_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Wands01.jpg",
+      "source_sha256": "81a6bb2b4d211062d8c0f2ab129abe5bf60827f55e75747544ce6d646786406c"
+    },
+    {
+      "index": 23,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (103 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(103_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Wands02.jpg",
+      "source_sha256": "82814fd5ceb51ac62ded366eede7d2e04167a40c7cabbb3a5ae9880422a918fe"
+    },
+    {
+      "index": 24,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (105 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(105_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Wands03.jpg",
+      "source_sha256": "61f07bd208232bb610a35665a2cda132a17728893d0666f0165f5b6efdf52ed8"
+    },
+    {
+      "index": 25,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (107 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(107_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Wands04.jpg",
+      "source_sha256": "9b0679bcf8652faedf3a13ca44b9c172bfb4b036f182df1be1246cb95d073bea"
+    },
+    {
+      "index": 26,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (109 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(109_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Wands05.jpg",
+      "source_sha256": "626cc8d5cd158eb3c8ae2154e36340ee4dec349c9f9e56334d8e25711d6b99f2"
+    },
+    {
+      "index": 27,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (111 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(111_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Wands06.jpg",
+      "source_sha256": "3fa578d67edfa98431ee6a8457b5b4228b74f3934ab4fb14e4c58e8cff1af5fc"
+    },
+    {
+      "index": 28,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (113 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(113_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Wands07.jpg",
+      "source_sha256": "ef13ff2b1ae38573f7532592d71d5815558549ebf9caca745b9d705f41311c33"
+    },
+    {
+      "index": 29,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (115 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(115_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Wands08.jpg",
+      "source_sha256": "bd4dcd2541a79f9df40fd7bd4ada04351236ebcc5612654d151bf924ae43b56f"
+    },
+    {
+      "index": 30,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (117 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(117_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Wands09.jpg",
+      "source_sha256": "553243ba6262c68de95dbf0aa99e89da2de47a6980b5cfc2840bb5865bb1bd56"
+    },
+    {
+      "index": 31,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (119 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(119_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Wands10.jpg",
+      "source_sha256": "adf3860a41160da86e57f0f6de28c608a85ea2ca0b061c223e179de6d42f8b41"
+    },
+    {
+      "index": 32,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (127 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(127_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Wands11.jpg",
+      "source_sha256": "1c74c2ef60f8514cff1bd22d0820a6e197cf8b92bc41b8100437c99e2e493ded"
+    },
+    {
+      "index": 33,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (125 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(125_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Wands12.jpg",
+      "source_sha256": "4ad60f3fdbb51510bb692ab6769e95ec0b3368221786571ded12bb9fd5dcb57d"
+    },
+    {
+      "index": 34,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (123 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(123_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Wands13.jpg",
+      "source_sha256": "3d03bf43b173e81bdf285e750f0ac6005cb47935aa1ece55ca9621c59c30f5a6"
+    },
+    {
+      "index": 35,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (121 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(121_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Wands14.jpg",
+      "source_sha256": "d2cd7cf5c241673b35c1b84405968f39e1cdac7bfac2e1b17e9eda87776726b1"
+    },
+    {
+      "index": 36,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (129 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(129_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Cups01.jpg",
+      "source_sha256": "0741d488235f9a02da3a486159a07737b8c6243a3a10a5bd740f7ad595551d4d"
+    },
+    {
+      "index": 37,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (131 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(131_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Cups02.jpg",
+      "source_sha256": "18f786bed3e8e70ea8f37c44496082a9f4e78de0efe104ee0cf5b88085b01604"
+    },
+    {
+      "index": 38,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (133 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(133_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Cups03.jpg",
+      "source_sha256": "bc5981513cb9e1e706ee152d5e8ac8a32c3846b0a02c268ee0799fd3b8b3ac37"
+    },
+    {
+      "index": 39,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (135 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(135_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Cups04.jpg",
+      "source_sha256": "33fcf636d737a4236f0be0c7431f1cfe73aefc51163586d44c40daef17990874"
+    },
+    {
+      "index": 40,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (137 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(137_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Cups05.jpg",
+      "source_sha256": "864f9c3d7566f5a923f6231b994e1fd997dafe9039740ccbf6567ebe303a2407"
+    },
+    {
+      "index": 41,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (139 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(139_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Cups06.jpg",
+      "source_sha256": "d06b5f74c9d01701b73149beb12a9af95df63bf6e35584bab2210f511b19a2c6"
+    },
+    {
+      "index": 42,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (141 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(141_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Cups07.jpg",
+      "source_sha256": "99eb44791445efca500eef3ff57353eba1c13f2eee88310897a95f3f8893b54c"
+    },
+    {
+      "index": 43,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (143 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(143_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Cups08.jpg",
+      "source_sha256": "5e54b4e2858fa80ae35000a58eeb751790922dcb04b6f9c871af289d5c8823fe"
+    },
+    {
+      "index": 44,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (145 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(145_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Cups09.jpg",
+      "source_sha256": "33fac92c1c1c4ca419e0dea6ef6e6fe0b99fad5cac1cfcdb5b15f0134143a04f"
+    },
+    {
+      "index": 45,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (147 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(147_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Cups10.jpg",
+      "source_sha256": "453e83dcceeed88c0db3fb27bc753f827456536d5607a6b87969d5e163cc1050"
+    },
+    {
+      "index": 46,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (155 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(155_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Cups11.jpg",
+      "source_sha256": "e03a0c400413d066f52e1d8b5817b2d30b4a7549b3679b11c62aed8d31672a10"
+    },
+    {
+      "index": 47,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (153 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(153_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Cups12.jpg",
+      "source_sha256": "9199af48681e7a6334464f2c3f2296db89cfc16f895795e5a0cd7668564c63b6"
+    },
+    {
+      "index": 48,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (151 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(151_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Cups13.jpg",
+      "source_sha256": "2d3477a7102361c6abe6b8062304b338f2e913632297019c93fd5fb751da8508"
+    },
+    {
+      "index": 49,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (149 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(149_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Cups14.jpg",
+      "source_sha256": "7abacda6e715d19f9c3829c67268c7a691ef47c16b906050a40c618e72f73d7c"
+    },
+    {
+      "index": 50,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (053 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(053_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Swords01.jpg",
+      "source_sha256": "5e4b99806e381a8bc850648afbbc0f4d3c311872816c01a901a2309174b600ec"
+    },
+    {
+      "index": 51,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (057 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(057_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Swords02.jpg",
+      "source_sha256": "40a1a8ce0b239f3cfa34a03309bdebd603bc70a4592df28f8f7e06edd37bcc48"
+    },
+    {
+      "index": 52,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (055 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(055_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Swords03.jpg",
+      "source_sha256": "84d85fdc1760c759b84503b68a8d3a5ca58f3033986044993ae939d15ba2ab57"
+    },
+    {
+      "index": 53,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (059 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(059_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Swords04.jpg",
+      "source_sha256": "581811e3fbd63301756ca516899ed7e3a8859ccebe4559f33e0b3912b21675e6"
+    },
+    {
+      "index": 54,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (061 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(061_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Swords05.jpg",
+      "source_sha256": "2d24e5d0cee36fcf713cf83f0c3759ed09ab40a74f2e034e1fd022d90ddb4778"
+    },
+    {
+      "index": 55,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (063 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(063_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Swords06.jpg",
+      "source_sha256": "c9d202a82efd2376a016baf47e3ab51b68606823270b27ddb4da1b3863e18f09"
+    },
+    {
+      "index": 56,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (065 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(065_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Swords07.jpg",
+      "source_sha256": "a9844c19f8ed850a0816b4ab80f82fcf255280ee2011b0f117ea6d894dc29c13"
+    },
+    {
+      "index": 57,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (067 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(067_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Swords08.jpg",
+      "source_sha256": "88c8f1dd052bdb736de2824ce47ee370e0470c70889cd094ba5cd8d4f25fba8e"
+    },
+    {
+      "index": 58,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (069 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(069_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Swords09.jpg",
+      "source_sha256": "f01f359fbfc80fc45ead651bd9c7e7462bf3cd5dbc84ab13c2f43da525fd762d"
+    },
+    {
+      "index": 59,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (071 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(071_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Swords10.jpg",
+      "source_sha256": "938504269f9fcf9b84b0b7e5d48eeb3c96da96809b34d7c37abf57bed59812c5"
+    },
+    {
+      "index": 60,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (049 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(049_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Swords11.jpg",
+      "source_sha256": "6cda21778362edfe06ef551ef29f2cab89ed15cd8009c403b9c0a44b89238d94"
+    },
+    {
+      "index": 61,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (047 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(047_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Swords12.jpg",
+      "source_sha256": "d2c9217a596926ea9e733bed9c81da269c0d986d0e4e36d38d35a3dce5a3b6f3"
+    },
+    {
+      "index": 62,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (045 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(045_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Swords13.jpg",
+      "source_sha256": "02522cb383dec2ed128e357a8dcf744ceb5ad654c9acd61e3e7ec0e1a1d64b0e"
+    },
+    {
+      "index": 63,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (043 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(043_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Swords14.jpg",
+      "source_sha256": "9c8ee9ab1c65d677ad0ad802884b6fd911e6eb8cbadc98fa63a3262328e3983d"
+    },
+    {
+      "index": 64,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (073 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(073_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Pents01.jpg",
+      "source_sha256": "c3a9a721daa03656ce95f7e1df8a0e6ff9a3386d6991c53440ff0c2275e9a163"
+    },
+    {
+      "index": 65,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (075 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(075_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Pents02.jpg",
+      "source_sha256": "a7bf2387c054dceea0ccb6cee45b1ff6063234459a5c2a8c9b3e11619a0fef78"
+    },
+    {
+      "index": 66,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (077 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(077_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Pents03.jpg",
+      "source_sha256": "ed2412629f92f5eb880b4b0da9c3bf4fdbdae43707a6bc418369f85f1db64ddf"
+    },
+    {
+      "index": 67,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (079 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(079_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Pents04.jpg",
+      "source_sha256": "6025b499dc74bb664d6593ec9601e2d6b70aa50a8da4311398d5992b04cb08ee"
+    },
+    {
+      "index": 68,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (081 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(081_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Pents05.jpg",
+      "source_sha256": "66de049154e1bfe1177c5d62c3ed77229a40e2eb854c316907b91f17534438f1"
+    },
+    {
+      "index": 69,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (083 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(083_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Pents06.jpg",
+      "source_sha256": "625a713ceec5410afa31f5a20b19cbef9ab2484c94d813dfe6fb0e0040b63d26"
+    },
+    {
+      "index": 70,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (085 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(085_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Pents07.jpg",
+      "source_sha256": "db23c47bd00332dbb19a1169f5165532e85de1aefdc67606c89afdef2a8ef1ba"
+    },
+    {
+      "index": 71,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (087 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(087_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Pents08.jpg",
+      "source_sha256": "de9ba1f9447a39b29ff2ed4b9dcc70f407f6210d5e1d8f701d4b68789e224bc4"
+    },
+    {
+      "index": 72,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (089 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(089_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Pents09.jpg",
+      "source_sha256": "348a879b72be8a065f0f23208e8aca3b7d8dae5ee631349e3903cd92374e3f52"
+    },
+    {
+      "index": 73,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (091 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(091_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Pents10.jpg",
+      "source_sha256": "0af9dc05cef346599bac709731341e45e27155f75c5f46a4249b859bf6afe70c"
+    },
+    {
+      "index": 74,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (099 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(099_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Pents11.jpg",
+      "source_sha256": "361d8a8166f423f03190bbcfef21c1ee75ffa68399cc335094f9a14f85166a5a"
+    },
+    {
+      "index": 75,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (097 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(097_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Pents12.jpg",
+      "source_sha256": "6399dd984f8713cc0dce4bb56f45a861147bf8c206fc753bfe635765657e9ab9"
+    },
+    {
+      "index": 76,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (095 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(095_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Pents13.jpg",
+      "source_sha256": "4c265be7f1804834fad93fee8cdc76867215f783ae45dedfe180e8fbf1cc1c7a"
+    },
+    {
+      "index": 77,
+      "file": "File:Jeu de tarot à enseignes italiennes dit \"tarot Viéville\" - jeu de cartes, estampe - btv1b10510963k (093 of 156).jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_%C3%A0_enseignes_italiennes_dit_%22tarot_Vi%C3%A9ville%22_-_jeu_de_cartes,_estampe_-_btv1b10510963k_(093_of_156).jpg",
+      "mirror_source": "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/vieville/full/Pents14.jpg",
+      "source_sha256": "9867bfe175f37951034ef0a995cb54bdb6f178b4fadc44d08c9440967aa7082f"
+    }
+  ]
+}

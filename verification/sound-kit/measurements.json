@@ -1,0 +1,86 @@
+{
+  "realm-travel": {
+    "duration_seconds": 1.65,
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "sample_format": "16-bit PCM",
+    "peak_dbfs": -9.0,
+    "rms_dbfs": -24.43,
+    "first_sample": -0.0,
+    "last_sample": 0.0,
+    "bytes": 79244,
+    "source": "deterministic oscillator synthesis and seeded noise; no recordings or external samples"
+  },
+  "gateway-arrival": {
+    "duration_seconds": 1.9,
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "sample_format": "16-bit PCM",
+    "peak_dbfs": -9.0,
+    "rms_dbfs": -22.73,
+    "first_sample": 0.0,
+    "last_sample": -0.0,
+    "bytes": 91244,
+    "source": "deterministic oscillator synthesis and seeded noise; no recordings or external samples"
+  },
+  "milestone-light": {
+    "duration_seconds": 2.2,
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "sample_format": "16-bit PCM",
+    "peak_dbfs": -9.0,
+    "rms_dbfs": -23.66,
+    "first_sample": 0.0,
+    "last_sample": -0.0,
+    "bytes": 105644,
+    "source": "deterministic oscillator synthesis and seeded noise; no recordings or external samples"
+  },
+  "crystal-selection": {
+    "duration_seconds": 0.82,
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "sample_format": "16-bit PCM",
+    "peak_dbfs": -9.5,
+    "rms_dbfs": -20.96,
+    "first_sample": 0.0,
+    "last_sample": -0.0,
+    "bytes": 39404,
+    "source": "deterministic oscillator synthesis and seeded noise; no recordings or external samples"
+  },
+  "star-glimmer": {
+    "duration_seconds": 1.05,
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "sample_format": "16-bit PCM",
+    "peak_dbfs": -9.75,
+    "rms_dbfs": -20.95,
+    "first_sample": 0.0,
+    "last_sample": -0.0,
+    "bytes": 50444,
+    "source": "deterministic oscillator synthesis and seeded noise; no recordings or external samples"
+  },
+  "focus-whoosh": {
+    "duration_seconds": 1.65,
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "sample_format": "16-bit PCM",
+    "peak_dbfs": -9.0,
+    "rms_dbfs": -22.76,
+    "first_sample": 0.0,
+    "last_sample": 0.0,
+    "bytes": 79244,
+    "source": "deterministic oscillator synthesis and seeded noise; no recordings or external samples"
+  },
+  "starforge-customize": {
+    "duration_seconds": 1.45,
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "sample_format": "16-bit PCM",
+    "peak_dbfs": -9.27,
+    "rms_dbfs": -20.92,
+    "first_sample": 0.0,
+    "last_sample": 0.0,
+    "bytes": 69644,
+    "source": "deterministic oscillator synthesis and seeded noise; no recordings or external samples"
+  }
+}

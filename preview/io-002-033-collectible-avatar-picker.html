@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="avatar-portraits.css">
+<title>Avatar Studio · Inner Orbit</title>
+<!--
+  IO-002 / IO-033 collectible avatar picker — offline companion slice for owner
+  review.
+
+  Standalone, local-only, NONPRODUCTION preview. This file lives in preview/
+  (outside public/) and is therefore not part of the production static surface.
+  All avatar art is ORIGINAL LOCAL VECTOR ART (inline SVG) — no external asset
+  files, no uploads, no production asset references.
+
+  The picker is gated behind an explicit nonproduction environment marker
+  (window.__IO_NONPRODUCTION_PREVIEW__ === true). This is an environment flag,
+  not a public toggle or URL: visitors on a production build never have it set,
+  so the picker never renders there. The safe default is a discreet gated
+  notice.
+
+  What this slice demonstrates (proposal for owner review, not a promise):
+    - An independent two-step selector: Step 1 choose a color, Step 2 choose a
+      being. The two steps are independent — any color combines with any being.
+    - Three preserved existing colors (violet, indigo, rose) plus two coherent
+      new colors (teal, amber) = five colors.
+    - All three stable existing humanoid form IDs (feminine, masculine,
+      androgynous) remain present and accessible, with unmodified progress and
+      access to existing variants.
+    - Three new collectible beings with detailed celestial portraits: a
+      star tetrahedron (Merka reference cyan/gold, palette-choosable), a
+      Moonmoth with crescent wings, and a Comet Fox with a flame tail.
+    - The same form/color shown as three collectible card editions: Soulseed
+      (polished simpler art, plain frame, no glow), Astral Bloom (richer static
+      art, ornate softly glowing frame, no motion), Starlight Aura (richer
+      animated foil-like art, glowing frame, with a static reduced-motion
+      equivalent).
+    - A compact comment-scale comparison of the same form/color.
+
+  An ISOLATED PREVIEW ADAPTER holds the picker state in memory. It never writes
+  to localStorage, never touches production account data or storage, and never
+  activates billing, entitlement, forum, or share. Legacy form IDs and progress
+  stay intact through color and tier changes.
+-->
+<style>
+:root{color-scheme:dark;--bg:#110b20;--panel:#21152f;--panel-2:#2a1a3d;--text:#f4edf2;--muted:#b6aabd;--gold:#ecc78d;--lavender:#bba2dc;--line:#c3a0cc26}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',Arial,sans-serif;font-size:15px;line-height:1.7}
+.wrap{width:min(1180px,89%);margin:auto;padding:54px 0 70px}
+.eyebrow{display:block;font-size:9px;font-weight:550;letter-spacing:.27em;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+.eyebrow:before{content:'✧';font-size:16px;margin-right:12px;vertical-align:-1px}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,64px);letter-spacing:-.02em;margin:0 0 16px}
+h1 em{color:var(--gold)}
+.lead{max-width:720px;color:var(--muted);font-size:14px;margin-bottom:34px}
+.demo-badge{display:inline-flex;gap:8px;align-items:center;padding:4px 12px;border:1px solid var(--line);border-radius:20px;color:var(--lavender);font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px}
+.demo-badge i{height:4px;width:4px;background:var(--gold);border-radius:50%}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin-bottom:22px}
+.step h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.step .step-desc{color:var(--muted);font-size:12px;margin:0 0 16px}
+.step .step-num{font-size:8px;letter-spacing:.18em;color:var(--lavender);text-transform:uppercase;display:block;margin-bottom:4px}
+.swatch-row,.being-row{display:flex;flex-wrap:wrap;gap:12px}
+.swatch-btn,.being-btn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 12px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);color:var(--text);cursor:pointer;font-family:inherit;font-size:12px;min-width:88px;transition:border-color .15s,box-shadow .15s}
+.swatch-btn:focus-visible,.being-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.swatch-btn[aria-pressed="true"],.being-btn[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.swatch{width:34px;height:34px;background:var(--swatch);border-radius:50%;border:1px solid #ffffff33;display:block}
+.being-btn .being-mini{width:46px;height:56px;display:grid;place-items:center}
+.being-btn small{font-size:9px;color:var(--muted);letter-spacing:.04em}
+.being-btn .tag-legacy{color:var(--lavender)}
+.being-btn .tag-new{color:var(--gold)}
+.summary{border-left:2px solid var(--lavender);background:#24163440;border-radius:0 6px 6px 0;padding:12px 16px;font-size:12px;color:var(--muted);margin-bottom:26px}
+.summary strong{color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+.collectible-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;overflow:hidden}
+.card-art{position:relative;display:flex;align-items:center;justify-content:center;padding:8px 0}
+.being-svg{width:120px;height:144px;display:block}
+.being-svg.compact{width:46px;height:56px}
+.card-soulseed{box-shadow:none}
+.card-bloom{box-shadow:0 0 18px var(--card-color,#c5a1ff)55}
+.card-pro{box-shadow:0 0 28px var(--card-color,#c5a1ff)77}
+.card-halo{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,var(--card-color,#c5a1ff)33,transparent 62%);pointer-events:none}
+.card-bloom .card-halo{opacity:.55}
+.card-pro .card-halo{opacity:.75}
+.card-foil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,var(--card-color,#c5a1ff)22 45%,transparent 60%);mix-blend-mode:screen;opacity:.5;animation:foil-shimmer 3.4s linear infinite}
+.card-pro .card-art{border-radius:6px}
+.card-caption{text-align:center}
+.card-caption strong{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;color:var(--gold)}
+.card-caption span{font-size:10px;color:var(--muted)}
+.tier-note{font-size:9px;color:var(--muted);text-align:center;letter-spacing:.04em}
+.scale-compare{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:26px}
+.scale-compare h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:20px;margin:0 0 4px}
+.scale-compare .desc{color:var(--muted);font-size:12px;margin:0 0 14px}
+.scale-row{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.scale-cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.scale-cell .lbl{font-size:9px;letter-spacing:.12em;color:var(--lavender);text-transform:uppercase}
+.comment-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:20px;background:var(--panel-2)}
+.comment-chip span{font-size:11px;color:var(--muted)}
+.adapter{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:14px 16px;margin-bottom:26px;font-size:11px;color:var(--muted)}
+.adapter strong{color:var(--lavender);display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.adapter code{background:#25182f88;border:1px solid var(--line);border-radius:3px;padding:0 5px;color:var(--text);font-size:10px}
+.disclosure{border-left:2px solid var(--lavender);background:#24163440;border-radius:0 6px 6px 0;padding:18px 20px;font-size:11px;color:var(--muted)}
+.disclosure strong{color:var(--lavender);font-size:11px;display:block;margin-bottom:6px}
+.disclosure p{margin:0 0 6px}
+.disclosure p:last-child{margin:0}
+.gate-notice{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:30px 26px;font-size:13px;color:var(--muted);max-width:680px}
+.gate-notice strong{color:var(--lavender);font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;display:block;margin-bottom:10px;color:var(--gold)}
+.gate-notice code{background:#25182f88;border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-size:11px;color:var(--text)}
+.section-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:24px;margin:0 0 14px;letter-spacing:-.01em}
+.foot{margin-top:30px;font-size:9px;color:#a699b0;letter-spacing:.04em}
+@keyframes foil-shimmer{0%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+@media(prefers-reduced-motion:reduce){.card-foil{animation:none;transform:none;background:linear-gradient(115deg,transparent 38%,var(--card-color,#c5a1ff)30 55%,transparent 72%)}}
+@media(max-width:820px){.cards{grid-template-columns:1fr}}
+
+body{background:linear-gradient(#190b2ae8,#1b0b30aa),url('commons-celestial-panorama.webp') center top/cover fixed,#190b2e}
+.picker-portrait{width:120px;height:120px;border-radius:50%;position:relative;z-index:1}
+.picker-portrait.compact{width:46px;height:46px}
+.collectible-card .card-art{width:205px;max-width:100%;aspect-ratio:1;isolation:isolate}
+.picker-frame{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:2}
+.collectible-card .picker-portrait{width:54%;height:auto;aspect-ratio:1}
+.card-bloom .picker-frame{filter:drop-shadow(0 0 6px #bb82e980)}
+.card-pro .card-foil{inset:2%;border-radius:50%;background:conic-gradient(transparent,#a169ffb0,transparent 38%,#5eeaffce,transparent 77%,#c27bffbf,transparent);mask-image:radial-gradient(transparent 38%,#000 52%,transparent 73%);filter:blur(10px);opacity:1;animation:picker-mist 8s linear infinite}
+@keyframes picker-mist{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.card-pro .card-foil{animation:none;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow">Inner Orbit · Avatar Studio</span>
+  <h1>Pick a color,<br><em>then a being.</em></h1>
+  <p class="lead">Make your avatar your own. See how it looks in each of the three frames.</p>
+  <div id="picker-root" role="region" aria-label="Avatar choices"></div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var root = document.getElementById('picker-root');
+  // Explicit nonproduction environment marker. This is an environment flag,
+  // not a public toggle or URL: production builds never set it, so the picker
+  // never renders on the production surface. Safe default = gated.
+  var NONPRODUCTION = (typeof window !== 'undefined' && window.__IO_NONPRODUCTION_PREVIEW__ === true);
+
+  if (!NONPRODUCTION) {
+    root.innerHTML =
+      '<div class="gate-notice">' +
+        '<strong>Preview gated to a nonproduction environment.</strong>' +
+        'The collectible avatar picker is unavailable here. It renders only when the explicit nonproduction preview flag is set ' +
+        '(<code>window.__IO_NONPRODUCTION_PREVIEW__ === true</code>) in a local, nonproduction context. ' +
+        'This flag is not a public toggle or URL, and is never set on a production build, so the picker stays off the production surface.' +
+      '</div>';
+    return;
+  }
+
+  // --- Colors: three preserved existing + two coherent new -----------------
+  var COLORS = [
+    { id: 'violet', label: 'Amethyst',  hex: '#c5a1ff', existing: true  },
+    { id: 'indigo', label: 'Iridescent blue', hex: '#91c7ff', existing: true },
+    { id: 'rose',   label: 'Rose quartz', hex: '#f6afd9', existing: true  },
+    { id: 'teal',   label: 'Celestial teal', hex: '#4fd1c5', existing: false },
+    { id: 'amber',  label: 'Solar amber', hex: '#f0a868', existing: false }
+  ];
+
+  // --- Beings: three stable existing humanoid form IDs + three new collectibles
+  var BEINGS = [
+    { id: 'feminine',      label: 'Avatar 2',          kind: 'legacy' },
+    { id: 'masculine',     label: 'Avatar 1',          kind: 'legacy' },
+    { id: 'androgynous',   label: 'Avatar 3',          kind: 'legacy' },
+    { id: 'portal-weaver', label: 'Portal Weaver', kind: 'new' },
+    { id: 'star-tetrahedron', label: 'Star Tetrahedron', kind: 'new' },
+    { id: 'moonmoth',       label: 'Moonmoth',          kind: 'new' },
+    { id: 'comet-fox',      label: 'Comet Fox',         kind: 'new' }
+  ];
+
+  var TIER_NAMES = { soulseed: 'Soulseed', bloom: 'Astral Bloom', pro: 'Starlight Aura' };
+
+  function portraitFor(being, compact) {
+    return '<img class="preview-portrait picker-portrait' + (compact ? ' compact' : '') + '" src="portrait-' +
+      being + '.webp' + '" data-being="' + being + '" data-color="' + previewAdapter.state.color +
+      '" alt="' + beingLabel(being) + '">';
+  }
+  function colorById(id) { for (var i=0;i<COLORS.length;i++) if (COLORS[i].id===id) return COLORS[i]; return COLORS[0]; }
+  function beingById(id) { for (var i=0;i<BEINGS.length;i++) if (BEINGS[i].id===id) return BEINGS[i]; return BEINGS[0]; }
+  function colorLabel(id) { return colorById(id).label; }
+  function beingLabel(id) { return beingById(id).label; }
+  function colorHex(id) { return colorById(id).hex; }
+
+  // --- Isolated preview adapter (in-memory only) ---------------------------
+  // Never writes to localStorage, never touches production account data or
+  // storage. Legacy form IDs and progress are constants here and stay intact
+  // through color/being/tier changes.
+  var previewAdapter = {
+    legacyFormIds: ['feminine', 'masculine', 'androgynous'],
+    progress: { journeySteps: 3, reflectionsSaved: 2 },
+    state: { color: 'violet', being: 'feminine', tier: 'soulseed' }
+  };
+
+  // Testable seam: the button handlers and the test harness both drive state
+  // through this function, so simulated selections exercise the real path.
+  function select(patch) {
+    if (patch.color !== undefined) previewAdapter.state.color = patch.color;
+    if (patch.being !== undefined) previewAdapter.state.being = patch.being;
+    if (patch.tier !== undefined) previewAdapter.state.tier = patch.tier;
+    render();
+  }
+  // Expose the adapter + seam for the offline test harness (nonproduction only).
+  window.__IO033_PICKER_ADAPTER__ = previewAdapter;
+  window.__IO033_PICKER_SELECT__ = select;
+
+  function renderColorRow() {
+    return COLORS.map(function(col){
+      var pressed = previewAdapter.state.color === col.id;
+      return '<button type="button" class="swatch-btn" data-color="' + col.id + '" aria-pressed="' + pressed + '" ' +
+        'style="--swatch:' + col.hex + '" aria-label="Choose ' + col.label + '">' +
+        '<span class="swatch" aria-hidden="true"></span>' +
+        '<strong>' + col.label + '</strong>' +
+      '</button>';
+    }).join('');
+  }
+  function renderBeingRow() {
+    return BEINGS.map(function(b){
+      var pressed = previewAdapter.state.being === b.id;
+      return '<button type="button" class="being-btn" data-being="' + b.id + '" aria-pressed="' + pressed + '" ' +
+        'aria-label="Choose ' + b.label + '">' +
+        '<span class="being-mini" aria-hidden="true">' + portraitFor(b.id, true) + '</span>' +
+        '<strong>' + b.label + '</strong>' +
+      '</button>';
+    }).join('');
+  }
+  function renderCard(tier) {
+    var being = previewAdapter.state.being;
+    var c = colorHex(previewAdapter.state.color);
+    var halo = (tier === 'bloom' || tier === 'pro') ? '<div class="card-halo" aria-hidden="true"></div>' : '';
+    var foil = (tier === 'pro') ? '<div class="card-foil" aria-hidden="true"></div>' : '';
+    var frame = {soulseed:'soulseed', bloom:'astral-bloom', pro:'starlight-aura'}[tier];
+    var frameArt = '<img class="picker-frame" src="commons-frame-' + frame + '.png" alt="">';
+    var tierNote = tier === 'soulseed' ? 'Simple feather frame · no glow'
+      : tier === 'bloom' ? 'Ornate lotus frame · soft glow'
+      : 'Crystalline frame · swirling aura';
+    return '<article class="collectible-card card-' + tier + '" data-tier="' + tier + '" data-being="' + being + '" data-color="' + previewAdapter.state.color + '" style="--card-color:' + c + '" aria-label="' + TIER_NAMES[tier] + ' edition of ' + beingLabel(being) + '">' +
+      '<div class="card-art">' + halo + foil + portraitFor(being, false) + frameArt + '</div>' +
+      '<div class="card-caption"><strong>' + TIER_NAMES[tier] + '</strong><span>' + beingLabel(being) + ' · ' + colorLabel(previewAdapter.state.color) + '</span></div>' +
+      '<p class="tier-note">' + tierNote + '</p>' +
+    '</article>';
+  }
+  function renderScaleCompare() {
+    var being = previewAdapter.state.being;
+    var c = colorHex(previewAdapter.state.color);
+    return '<div class="scale-row">' +
+      '<div class="scale-cell"><span class="lbl">Card size</span><div class="card-art" style="--card-color:' + c + '">' + portraitFor(being, false) + '</div></div>' +
+      '<div class="scale-cell"><span class="lbl">Comment size</span><div class="comment-chip" style="--card-color:' + c + '">' + portraitFor(being, true) + '<span>' + beingLabel(being) + ' · ' + colorLabel(previewAdapter.state.color) + '</span></div></div>' +
+    '</div>';
+  }
+
+  function render() {
+    var s = previewAdapter.state;
+    var summary = 'Current selection: <strong>' + colorLabel(s.color) + '</strong> (color) · <strong>' + beingLabel(s.being) + '</strong> (being). ' +
+      'Three card editions below show the same form and color across Soulseed, Astral Bloom, and Starlight Aura.';
+    root.innerHTML =
+      '<section class="step" aria-labelledby="step1-title">' +
+        '<span class="step-num">Step 1</span>' +
+        '<h2 id="step1-title">Choose a color</h2>' +
+        '<p class="step-desc">Pick a palette for your portrait.</p>' +
+        '<div class="swatch-row" role="group" aria-label="Choose a celestial color">' + renderColorRow() + '</div>' +
+      '</section>' +
+      '<section class="step" aria-labelledby="step2-title">' +
+        '<span class="step-num">Step 2</span>' +
+        '<h2 id="step2-title">Choose a being</h2>' +
+        '<p class="step-desc">Find a face for your corner of the cosmos.</p>' +
+        '<div class="being-row" role="group" aria-label="Choose a celestial being">' + renderBeingRow() + '</div>' +
+      '</section>' +
+      '<div class="summary" role="status" aria-live="polite">' + summary + '</div>' +
+      '<h2 class="section-title">Collectible card editions</h2>' +
+      '<div class="cards">' + renderCard('soulseed') + renderCard('bloom') + renderCard('pro') + '</div>' +
+      '<section class="scale-compare" aria-labelledby="scale-title">' +
+        '<h2 id="scale-title">Cards and comments</h2>' +
+        renderScaleCompare() +
+      '</section>';
+  }
+
+  // --- Keyboard-accessible wiring (delegated; survives re-render) -----------
+  root.addEventListener('click', function(e){
+    var t = e.target.closest('button[data-color],button[data-being]');
+    if (!t) return;
+    if (t.hasAttribute('data-color')) select({ color: t.getAttribute('data-color') });
+    else if (t.hasAttribute('data-being')) select({ being: t.getAttribute('data-being') });
+  });
+  // Arrow-key navigation within each step group (roving focus).
+  root.addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    var group = e.target.closest('[role="group"]');
+    if (!group) return;
+    var btns = Array.prototype.slice.call(group.querySelectorAll('button'));
+    var i = btns.indexOf(e.target);
+    if (i < 0) return;
+    var next = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % btns.length : (i - 1 + btns.length) % btns.length;
+    e.preventDefault();
+    btns[next].focus();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

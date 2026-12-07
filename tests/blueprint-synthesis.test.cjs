@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../public/universe.js'),'utf8');
+const start=source.indexOf('function blueprintEvidenceSynthesis('),end=source.indexOf('function livingBlueprint(',start);
+const scope={themeLibrary:{creativity:{planet:0,number:[3,5],motivation:'Expression, play and a sense of authorship.'}},chartPlanets:[{name:'Sun',longitude:142}],zodiacNames:['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'],OrbitMath:{normalize:n=>(n%360+360)%360},natalChart:{planets:[{name:'Sun',longitude:125}]},natalHouse:()=>1,universeSession:{numbers:{names:{expression:{value:3,trail:[3]}}}},numberEntries:()=>[['expression','Expression / Destiny',{value:3,trail:[3]}]],universe:{aspirations:['creativity']},responseOptions:[['yes','This resonates'],['no','Doesn’t resonate']]};
+vm.createContext(scope);vm.runInContext(source.slice(start,end),scope);
+let html=scope.blueprintEvidenceSynthesis('creativity','yes');
+assert.match(html,/Calculated chart fact: Sun in Leo, house 1/);assert.match(html,/Expression \/ Destiny 3 \(3\)/);assert.match(html,/Your reflection: “This resonates\.”/);assert.match(html,/You chose to develop this theme/);assert.match(html,/curated symbolic interpretations/);
+assert.doesNotMatch(html,/authorship\.\./);
+scope.natalChart=null;scope.universe.aspirations=[];html=scope.blueprintEvidenceSynthesis('creativity','no');assert.match(html,/Illustrative chart example: Sun in Leo/);assert.match(html,/This is sample data, not your calculated chart/);assert.match(html,/Your reflection: “Doesn’t resonate\.”/);assert.match(html,/You have not chosen this theme as an aspiration/);
+scope.universe.aspirations=['creativity'];html=scope.blueprintEvidenceSynthesis('creativity','no');assert.match(html,/You chose to develop this theme/);
+scope.universeSession.numbers={names:{expression:{value:4,trail:[4]}}};scope.numberEntries=()=>[['expression','Expression / Destiny',{value:4,trail:[4]}]];html=scope.blueprintEvidenceSynthesis('creativity',null);assert.match(html,/do not match this theme directly/);assert.match(html,/You have not rated this theme yet/);
+console.log('PASS: calculated versus sample chart facts, matched and unmatched numerology, user reflection and aspiration.');

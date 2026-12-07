@@ -1,0 +1,5 @@
+.review-footer{width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 22px;padding:12px clamp(14px,4vw,40px);margin-top:24px;border-top:1px solid #c9a76c66;background:linear-gradient(120deg,#100a1c,#1b1228);color:#e3d8ec;font:14px/1.35 system-ui,sans-serif;box-sizing:border-box}
+.review-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px}
+.review-footer a{display:inline-flex;align-items:center;min-height:44px;color:#e3d8ec;text-decoration:none}
+.review-footer .footer-brand{color:#f0cf91;font:600 13px Georgia,serif;letter-spacing:.12em}
+.review-footer a:hover,.review-footer a:focus-visible{color:#f0cf91;text-decoration:underline;text-underline-offset:4px}

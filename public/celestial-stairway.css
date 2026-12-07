@@ -1,0 +1,26 @@
+.tarot-chamber::before,
+.tarot-chamber::after {
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+.tarot-chamber::before,
+body[data-world=off]:not([data-journey=true],:has(.unity-page,.realm-world)) .space {
+  background:
+    linear-gradient(180deg, #17112864, #160d2b88 52%, #190d252e),
+    url('assets/soul-vista.webp') center bottom / cover no-repeat;
+}
+.tarot-chamber::after,
+body[data-world=off]:not([data-journey=true],:has(.unity-page,.realm-world)) .space::after {
+  background:url('assets/nebula-cloud.webp') center 57% / cover no-repeat;
+  opacity:.25;
+  mask-image:linear-gradient(transparent, #000 25%, #000 63%, transparent 94%);
+}
+@media(max-width:690px){
+  .tarot-chamber::before,
+  body[data-world=off]:not([data-journey=true],:has(.unity-page,.realm-world)) .space {
+    background-position:center,left bottom;
+  }
+}

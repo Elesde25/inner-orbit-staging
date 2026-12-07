@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `profile_appeals_report_unique` ON `profile_appeals` (`report_id`);

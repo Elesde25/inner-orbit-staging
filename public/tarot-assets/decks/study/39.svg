@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540" text-anchor="middle" font-family="Georgia,serif"><defs>
+  <radialGradient id="violet" cx="50%" cy="34%" r="72%"><stop stop-color="#472969"/><stop offset=".59" stop-color="#25153d"/><stop offset="1" stop-color="#160e29"/></radialGradient>
+  <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#aa7150"/><stop offset=".45" stop-color="#ffe4a8"/><stop offset="1" stop-color="#c18e5c"/></linearGradient>
+ </defs>
+ <rect x="1" y="1" width="358" height="538" rx="22" fill="url(#violet)" stroke="url(#gold)" stroke-width="2"/>
+ <rect x="10" y="10" width="340" height="520" rx="15" fill="none" stroke="url(#gold)" opacity=".8"/>
+ <rect x="16" y="16" width="328" height="508" rx="11" fill="none" stroke="#a98354" opacity=".47"/>
+ <path transform="translate(27 27) scale(0.65)" d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z" fill="#f6d08b"/><path transform="translate(333 27) scale(0.65)" d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z" fill="#f6d08b"/><path transform="translate(27 513) scale(0.65)" d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z" fill="#f6d08b"/><path transform="translate(333 513) scale(0.65)" d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z" fill="#f6d08b"/>
+  <text x="180" y="49" font-size="12" fill="#e8c48f" letter-spacing="2">INNER ORBIT · PRACTICE TAROT</text>
+  <path d="M37 64H323" stroke="#a98354" stroke-opacity=".63"/>
+  <text x="180" y="107" font-size="32" fill="#fff0d6" >Four of Cups</text>
+  <text x="180" y="133" font-size="12" fill="#e8c48f" letter-spacing="2">CUPS  ·  4</text>
+  <circle cx="180" cy="226" r="77" fill="#301b50" stroke="#c99764" stroke-opacity=".6"/>
+ <circle cx="180" cy="226" r="68" fill="none" stroke="#e0b97d" stroke-opacity=".5" stroke-dasharray="1 4"/>
+ <path transform="translate(92 226) scale(0.75)" d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z" fill="#f6d08b"/><path transform="translate(268 226) scale(0.75)" d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z" fill="#f6d08b"/><path transform="translate(120 165) scale(0.37)" d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z" fill="#f6d08b"/><path transform="translate(240 165) scale(0.37)" d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z" fill="#f6d08b"/><path transform="translate(120 287) scale(0.37)" d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z" fill="#f6d08b"/><path transform="translate(240 287) scale(0.37)" d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z" fill="#f6d08b"/>
+  <g transform="translate(125 171) scale(1.1)"><path d="M24 27H76Q75 55 50 59 25 55 24 27ZM50 59V75M32 76H68M34 39H66" fill="none" stroke="url(#gold)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M37 323H323" stroke="#a98354" stroke-opacity=".63"/>
+  <text x="180" y="351" font-size="13" fill="#e8c48f" letter-spacing="2.8">UPRIGHT</text>
+  <text x="180" y="382" font-size="23" fill="#fff0d6" >Disengagement</text>
+  <path d="M37 399H323" stroke="#a98354" stroke-opacity=".63"/>
+  <text x="180" y="428" font-size="13" fill="#e8c48f" letter-spacing="2.8">REVERSED</text>
+  <text x="180" y="459" font-size="23" fill="#fff0d6" >Renewed interest</text>
+  <path transform="translate(165 503) scale(0.28)" d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z" fill="#f6d08b"/><path transform="translate(180 503) scale(0.57)" d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z" fill="#f6d08b"/><path transform="translate(195 503) scale(0.28)" d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z" fill="#f6d08b"/>
+ </svg>

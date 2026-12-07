@@ -1,0 +1,113 @@
+.unity-page {
+ max-width: 1160px;
+ margin-inline: auto;
+ padding: clamp(18px, 4vw, 54px) 0 82px;
+ color: #f2eaf7;
+}
+.unity-hero, .unity-select, .unity-compare article, .unity-differences, .unity-reflection {
+ border: 1px solid #d9bf8045;
+ border-radius: 24px;
+ background: linear-gradient(145deg, #191327f5, #241835ed 55%, #11131df5);
+ padding: clamp(22px, 4vw, 42px);
+}
+.unity-hero h1 {
+ margin: 18px 0;
+ font: 400 clamp(40px, 6vw, 68px)/1.03 var(--serif);
+}
+.unity-hero h1 em, .unity-page h2, .unity-page h3 { color: #efd39c; }
+.unity-page h2 {
+ margin: 0 0 12px;
+ font: 400 clamp(27px, 3.4vw, 38px)/1.12 var(--serif);
+}
+.unity-page h3 { margin: 24px 0 8px; font-size: 1rem; }
+.unity-page p, .unity-page dd { color: #ded4e6; line-height: 1.65; }
+.unity-hero p { max-width: 710px; }
+.unity-select, .unity-compare, .unity-reflection { margin-top: 22px; }
+.unity-options, .unity-compare {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 14px;
+}
+.unity-options label { display: grid; gap: 6px; color: #efd39c; }
+.unity-options select {
+ min-height: 44px;
+ width: 100%;
+ padding: 8px 12px;
+ border: 1px solid #d8c08d88;
+ border-radius: 10px;
+ background: #171324;
+ color: #f7ecfa;
+ font: inherit;
+ color-scheme: dark;
+}
+.unity-page :is(a, select, textarea, button):focus-visible {
+ outline: 2px solid #fff0bc;
+ outline-offset: 3px;
+}
+.unity-select #unity-status { margin: 12px 0 0; }
+.unity-differences {
+ display: grid;
+ grid-template-columns: minmax(9rem, 11rem) minmax(0, 1fr);
+ gap: clamp(18px, 3vw, 34px);
+ margin-top: 14px;
+ align-items: center;
+}
+.unity-figure { margin: 0; text-align: center; }
+.unity-figure figcaption { color: #ded4e6; font-size: .85rem; line-height: 1.5; }
+.unity-orbit { display: block; width: min(100%, 10rem); margin: 0 auto 4px; }
+.unity-orbit ellipse { fill: none; stroke: #a9a5e287; }
+.unity-orbit line { stroke: #f4d394; stroke-width: 2; stroke-dasharray: 4 3; }
+.unity-orbit circle { fill: #a9a5e2; }
+.unity-orbit .unity-star-selected { fill: #fff0c5; stroke: #c49afa; stroke-width: 2; }
+.unity-compare article dl { margin-block: 14px 0; }
+.unity-compare article dt { margin-top: 10px; color: #efd39c; font-weight: 600; }
+.unity-compare article dd { margin: 0; }
+.unity-compare article ul { padding-left: 20px; }
+.unity-compare article li { margin-block: 8px; }
+.unity-page a { color: #f0d19a; line-height: 1.5; text-underline-offset: 3px; }
+.unity-page a:hover { text-decoration-thickness: 2px; }
+.unity-reflection label { display: block; margin: 18px 0 7px; color: #efd39c; }
+.unity-reflection textarea {
+ display: block;
+ width: 100%;
+ resize: vertical;
+ padding: 13px;
+ border: 1px solid #cdb47b66;
+ border-radius: 13px;
+ background: #100c1be8;
+ color: #fff4df;
+ font: 14px/1.6 var(--sans);
+}
+.unity-reflection button { margin-top: 12px; }
+.unity-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; padding: 26px 0; }
+.unity-links a { padding: 8px; }
+@media (max-width: 760px) {
+ .unity-page { padding-top: 12px; }
+ .unity-hero, .unity-select, .unity-compare article, .unity-differences, .unity-reflection {
+  padding: 24px 19px;
+  border-radius: 19px;
+ }
+ .unity-options, .unity-compare, .unity-differences { grid-template-columns: 1fr; }
+ .unity-figure { display: flex; text-align: left; gap: 10px; align-items: center; }
+ .unity-orbit { width: 7rem; flex: 0 0 7rem; }
+ .unity-links { flex-direction: column; align-items: center; }
+}
+
+/* Leave the portrait's face in the bright half of the opening scene. */
+body:has(.unity-page){--unity-sky:url('/assets/destination-backdrops/blue-1774.webp')}
+body[data-world=off]:has(.unity-page) .space{
+ background:linear-gradient(90deg,#060e22c9,#09182f60 65%,#0711248c),var(--unity-sky) left 78%/max(260vw,190dvh) auto no-repeat,#081122;
+}
+.unity-hero{
+ min-block-size:clamp(18rem,33vw,29rem);
+ align-content:center;
+ background:linear-gradient(90deg,#071228 5%,#07152bdc 35%,#0a183526 75%),var(--unity-sky) 62% 22%/cover no-repeat,#08152d;
+}
+.unity-hero p{max-inline-size:30rem}
+@media(max-width:700px){
+ body:has(.unity-page){--unity-sky:url('/assets/destination-backdrops/blue-900.webp')}
+ .unity-hero{
+  padding-block-start:clamp(10rem,42vw,17rem);
+  background:linear-gradient(0deg,#08152d,transparent 73%) top/100% clamp(16rem,49vw,23rem) no-repeat,var(--unity-sky) 69% top/auto clamp(16rem,49vw,23rem) no-repeat,#08152d;
+ }
+}

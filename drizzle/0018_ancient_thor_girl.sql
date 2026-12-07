@@ -1,0 +1,1 @@
+ALTER TABLE `guide_offerings` ADD `review_note` text;

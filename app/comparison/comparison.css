@@ -1,0 +1,56 @@
+.comparison-page{min-height:100vh;background:radial-gradient(ellipse at 78% 0%,#61389a55,transparent 38%),radial-gradient(ellipse at 8% 28%,#b7784a20,transparent 30%),#0b0814;color:#f5f0f7;font-family:var(--font-sans),Arial,sans-serif;padding:clamp(24px,5vw,76px) max(20px,calc((100vw - 1440px)/2)) 24px}
+.comparison-page h1,.comparison-page h2{font-family:var(--font-serif),Georgia,serif;font-weight:400;letter-spacing:-.035em}
+.comparison-page h1{font-size:clamp(48px,7vw,94px);line-height:.98;margin:26px 0}
+.comparison-page h1 em,.comparison-page h2 em{color:#edc888;font-weight:400}
+.comparison-page h2{font-size:clamp(32px,4vw,52px);line-height:1.05;margin:12px 0 16px}
+.comparison-page p{color:#cbbfd3;line-height:1.7}
+.comparison-back{display:inline-block;color:#f2d59f;text-decoration:none;font-size:13px;margin-bottom:38px}
+.comparison-eyebrow{color:#e9c47e;font-size:10px;font-weight:700;letter-spacing:.2em}
+.comparison-hero{max-width:1080px;margin:0 auto clamp(40px,7vw,90px);position:relative}
+.comparison-hero>p{max-width:700px;font-size:17px}
+.comparison-proof{display:flex;align-items:baseline;gap:10px;margin-top:32px;color:#f5d99e}
+.comparison-proof span{font:36px var(--font-serif),Georgia,serif}
+.comparison-proof small{font-size:9px;letter-spacing:.15em;color:#a89cb4;margin-right:24px}
+.comparison-frame,.comparison-pricing,.comparison-sources,.comparison-notes article{background:linear-gradient(145deg,#21172fef,#120d1cec);border:1px solid #d4b06e38;border-radius:24px;box-shadow:0 24px 90px #0005}
+.comparison-frame{padding:clamp(18px,3vw,36px);max-width:1540px;margin:0 auto}
+.comparison-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:24px}
+.comparison-heading>p{max-width:390px;font-size:13px}
+.comparison-legend{display:flex;flex-wrap:wrap;gap:10px 22px;padding:0;margin:0 0 16px;list-style:none;color:#d2c6d9;font-size:12px}
+.comparison-legend li{display:flex;align-items:center;gap:8px}
+.comparison-legend span{font-weight:800;font-size:16px}
+.comparison-table-scroll{overflow:auto;border:1px solid #d0b77b24;border-radius:14px;scrollbar-color:#bd965a #1a1126}
+.comparison-table-scroll:focus-visible{outline:2px solid #efce91;outline-offset:3px}
+.comparison-table{width:100%;min-width:1060px;border-collapse:separate;border-spacing:0;font-size:12px}
+.comparison-table caption{caption-side:bottom;padding:15px;color:#a99bb4;text-align:left;font-size:11px}
+.comparison-table th,.comparison-table td{border-bottom:1px solid #d0b77b1c;padding:12px 10px;text-align:center}
+.comparison-table thead th{position:sticky;top:0;z-index:3;background:#21172f;color:#ecd093;font-size:12px;min-width:112px}
+.comparison-table thead th:first-child{left:0;z-index:5;text-align:left;min-width:240px}
+.comparison-table tbody th{position:sticky;left:0;z-index:2;text-align:left;background:#1a1225;color:#f5f0f7;min-width:240px;font-weight:600}
+.comparison-table td{background:#160f20;color:#cfc1d8}
+.comparison-table td.io-column,.comparison-table th.io-column{background:linear-gradient(180deg,#382745,#22182f);box-shadow:inset 1px 0 #e7c2784a,inset -1px 0 #e7c2784a}
+.comparison-table thead th.io-column{color:#ffe4a8}
+.comparison-table thead small{display:block;color:#baa6c8;font-size:8px;letter-spacing:.13em;margin-top:5px}
+.feature-group{display:block;color:#c39ae7;font-size:8px;letter-spacing:.16em;margin-bottom:4px}
+.feature-note{display:block;color:#af9fb9;font-size:10px;font-weight:400;line-height:1.4;margin-top:5px;max-width:245px}
+.comparison-table td span{display:block;font-size:17px;font-weight:800;line-height:1}
+.comparison-table td small{display:block;font-size:9px;margin-top:5px;color:#b7a9c0}
+.mark-full span{color:#8ce3c3}.mark-partial span{color:#f3cf85}.mark-unavailable span{color:#ef909f}.mark-unverified span{color:#aaa0b4}
+.mark-full small{color:#a1ddc5!important}.mark-partial small{color:#f0d18e!important}.mark-unavailable small{color:#e99ba7!important}
+.comparison-scroll-hint{display:none;font-size:11px;margin:12px 0 0}
+.comparison-notes{max-width:1440px;margin:30px auto;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.comparison-notes article{padding:clamp(22px,3vw,36px)}
+.comparison-notes p{font-size:14px}
+.comparison-notes b{color:#f0d091}
+.comparison-pricing,.comparison-sources{max-width:1440px;margin:20px auto;padding:clamp(22px,4vw,48px)}
+.comparison-pricing>p,.comparison-sources>p{max-width:850px}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.price-grid p{margin:0;padding:18px;border:1px solid #d1b6792c;border-radius:14px;background:#ffffff05;font-size:12px}
+.price-grid b,.price-grid span{display:block}.price-grid b{color:#f0d091;margin-bottom:7px}.price-grid span{color:#c9bbd2;line-height:1.55}
+.comparison-sources ul{list-style:none;padding:0;margin:24px 0 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.comparison-sources li{padding:15px;border:1px solid #d1b6792c;border-radius:12px;background:#ffffff05;display:grid;gap:5px}
+.comparison-sources li a,.comparison-source-links a{color:#f0d091;text-decoration:none}.comparison-sources li span{font-size:11px;color:#bcaec6;line-height:1.5}
+.comparison-source-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11px}
+.comparison-page .site-footer{max-width:1440px;margin:30px auto 0}
+@media(max-width:850px){.comparison-heading{display:block}.comparison-heading>p{max-width:none}.comparison-notes{grid-template-columns:1fr}.price-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.comparison-page{padding:20px 14px}.comparison-back{margin-bottom:28px}.comparison-hero>p{font-size:15px}.comparison-proof{gap:7px}.comparison-proof span{font-size:29px}.comparison-proof small{font-size:8px;margin-right:10px}.comparison-frame{padding:16px 12px;border-radius:18px}.comparison-table{min-width:990px}.comparison-table th,.comparison-table td{padding:11px 8px}.comparison-scroll-hint{display:block}.price-grid,.comparison-sources ul{grid-template-columns:1fr}.comparison-sources,.comparison-pricing{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){.comparison-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

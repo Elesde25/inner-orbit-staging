@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {planContext} from '../review/build-context.mjs';
+const keys = plan => plan.references.map(x => x.key);
+let plan = planContext('Make the sponsor background more regal, IO-035');
+assert.deepEqual(plan.areas,['sponsors']);
+assert.deepEqual(plan.ids,['IO-035']);
+assert.deepEqual(keys(plan),['hq','design','checklist','art']);
+assert.deepEqual(plan.compareAgainst,['/alchemy']);
+plan = planContext('Improve Library reading and Observatory transits');
+assert.deepEqual(keys(plan),['hq','design','checklist','library']);
+assert.deepEqual(plan.compareAgainst,['/observatory/','/library']);
+plan = planContext('Replace the chart note inside the sponsor page',['sponsors']);
+assert.deepEqual(plan.areas,['sponsors']);
+assert.deepEqual(keys(plan),['hq','design','checklist']);
+assert.equal(planContext('Fix the broken thing').needsExactScope,true);
+assert.equal(planContext('IO-025').needsExactScope,false);
+assert.throws(()=>planContext('test',['invented']), /Unknown area/);
+console.log('PASS: build context scope, narrow source matching, multi-area deduplication and unknown scope fallback');

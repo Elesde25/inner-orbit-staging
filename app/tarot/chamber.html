@@ -1,0 +1,105 @@
+<a class="skip" href="#main">Skip to content</a>
+ <nav class="io-section-nav" aria-label="Tarot Chamber">
+  <a href="#top" class="io-section-title">Tarot Chamber</a>
+  <a href="#reading">Readings</a><a href="#atlas">Card atlas</a><a href="#guide">Tarot guide</a>
+ </nav>
+ <main id="main">
+  <section class="hero" id="top" aria-labelledby="title">
+   <div class="hero-copy">
+    <h1 id="title">The Tarot<br><em>Chamber</em></h1>
+    <p>Draw a card, follow a question, and see what the images bring into focus.</p>
+    <div class="hero-actions"><a class="primary" href="#reading">Begin a reading <span aria-hidden="true">↘</span></a><a href="#guide">Learn tarot</a></div>
+   </div>
+   <div class="hero-art" aria-hidden="true">
+    <div class="orbit"></div>
+    <img class="hero-card left" src="/tarot-assets/decks/inner-orbit-official/00.webp" alt="">
+    <img class="hero-card right" src="/tarot-assets/decks/inner-orbit-official/18.webp" alt="">
+    <img class="hero-card center" src="/tarot-assets/decks/inner-orbit-official/17.webp" alt="" fetchpriority="high">
+   </div>
+  </section>
+
+  <section id="reading" class="section" aria-labelledby="reading-title">
+   <div class="section-heading"><p class="eyebrow">Readings</p><h2 id="reading-title">Choose your spread</h2></div>
+   <fieldset class="choice-panel">
+    <legend>Deck</legend>
+    <div id="deck-options" class="deck-options"></div>
+   </fieldset>
+   <fieldset class="choice-panel">
+    <legend>Spread</legend>
+    <div id="spread-options" class="spread-options"></div>
+   </fieldset>
+   <div class="reading-table" id="reading-table">
+    <div class="table-heading">
+     <div><p class="eyebrow" id="table-deck"></p><h3 id="table-title" tabindex="-1"></h3><p id="table-description"></p></div>
+     <label class="check"><input type="checkbox" id="reversals"> Include reversed cards</label>
+    </div>
+    <label class="question" for="question">Your question <span>optional</span></label>
+    <input type="text" id="question" maxlength="240" placeholder="What could help me see this differently?" autocomplete="off">
+    <div class="table-actions"><button class="primary" id="draw" type="button">Draw cards</button><button class="secondary" id="reveal-all" type="button" hidden>Reveal all</button><button class="text-button" id="clear" type="button" hidden>Clear spread</button></div>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div id="spread" class="card-slots" aria-label="Drawn cards"></div>
+    <div id="interpretation" class="interpretation" hidden>
+      <h4>Read the cards together</h4>
+      <p id="reading-question" hidden></p>
+      <div class="reading-overview"><p id="synthesis"></p><p id="suit-pattern" hidden></p></div>
+      <ol id="card-readings" class="card-readings" aria-label="Detailed reading by position"></ol>
+      <div class="reading-next"><h5>A next step to try</h5><p id="reading-next-step"></p></div>
+      <label for="reflection">Your reflection <span>optional</span></label>
+      <textarea id="reflection" rows="3" maxlength="5000" placeholder="What stood out? What might you do with it?"></textarea>
+      <div class="table-actions"><button type="button" class="secondary" id="save">Save on this device</button><span id="save-status" aria-live="polite"></span></div>
+    </div>
+   </div>
+   <details id="journal" class="journal"><summary>Saved readings <span id="journal-count">0</span></summary><p>Saved readings and reflections stay in this browser.</p><div id="journal-entries"></div></details>
+  </section>
+
+  <section id="atlas" class="section" aria-labelledby="atlas-title">
+   <div class="section-heading"><p class="eyebrow">Card atlas</p><h2 id="atlas-title">Explore all 78 cards</h2><p>Browse artwork from your selected deck and compare upright and reversed interpretations.</p></div>
+   <div class="filters"><label>Find a card <input type="search" id="atlas-search" placeholder="Card name or theme"></label><label>Arcana or suit <select id="atlas-group"><option value="">All cards</option><option>Major Arcana</option><option>Wands</option><option>Cups</option><option>Swords</option><option>Pentacles</option></select></label></div>
+   <p id="atlas-count" aria-live="polite"></p>
+   <div id="atlas-grid" class="atlas-grid"></div>
+   <button class="secondary" id="more" type="button">Show more cards</button>
+  </section>
+
+  <section id="guide" class="section guide" aria-labelledby="guide-title">
+   <div class="section-heading"><p class="eyebrow">Tarot guide</p><h2 id="guide-title">A reader’s guide to tarot</h2><p>Learn how the deck is built, where it came from, and how to read a spread.</p></div>
+   <div class="guide-columns">
+    <nav class="guide-nav" aria-label="Guide chapters"><a href="#what">What tarot is</a><a href="#history">Where it came from</a><a href="#structure">Anatomy of the deck</a><a href="#practice">How to read a spread</a><a href="#uses">What people use it for</a><a href="#sources">Further reading</a></nav>
+    <article class="guide-content">
+     <section id="what"><h3>What is tarot?</h3>
+      <p>Tarot is a family of card decks that developed from European playing cards. In many decks used for readings, 22 Major Arcana and 56 Minor Arcana make up the familiar 78-card structure. The cards carry recognizable names, numbers, suits, and images. A reading puts one or more of those images into a chosen arrangement, called a spread. You interpret each card in relation to its position, the question, and the other cards.</p>
+      <p>The same image can speak differently in different positions. The Hermit in a position about support might suggest a quiet place to think. In a position about an obstacle, the same figure might raise a question about isolation. Meaning comes partly from the image, partly from the reading tradition, and partly from what you bring to the encounter.</p>
+     </section>
+     <section id="history"><h3>From court game to symbolic practice</h3>
+      <h4>Fifteenth century · Northern Italy</h4><p>Early records document tarot as a trick-taking card game. Decks paired four familiar suits with an extra series of trumps and a Fool. Surviving hand-painted luxury cards such as the Visconti and Visconti-Sforza decks preserve figures from aristocratic, religious, and ordinary life. The game spread through Europe and continues in forms such as French tarot and several regional tarock games.</p>
+      <h4>Eighteenth and nineteenth centuries · Occult interpretations</h4><p>French occult writers began giving the images esoteric meanings. Antoine Court de Gébelin argued for an ancient Egyptian origin in 1781. Surviving evidence places tarot’s documented emergence in Renaissance Italy. Jean-Baptiste Alliette, known as Etteilla, developed systematic methods for divinatory reading. Later readers associated tarot with astrology, Hermeticism, and Kabbalah. These correspondences belong to later systems of interpretation.</p>
+      <h4>1909 onward · The illustrated modern tradition</h4><p>Artist Pamela Colman Smith illustrated the deck published by Rider with Arthur Edward Waite in 1909. Her full scenes on the numbered suit cards made an encounter with a card feel like stepping into a small story. Many modern decks follow that visual vocabulary. Tarot de Marseille decks often use arranged suit emblems for their numbered cards. The Thoth tradition uses a different symbolic system and, in places, different titles and correspondences. The atlas groups cards by shared names and suits for comparison. Besançon and Viéville retain the numbers printed on their original artwork. The readings use a common set of modern reflection prompts across the decks.</p>
+     </section>
+     <section id="structure"><h3>Anatomy of a 78-card deck</h3>
+      <p><strong>Major Arcana.</strong> The Fool through The World are often read as broad experiences or turning points. The Fool can signal a beginning, the Tower can call attention to disruption, and the World can invite reflection on completion. Some readers use the sequence as a story known as the Fool’s Journey. That approach is one way to study the images. Cards such as Death typically point to transition in symbolic readings.</p>
+      <p><strong>Minor Arcana.</strong> Each suit has an Ace through Ten and four court cards. The four suits below use common Rider–Waite–Smith associations. Readers can develop their own associations from the pictures.</p>
+      <dl class="suit-guide"><div><dt>Wands</dt><dd>Energy, creative work, initiative, and momentum.</dd></div><div><dt>Cups</dt><dd>Emotion, relationships, imagination, and belonging.</dd></div><div><dt>Swords</dt><dd>Thought, conflict, language, and discernment.</dd></div><div><dt>Pentacles</dt><dd>Work, resources, health routines, and material care.</dd></div></dl>
+      <p><strong>Numbered cards.</strong> The number gives you a second way to compare images across suits. Twos often foreground exchange or choice. Fives can bring friction into view. Tens can show the consequences of a pattern reaching its fullest expression. Let the picture challenge the rule of thumb. A Ten of Cups emphasizes belonging, while a Ten of Wands can point to a workload that has become too heavy.</p>
+      <p><strong>Court cards.</strong> Pages, Knights, Queens, and Kings can represent a person, an approach, or a role you are trying on. The title itself tells you little about someone’s gender or identity.</p>
+      <p><strong>Upright and reversed.</strong> A reading can use all cards upright, or allow an upside-down draw. Reversals may suggest blocked expression, an inward focus, or too much of a trait. The same reversal can admit several readings. For a first spread, upright cards give you plenty to work with.</p>
+     </section>
+     <section id="practice"><h3>How to read a spread</h3>
+      <ol><li><strong>Frame a useful question.</strong> Try “What could help me respond to this change?” An open question gives you room to explore a choice you control.</li><li><strong>Pick a position for each card.</strong> In a three-card spread, influences, present reality, and direction tell you what role each card plays.</li><li><strong>Look before interpreting.</strong> Notice posture, color, repeated objects, and where any figures are looking. Name what you see before looking up keywords.</li><li><strong>Read the cards in conversation.</strong> Look for a tension or an echo. A broad Major Arcana theme might sit beside a practical step suggested by a Pentacle. Both can be true.</li><li><strong>Write what changed.</strong> End with a question to revisit or a small action. You can keep what fits and set aside what feels unhelpful.</li></ol>
+      <h4>A worked example</h4><p>Suppose you ask what would make a new project sustainable. In the position for influences, the Ace of Wands suggests a strong initial spark. The present Four of Swords calls attention to current fatigue. As direction, the Three of Pentacles suggests collaboration. Together those images invite a practical experiment: rest before committing to a plan, then ask one collaborator for feedback.</p>
+     </section>
+     <section id="uses"><h3>What people use tarot for</h3>
+      <p><strong>Reflection and journaling.</strong> A card can interrupt a familiar story and provide a different entry point into what you are feeling. Record the card, the first thing you noticed, and a question worth carrying forward.</p>
+      <p><strong>Creative practice.</strong> Writers and artists can use an image to develop a character’s dilemma, sketch a scene, or discover a motif. Try drawing one card for a character’s motivation and another for what gets in the way.</p>
+      <p><strong>Ritual and spiritual practice.</strong> Some readers approach tarot as divination, prayer, meditation, or a way of taking stock at transitions. Practices vary widely. Treat readings as invitations to consider possibilities. For decisions that affect health, safety, money, or another person’s consent, use appropriate evidence and qualified advice.</p>
+     </section>
+     <section id="deck-credits"><h3>Deck artwork</h3>
+      <ul><li>Inner Orbit Tarot · the official deck supplied by the site owner, with 78 illustrated faces and a text-free zodiac back.</li><li>Inner Orbit Illustrated · 78 illustrated faces and a text-free celestial back supplied by the site owner.</li><li>Rider–Waite–Smith · historical illustrations by Pamela Colman Smith, public-domain scans via Wikimedia Commons.</li><li>Tarot de Besançon · Lequart’s 1890 French-pattern printing, from the Bibliothèque nationale de France via Wikimedia Commons. Juno and Jupiter occupy the positions of the High Priestess and Hierophant.</li><li>Tarot de Viéville · Jacques Viéville, Paris, circa 1650, public-domain scans from the Bibliothèque nationale de France via Wikimedia Commons.</li><li>Inner Orbit Practice Tarot · original celestial linework and study cues by Inner Orbit.</li></ul>
+      <p><a href="/tarot-assets/deck-sources.json">View historical card sources and rights records</a></p>
+     </section>
+     <section id="sources"><h3>Further reading</h3>
+      <ul><li><a href="https://www.metmuseum.org/perspectives/tarot-2">The Met · Before Fortune-Telling</a></li><li><a href="https://www.themorgan.org/manuscript/158525">The Morgan Library &amp; Museum · Visconti-Sforza tarot cards</a></li><li><a href="https://www.metmuseum.org/perspectives/immaterial-tarot-transcript">The Met · Tarot and Pamela Colman Smith</a></li><li><a href="https://gallica.bnf.fr/selections/fr/html/cartes-jouer-acces-par-type-de-jeu">Bibliothèque nationale de France · Playing cards and divination</a></li><li><a href="https://acuity.institute/library/waite-pictorial-key-to-the-tarot-1911/">A. E. Waite · The Pictorial Key to the Tarot (1911 edition)</a></li></ul>
+     </section>
+    </article>
+   </div>
+  </section>
+ </main>
+ <dialog id="card-detail" aria-labelledby="detail-title"><button class="close" id="detail-close" aria-label="Close card details">×</button><div id="detail-body"></div></dialog>

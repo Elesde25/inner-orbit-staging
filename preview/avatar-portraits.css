@@ -1,0 +1,8 @@
+.preview-portrait{object-fit:contain;display:block;--portrait-hue:0deg;filter:hue-rotate(var(--portrait-hue));}
+.preview-portrait[data-color="indigo"]{--portrait-hue:-38deg}
+.preview-portrait[data-color="rose"]{--portrait-hue:42deg}
+.preview-portrait[data-color="teal"]{--portrait-hue:-89deg}
+.preview-portrait[data-color="gold"],.preview-portrait[data-color="amber"]{--portrait-hue:114deg}
+
+/* Give the fox a little more room and bring its fur down into the frame. */
+.preview-portrait[data-being="comet-fox"]{transform:translateY(5%) scale(1.15)}
