@@ -1,0 +1,37 @@
+.site-footer-mission { color:#f4d797; font:italic 15px/1.4 Georgia,serif; max-width:22ch; }
+body .site-footer #experience-audio { position:relative; inset:auto; flex:none; }
+.site-footer .site-footer-more-menu { max-height:65vh; max-height:65dvh; overflow-y:auto; overscroll-behavior:contain; }
+.site-footer-more[open] > summary::after { transform:rotate(180deg); }
+@media(max-width:1320px) {
+  .site-footer .site-footer-mission { display:none; }
+}
+@media(max-width:1024px) {
+  html { scroll-padding-bottom:calc(60px + env(safe-area-inset-bottom)); }
+  body { padding-bottom:calc(60px + env(safe-area-inset-bottom)); }
+  body .site-footer, body .footer.site-footer, body[data-world] .footer.site-footer {
+    flex-flow:row nowrap; gap:10px; min-height:0;
+    padding:4px max(12px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  }
+  body .site-footer > :is(.footer-brand,.site-footer-brand) { display:none; }
+  body .site-footer > nav {
+    flex:1 1 0%; min-width:0; order:0; flex-flow:row nowrap; justify-content:flex-start;
+    gap:18px; overflow-x:auto; scrollbar-width:none; padding-inline:4px 16px;
+  }
+  .site-footer > nav::-webkit-scrollbar { display:none; }
+  body .site-footer > nav > a, body .site-footer-more > summary {
+    flex:none; min-height:44px; white-space:nowrap; font:13px/1.4 system-ui,sans-serif; color:#f4d797;
+  }
+  .site-footer > nav > a:focus-visible { outline-offset:-2px; }
+  .site-footer > .site-footer-more { position:static; }
+  .site-footer .site-footer-more-menu {
+    right:max(12px,env(safe-area-inset-right)); bottom:calc(100% + 6px);
+    width:min(270px,92vw); box-sizing:border-box;
+  }
+  .site-footer .site-footer-more-menu > :is(a,button) { min-height:44px; }
+  .site-footer #experience-audio { order:-1; }
+  .site-footer #experience-audio > summary { width:44px; height:44px; box-sizing:border-box; }
+  .site-footer #experience-audio .experience-audio-panel {
+    left:0; right:auto; bottom:calc(100% + 8px); box-sizing:border-box;
+    max-width:calc(100vw - 32px); max-height:65vh; max-height:65dvh; overflow-y:auto;
+  }
+}

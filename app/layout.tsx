@@ -21,6 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head><link rel="stylesheet" href="/site-footer.css?v=1" /></head>
       <body className="antialiased">{children}<NativeAudioControls/><SiteFooter/><a href="/library?ledger=1" className="native-ledger-link">Inner Ledger</a><Script src="/account-sync.js?v=3" type="module" strategy="afterInteractive" />{process.env.NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN ? <Script id="cloudflare-web-analytics" src="https://static.cloudflareinsights.com/beacon.min.js" strategy="afterInteractive" data-cf-beacon={JSON.stringify({ token: process.env.NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN })} /> : null}</body>
     </html>
   );

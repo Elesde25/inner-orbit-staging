@@ -1,10 +1,25 @@
-# Inner Orbit
+# Inner Orbit Staging
 
-Cinematic, responsive astrology, numerology and personal-growth frontend prototype.
+*Ignite your spark, illuminate the world.*
 
-## Source repository
+Inner Orbit brings astrology, numerology, guided reflection and reading into a shared celestial setting.
 
-Private handoff: [Elesde25/inner-orbit-integrated-source](https://github.com/Elesde25/inner-orbit-integrated-source/tree/main), branch `main`. The existing public `inner-orbit-site` repository is unchanged.
+## Source and release status · December 17, 2026
+
+| Scope | Confirmed status |
+| --- | --- |
+| This repository | The private main branch contains the earlier Vinext application plus a port of the compact footer and current tagline. It has not been reconciled with the entire private staging tree. |
+| Private staging | The latest saved version is v16, revision `da04c9b48d129bfdef2dd48e8c31a865c3d3a1d9`. The December 15 handoff records the Journey depth changes in v15 and the tagline update in v16. |
+| Emporium | The December 16 standalone prototype is separate. The December 17 launch checklist still lists integration, catalog validation, personalized printing, checkout, fulfillment and support as open. |
+| Production | This repository update does not constitute a production release. |
+
+### Footer behavior
+
+At widths up to 1024 CSS pixels, destinations scroll horizontally and More opens above the bar. The legacy experience keeps its sound control. Native pages retain separate audio controls. Both layouts hide the tagline on smaller screens. Verify safe-area clearance, keyboard access and menu reachability on devices before release.
+
+## Handoff
+
+Follow the [Active Launch Checklist](https://app.notion.com/p/43387759731b816aaf48e8eccbb2a0e2), [working rules](https://app.notion.com/p/43587759731b8164922af91311782528) and [current handoff](https://app.notion.com/p/41e87759731b81cf8e94f79db6639588). Compare this branch with the current Sites Git head before deploying. The staging release gate requires verified evidence and a passing `npm run release:check` in the staging source. That script is absent from this snapshot.
 
 ## Run
 
@@ -29,47 +44,9 @@ npm start
 
 Use a local D1 database with the migrations in `drizzle/` for development. Do not apply these to production without a reviewed migration plan. See `docs/library-integration-2026-11-23.md` for the verified local environment and its limits.
 
-## Development checklist
+## Historical implementation and verification notes
 
-Use [`DEVELOPMENT_CHECKLIST.md`](DEVELOPMENT_CHECKLIST.md) for the current IO-001–IO-037 status snapshot. It marks only verified complete work; the full original requirements remain in [`docs/Inner-Orbit-Master-Development-Tracker.pdf`](docs/Inner-Orbit-Master-Development-Tracker.pdf).
-
-Owner reviews and approvals are listed in [`docs/APPROVALS_NEEDED.md`](docs/APPROVALS_NEEDED.md). Pending approvals do not stop work on other IO items.
-
-IO-005 spatial navigation requirements are implemented locally. The PDF acceptance journey passed in a fresh local browser: select the Observatory, travel, arrive, preview, enter, and return to the Soul Hub. Desktop keyboard controls, return from 115% zoom to 100%, tablet and mobile layouts, and mobile touch emulation also passed. Explicit user acceptance remains open; see [`docs/io-005-spatial-navigation.md`](docs/io-005-spatial-navigation.md).
-
-IO-002 keeps the selected celestial form consistent across the Soul Hub, Journey, Blueprint and Starforge without resetting local progress or replacing the brand illustration. Public profile controls use generic labels and retain existing stored values. Local browser, synthetic account-settings, and API checks pass. Tier-benefit approval, physical-device review and owner acceptance remain open; see [`docs/io-002-persistent-celestial-avatar.md`](docs/io-002-persistent-celestial-avatar.md).
-
-IO-003 has shared audio controls on Library and Alchemy, continuous local playback between them, and original route-specific environmental layers that crossfade. Owner review and commercial-use terms remain open; see [`docs/io-003-unified-celestial-audio-engine.md`](docs/io-003-unified-celestial-audio-engine.md).
-
-IO-004 now includes an original 48-second main loop, separate Library and Alchemy loops, and original selection, glimmer, focus, travel, arrival, milestone, chart-focus, and Starforge effects. Rebuild scripts, measured formats, and provenance are documented in [`public/assets/audio/SOUND-KIT.md`](public/assets/audio/SOUND-KIT.md). Human listening and rights review remain open; see [`docs/io-004-original-celestial-sound-asset-kit.md`](docs/io-004-original-celestial-sound-asset-kit.md).
-
-IO-006 has eight distinct destination scenes and realm-specific geometric motifs. Local browser review confirmed every route renders its matching artwork and motif. Each travel and arrival effect includes a generated realm-specific tone signature, and source review confirmed mute and saved-volume wiring. Blind recognition, physical-device listening, and explicit acceptance remain open; see [`docs/io-006-distinct-realms.md`](docs/io-006-distinct-realms.md).
-
-IO-007 arrival previews passed a local browser audit across all eight destinations. Each has a unique title and poetic copy, a plain-language explanation, three activity previews, Enter and Return controls, and a skippable arrival path. Owner review remains open; see [`docs/io-007-arrival-thresholds.md`](docs/io-007-arrival-thresholds.md).
-
-IO-009 chart calculations matched the independent Swiss Ephemeris fixture in both Observatory engines. Historical timezone behavior, house cusps, aspect geometry, desktop chart/readings and mobile full-screen access passed local checks. Owner acceptance and physical-device review remain open; see [`docs/io-009-observatory-accuracy-usability.md`](docs/io-009-observatory-accuracy-usability.md).
-
-IO-010 adds a selected-planet violet spiral focus backdrop and synchronized original whoosh/chime cue. Desktop selection, aspect exploration and 2D parity passed locally. Mobile 2D wheel fit passes at 390×844 without horizontal overflow. Saver mode, forced WebGL fallback, parent-host cue playback, keyboard planet selection and Chrome accessibility-tree checks passed locally; physical low-GPU, Orca speech and audio-listening checks remain open. See [`docs/io-010-living-three-dimensional-chart.md`](docs/io-010-living-three-dimensional-chart.md).
-
-IO-011 adds a two-layer transit wheel, UTC timeline and playback, configurable aspect tolerance, reflective readings, and expert position/contact detail. The ten planetary positions and fixture-derived aspect orbs match Swiss Ephemeris within 1 arcminute at the checked reference instant. Local `/observatory/` embed and date-step checks pass; owner acceptance and wider date-range review remain open. See [`docs/io-011-animated-transits-explorer.md`](docs/io-011-animated-transits-explorer.md).
-
-IO-012 calculates seven core numerology values from user inputs, explains the arithmetic and conventions, and offers symbolic interpretations with optional actual-chart comparisons. Focused calculation, persistence, and chart-context checks pass; owner acceptance remains open. See [`docs/io-012-numerology-chamber.md`](docs/io-012-numerology-chamber.md).
-
-IO-013 brings calculated chart placements, supplied numerology, saved reflections, and chosen aspirations together in an evidence-labeled Blueprint synthesis. It keeps sample fixtures and symbolic interpretations distinct, preserves Show Me Why / How, and refreshes when aspirations change. Focused checks and isolated local browser review pass; owner acceptance remains open. See [`docs/io-013-blueprint-synthesis.md`](docs/io-013-blueprint-synthesis.md).
-
-IO-014 provides seven distinct, selectable growth constellations with five real-world activities each. Reported completions illuminate stars and reflect into the Soul Hub alongside the selected avatar. All seven path details and an isolated completion-to-Hub flow passed local browser review; focused geometry checks pass. Owner acceptance remains open. See [`docs/io-014-your-journey-visual-rebuild.md`](docs/io-014-your-journey-visual-rebuild.md).
-
-IO-015 adds shared mathematically constructed golden-spiral and Vesica Piscis motifs across Journey, Connections, Starforge and the audio-reactive threshold. The Library already contains interactive Platonic-solid and Fibonacci-growth demonstrations; seven distinct constellation geometries remain in Journey. Focused formula and integration checks pass; owner visual review remains open. See [`docs/io-015-sacred-geometry-system.md`](docs/io-015-sacred-geometry-system.md).
-
-IO-016 now has distinct Avatar Forge and Galaxy Forge studios, live previews, three designed cosmetic tiers, local persistence, and shared avatar identity across the Soul Hub, Journey, and Blueprint. Browser and configuration checks pass. Appearance approval, tier-rule approval, account sync, and physical-device review remain open; see [`docs/io-016-starforge-complete-overhaul.md`](docs/io-016-starforge-complete-overhaul.md).
-
-IO-017 adds The Sanctum as an interactive, source-linked introduction to diverse spiritual and philosophical traditions. Three distinct wings, keyboard tabs, optional source observation, browser-local saved reflection, care guidance, and direct Library/Alchemy links are implemented. Build and browser checks pass; cultural framing and scope need owner review. See [`docs/io-017-the-sanctum.md`](docs/io-017-the-sanctum.md).
-
-IO-018 adds an interactive Seven Centers destination using the existing Soul Hub avatar and cosmetic choice. Seven keyboard-selectable markers, source-grounded historical context, optional reflection and quiet pause, explicit non-diagnostic limits, and responsive navigation are in place. Build and browser checks pass; owner review of the modern map and wording remains open. See [`docs/io-018-seven-centers.md`](docs/io-018-seven-centers.md).
-
-IO-025 has a gated publishing workflow, contributor register, manuscript-witness map, and first-pass source ledger for all ten Gnostic companion sections. Scholarly source links now appear in chapter readers and guides. Discovery and resurrection summaries distinguish debated evidence and text-specific claims. Qualified review, authorship records, rights, territory, and release approval remain open. See [`docs/io-025-original-publishing.md`](docs/io-025-original-publishing.md), [`docs/io-025-gnostic-witness-audit.md`](docs/io-025-gnostic-witness-audit.md), and [`docs/io-025-gnostic-claim-ledger.md`](docs/io-025-gnostic-claim-ledger.md).
-
-IO-008 desktop, mobile, and ultrawide browser review confirms the Soul Seat avatar appears between destination rows, controls avoid the Library card and mobile story panel, and panels, destination art, and cosmic pathway remain clear. Widths 320, 360, and 390 have no horizontal overflow. Owner acceptance remains open; see [`docs/io-008-soul-hub-visual-corrections.md`](docs/io-008-soul-hub-visual-corrections.md) and screenshots in `verification/io-008-visual-2026-11-25/`.
+The following notes describe earlier work. Use the linked Notion records above for current acceptance status.
 
 ## Destinations
 
